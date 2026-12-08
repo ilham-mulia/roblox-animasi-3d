@@ -1,0 +1,11 @@
+[
+ {"name": "meow", "query": "cat meow", "kind": "oneshot", "min": 0.3, "max": 6, "keep": 1.6, "avoid": ["dog", "music", "song", "remix", "(eng)"]},
+ {"name": "kitten_mew", "query": "kitten meow", "kind": "oneshot", "min": 0.2, "max": 5, "keep": 1.0, "avoid": ["dog", "music", "song", "not cute", "purr"]},
+ {"name": "wind", "query": "wind gusts", "kind": "loop", "min": 10, "max": 300, "avoid": ["music", "chimes", "rain", "int ", "interior", "window", "warehouse", "car"]},
+ {"name": "bird_screech", "query": "hawk", "kind": "oneshot", "min": 0.4, "max": 8, "keep": 2.0, "avoid": ["music", "human", "(eng)", "woman", "demonic", "man "]},
+ {"name": "wing_flap", "query": "large wings flapping", "kind": "oneshot", "min": 0.5, "max": 10, "keep": 1.6, "avoid": ["music", "flag"]},
+ {"name": "sneeze", "query": "sneeze", "kind": "oneshot", "min": 0.3, "max": 4, "keep": 1.3, "avoid": ["music", "cat", "dog"]},
+ {"name": "whistle", "query": "police whistle", "kind": "oneshot", "min": 0.3, "max": 6, "keep": 1.4, "avoid": ["siren", "music", "kettle"]},
+ {"name": "water_spray", "query": "garden hose spraying", "kind": "loop", "min": 3, "max": 120, "avoid": ["music", "rain", "faucet", "tap", "dishes", "countertop"]},
+ {"name": "squeak", "query": "mouse squeak", "kind": "oneshot", "min": 0.1, "max": 4, "keep": 0.8, "avoid": ["computer", "click", "door", "shoe"]}
+]

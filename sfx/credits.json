@@ -1,0 +1,461 @@
+{
+ "pop": {
+  "title": "cartoon poppyup appearances -0003.aiff",
+  "creator": "martian",
+  "licence": "CC0 1.0 (public domain)",
+  "page": "https://freesound.org/people/martian/sounds/19286",
+  "source": "freesound",
+  "query": "pop cartoon",
+  "kind": "oneshot",
+  "seconds": 0.5,
+  "check": "event stands 108 dB above the quiet parts, at 0.40 s"
+ },
+ "drip": {
+  "title": "Water_drop_9.wav",
+  "creator": "deleted_user_2104797",
+  "licence": "CC0 1.0 (public domain)",
+  "page": "https://freesound.org/people/deleted_user_2104797/sounds/166325",
+  "source": "freesound",
+  "query": "water drip single",
+  "kind": "oneshot",
+  "seconds": 0.47,
+  "check": "event stands 78 dB above the quiet parts, at 0.22 s"
+ },
+ "thunder": {
+  "title": "Thunder Clap",
+  "creator": "DaniloSFX",
+  "licence": "CC0 1.0 (public domain)",
+  "page": "https://freesound.org/people/DaniloSFX/sounds/672776",
+  "source": "freesound",
+  "query": "thunder clap",
+  "kind": "oneshot",
+  "seconds": 4.0,
+  "check": "event stands 47 dB above the quiet parts, at 0.15 s"
+ },
+ "splash": {
+  "title": "Water splash, emptying a bucket 1",
+  "creator": "wormer2",
+  "licence": "CC0 1.0 (public domain)",
+  "page": "https://freesound.org/people/wormer2/sounds/415668",
+  "source": "freesound",
+  "query": "water splash bucket",
+  "kind": "oneshot",
+  "seconds": 2.0,
+  "check": "event stands 57 dB above the quiet parts, at 0.55 s"
+ },
+ "rain_light": {
+  "title": "Light rain falling at night in Hawaii",
+  "creator": "Sassaby",
+  "licence": "CC0 1.0 (public domain)",
+  "page": "https://freesound.org/people/Sassaby/sounds/400178",
+  "source": "freesound",
+  "query": "light rain",
+  "kind": "loop",
+  "seconds": 30.0,
+  "check": "loudness spread 1.2 dB"
+ },
+ "rain_heavy": {
+  "title": "Heavy rain_clear recording",
+  "creator": "dersinnsspace",
+  "licence": "CC0 1.0 (public domain)",
+  "page": "https://freesound.org/people/dersinnsspace/sounds/435221",
+  "source": "freesound",
+  "query": "heavy rain downpour",
+  "kind": "loop",
+  "seconds": 30.0,
+  "check": "loudness spread 0.7 dB"
+ },
+ "fire": {
+  "title": "fire crackles",
+  "creator": "florianreichelt",
+  "licence": "CC0 1.0 (public domain)",
+  "page": "https://freesound.org/people/florianreichelt/sounds/563766",
+  "source": "freesound",
+  "query": "fire crackling",
+  "kind": "loop",
+  "seconds": 30.0,
+  "check": "loudness spread 1.7 dB"
+ },
+ "crowd_panic": {
+  "title": "Crowd Screaming",
+  "creator": "DigestContent",
+  "licence": "CC0 1.0 (public domain)",
+  "page": "https://freesound.org/people/DigestContent/sounds/459101",
+  "source": "freesound",
+  "query": "crowd panic screaming",
+  "kind": "loop",
+  "seconds": 11.73,
+  "check": "loudness spread 1.1 dB"
+ },
+ "crowd_cheer": {
+  "title": "Short Crowd Cheer 2.flac",
+  "creator": "qubodup",
+  "licence": "CC0 1.0 (public domain)",
+  "page": "https://freesound.org/people/qubodup/sounds/182572",
+  "source": "freesound",
+  "query": "crowd cheering",
+  "kind": "loop",
+  "seconds": 5.13,
+  "check": "loudness spread 1.9 dB"
+ },
+ "hiss": {
+  "title": "Steam.wav",
+  "creator": "SukritSen",
+  "licence": "CC0 1.0 (public domain)",
+  "page": "https://freesound.org/people/SukritSen/sounds/398077",
+  "source": "freesound",
+  "query": "steam hiss",
+  "kind": "oneshot",
+  "seconds": 3.0,
+  "check": "event stands 48 dB above the quiet parts, at 0.53 s"
+ },
+ "whoosh_air": {
+  "title": "clip 1 of pack_1103",
+  "creator": "supplied by the user",
+  "licence": "the user's own sound pack",
+  "kind": "oneshot",
+  "seconds": 0.97,
+  "what": "whoosh (the click at the end removed)",
+  "where": "camera whips and fast moves"
+ },
+ "bell_pop": {
+  "title": "clip 2 of pack_1103",
+  "creator": "supplied by the user",
+  "licence": "the user's own sound pack",
+  "kind": "oneshot",
+  "seconds": 0.86,
+  "what": "pop in / pop out with a bell-like ring",
+  "where": "something popping in or out of the picture"
+ },
+ "loading_soft": {
+  "title": "clip 3 of pack_1103",
+  "creator": "supplied by the user",
+  "licence": "the user's own sound pack",
+  "kind": "oneshot",
+  "seconds": 1.03,
+  "what": "soft loading sound",
+  "where": "when something is loading, filling or getting ready"
+ },
+ "pop_soft_in": {
+  "title": "clip 4 of pack_1103",
+  "creator": "supplied by the user",
+  "licence": "the user's own sound pack",
+  "kind": "oneshot",
+  "seconds": 0.17,
+  "what": "soft pop-in",
+  "where": "a gentle appearance; a good default pop"
+ },
+ "camera_shutter": {
+  "title": "clip 5 of pack_1103",
+  "creator": "supplied by the user",
+  "licence": "the user's own sound pack",
+  "kind": "oneshot",
+  "seconds": 0.64,
+  "what": "camera shutter",
+  "where": "a snapshot, a freeze, a reveal held like a photo"
+ },
+ "riser": {
+  "title": "clip 6 of pack_1103",
+  "creator": "supplied by the user",
+  "licence": "the user's own sound pack",
+  "kind": "oneshot",
+  "seconds": 1.84,
+  "what": "riser",
+  "where": "building up to a cut or a reveal"
+ },
+ "riser_fear": {
+  "title": "clip 7 of pack_1103",
+  "creator": "supplied by the user",
+  "licence": "the user's own sound pack",
+  "kind": "oneshot",
+  "seconds": 7.15,
+  "what": "fear riser (long)",
+  "where": "dread building: the threat approaches, before the disaster"
+ },
+ "whoosh_quick": {
+  "title": "clip 8 of pack_1103",
+  "creator": "supplied by the user",
+  "licence": "the user's own sound pack",
+  "kind": "oneshot",
+  "seconds": 0.23,
+  "what": "soft quick whoosh",
+  "where": "small fast moves: a gesture, a quick pan, an object passing"
+ },
+ "clock_tick": {
+  "title": "clip 10 of pack_1103",
+  "creator": "supplied by the user",
+  "licence": "the user's own sound pack",
+  "kind": "oneshot",
+  "seconds": 2.98,
+  "what": "ticking clock",
+  "where": "time passing, waiting, a countdown"
+ },
+ "pop_soft": {
+  "title": "clip 11 of pack_1103",
+  "creator": "supplied by the user",
+  "licence": "the user's own sound pack",
+  "kind": "oneshot",
+  "seconds": 0.12,
+  "what": "soft pop",
+  "where": "small appearances and face changes"
+ },
+ "loading_anim": {
+  "title": "clip 12 of pack_1103",
+  "creator": "supplied by the user",
+  "licence": "the user's own sound pack",
+  "kind": "oneshot",
+  "seconds": 3.81,
+  "what": "soft loading for animation",
+  "where": "under something being built, drawn or assembled on screen"
+ },
+ "money": {
+  "title": "clip 17 of pack_1103",
+  "creator": "supplied by the user",
+  "licence": "the user's own sound pack",
+  "kind": "oneshot",
+  "seconds": 0.83,
+  "what": "money sound",
+  "where": "money, prices, treasure, a reward"
+ },
+ "pop_b": {
+  "title": "clip 18 of pack_1103",
+  "creator": "supplied by the user",
+  "licence": "the user's own sound pack",
+  "kind": "oneshot",
+  "seconds": 0.76,
+  "what": "pop",
+  "where": "appearances; alternate with the other pops"
+ },
+ "click": {
+  "title": "clip 19 of pack_1103",
+  "creator": "supplied by the user",
+  "licence": "the user's own sound pack",
+  "kind": "oneshot",
+  "seconds": 0.19,
+  "what": "click",
+  "where": "a switch, a decision, a small precise action"
+ },
+ "whoosh_short": {
+  "title": "clip 20 of pack_1103",
+  "creator": "supplied by the user",
+  "licence": "the user's own sound pack",
+  "kind": "oneshot",
+  "seconds": 0.15,
+  "what": "whoosh",
+  "where": "camera whips and fast cuts; alternate with whoosh_air"
+ },
+ "riser_burst": {
+  "title": "clip 23 of pack_1103",
+  "creator": "supplied by the user",
+  "licence": "the user's own sound pack",
+  "kind": "oneshot",
+  "seconds": 2.31,
+  "what": "soft riser that starts slow and then bursts",
+  "where": "a build that ends in an impact or a big reveal"
+ },
+ "pop_c": {
+  "title": "clip 25 of pack_1103",
+  "creator": "supplied by the user",
+  "licence": "the user's own sound pack",
+  "kind": "oneshot",
+  "seconds": 0.23,
+  "what": "pop",
+  "where": "appearances; alternate with the other pops"
+ },
+ "transition": {
+  "title": "clip 31 of pack_1103",
+  "creator": "supplied by the user",
+  "licence": "the user's own sound pack",
+  "kind": "oneshot",
+  "seconds": 0.77,
+  "what": "transition sound",
+  "where": "transitions and cuts to a new place or time"
+ },
+ "drum_hit": {
+  "title": "[Sky]BassDrum050.aif",
+  "creator": "ErrorCell",
+  "licence": "CC0 1.0 (public domain)",
+  "page": "https://freesound.org/people/ErrorCell/sounds/36541",
+  "source": "freesound",
+  "query": "bass drum hit single",
+  "kind": "oneshot",
+  "seconds": 1.5,
+  "check": "event stands 111 dB above the quiet parts, at 0.00 s"
+ },
+ "growl": {
+  "title": "dragon growl short idle 2.aiff",
+  "creator": "bevibeldesign",
+  "licence": "CC0 1.0 (public domain)",
+  "page": "https://freesound.org/people/bevibeldesign/sounds/315774",
+  "source": "freesound",
+  "query": "dragon growl",
+  "kind": "oneshot",
+  "seconds": 1.65,
+  "check": "event stands 51 dB above the quiet parts, at 0.45 s"
+ },
+ "snore": {
+  "title": "Fast Snore .wav",
+  "creator": "bsmacbride",
+  "licence": "CC0 1.0 (public domain)",
+  "page": "https://freesound.org/people/bsmacbride/sounds/108519",
+  "source": "freesound",
+  "query": "snoring",
+  "kind": "oneshot",
+  "seconds": 1.75,
+  "check": "event stands 51 dB above the quiet parts, at 3.26 s"
+ },
+ "crickets": {
+  "title": "Wind through the palm trees and some crickets chirping in the day (Gran Sabana, Venezuela)",
+  "creator": "felix.blume",
+  "licence": "CC0 1.0 (public domain)",
+  "page": "https://freesound.org/people/felix.blume/sounds/384550",
+  "source": "freesound",
+  "query": "crickets chirping",
+  "kind": "loop",
+  "seconds": 30.0,
+  "check": "loudness spread 1.5 dB"
+ },
+ "metal_snap": {
+  "title": "Cracking, snapping, and clanging (metal can)",
+  "creator": "Ashley12275",
+  "licence": "CC0 1.0 (public domain)",
+  "page": "https://freesound.org/people/Ashley12275/sounds/518731",
+  "source": "freesound",
+  "query": "metal snap break",
+  "kind": "oneshot",
+  "seconds": 1.0,
+  "check": "event stands 53 dB above the quiet parts, at 2.84 s"
+ },
+ "fire_burst": {
+  "title": "Flamethrower.wav",
+  "creator": "MATRIXXX_",
+  "licence": "CC0 1.0 (public domain)",
+  "page": "https://freesound.org/people/MATRIXXX_/sounds/459884",
+  "source": "freesound",
+  "query": "flamethrower",
+  "kind": "oneshot",
+  "seconds": 1.6,
+  "check": "event stands 23 dB above the quiet parts, at 0.00 s"
+ },
+ "bell_toll": {
+  "title": "Church Bell.wav",
+  "creator": "MVMTech",
+  "licence": "CC0 1.0 (public domain)",
+  "page": "https://freesound.org/people/MVMTech/sounds/569356",
+  "source": "freesound",
+  "query": "bell toll",
+  "kind": "oneshot",
+  "seconds": 3.5,
+  "check": "event stands 54 dB above the quiet parts, at 0.00 s"
+ },
+ "crowd_murmur": {
+  "title": "Large Crowd Talking",
+  "creator": "JonasTisell",
+  "licence": "CC0 1.0 (public domain)",
+  "page": "https://freesound.org/people/JonasTisell/sounds/727501",
+  "source": "freesound",
+  "query": "crowd talking",
+  "kind": "loop",
+  "seconds": 30.0,
+  "check": "loudness spread 1.1 dB"
+ },
+ "meow": {
+  "title": "Cat meow",
+  "creator": "philsapphire",
+  "licence": "CC0 1.0 (public domain)",
+  "page": "https://freesound.org/people/philsapphire/sounds/256452",
+  "source": "freesound",
+  "query": "cat meow",
+  "kind": "oneshot",
+  "seconds": 1.38,
+  "check": "event stands 36 dB above the quiet parts, at 0.17 s"
+ },
+ "kitten_mew": {
+  "title": "Cat Meow1.wav",
+  "creator": "steffcaffrey",
+  "licence": "CC0 1.0 (public domain)",
+  "page": "https://freesound.org/people/steffcaffrey/sounds/262312",
+  "source": "freesound",
+  "query": "kitten meow",
+  "kind": "oneshot",
+  "seconds": 0.6,
+  "check": "event stands 36 dB above the quiet parts, at 0.03 s"
+ },
+ "wind": {
+  "title": "Wind gusts in city park",
+  "creator": "CalebLopez",
+  "licence": "CC0 1.0 (public domain)",
+  "page": "https://freesound.org/people/CalebLopez/sounds/621783",
+  "source": "freesound",
+  "query": "wind gusts",
+  "kind": "loop",
+  "seconds": 30.0,
+  "check": "loudness spread 2.6 dB"
+ },
+ "bird_screech": {
+  "title": "Hawk 1 .wav",
+  "creator": "basedMedia",
+  "licence": "CC0 1.0 (public domain)",
+  "page": "https://freesound.org/people/basedMedia/sounds/548117",
+  "source": "freesound",
+  "query": "hawk",
+  "kind": "oneshot",
+  "seconds": 2.0,
+  "check": "event stands 58 dB above the quiet parts, at 0.03 s"
+ },
+ "wing_flap": {
+  "title": "Large bird wing flutter.wav",
+  "creator": "anebulafont",
+  "licence": "CC0 1.0 (public domain)",
+  "page": "https://freesound.org/people/anebulafont/sounds/651753",
+  "source": "freesound",
+  "query": "large wings flapping",
+  "kind": "oneshot",
+  "seconds": 1.6,
+  "check": "event stands 61 dB above the quiet parts, at 1.45 s"
+ },
+ "sneeze": {
+  "title": "Man Sneezing Sneeze",
+  "creator": "deleted_user_7146007",
+  "licence": "CC0 1.0 (public domain)",
+  "page": "https://freesound.org/people/deleted_user_7146007/sounds/383785",
+  "source": "freesound",
+  "query": "sneeze",
+  "kind": "oneshot",
+  "seconds": 1.3,
+  "check": "event stands 105 dB above the quiet parts, at 1.02 s"
+ },
+ "whistle": {
+  "title": "police whistle nearby good detail and echo India.flac",
+  "creator": "kyles",
+  "licence": "CC0 1.0 (public domain)",
+  "page": "https://freesound.org/people/kyles/sounds/451464",
+  "source": "freesound",
+  "query": "police whistle",
+  "kind": "oneshot",
+  "seconds": 1.4,
+  "check": "event stands 19 dB above the quiet parts, at 0.00 s"
+ },
+ "water_spray": {
+  "title": "Garden Hose Spraying",
+  "creator": "deleted_user_7146007",
+  "licence": "CC0 1.0 (public domain)",
+  "page": "https://freesound.org/people/deleted_user_7146007/sounds/383713",
+  "source": "freesound",
+  "query": "garden hose spraying",
+  "kind": "loop",
+  "seconds": 12.78,
+  "check": "loudness spread 2.0 dB"
+ },
+ "squeak": {
+  "title": "Rat.ogg",
+  "creator": "egomassive",
+  "licence": "CC0 1.0 (public domain)",
+  "page": "https://freesound.org/people/egomassive/sounds/536753",
+  "source": "freesound",
+  "query": "mouse squeak",
+  "kind": "oneshot",
+  "seconds": 0.8,
+  "check": "event stands 45 dB above the quiet parts, at 0.11 s"
+ }
+}

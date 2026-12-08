@@ -1,0 +1,62 @@
+[
+ {
+  "n": 1,
+  "id": "01",
+  "t": 0,
+  "dur": 1,
+  "line": ".",
+  "look": "DAY_SUN",
+  "set": "nightField",
+  "camera": "very wide"
+ },
+ {
+  "n": 2,
+  "id": "02",
+  "t": 1,
+  "dur": 1,
+  "line": ".",
+  "look": "DAY_SUN",
+  "set": "nightField",
+  "camera": "very wide"
+ },
+ {
+  "n": 3,
+  "id": "03",
+  "t": 2,
+  "dur": 1,
+  "line": ".",
+  "look": "DAY_SUN",
+  "set": "nightField",
+  "camera": "very wide"
+ },
+ {
+  "n": 4,
+  "id": "04",
+  "t": 3,
+  "dur": 1,
+  "line": ".",
+  "look": "DAY_SUN",
+  "set": "nightField",
+  "camera": "very wide"
+ },
+ {
+  "n": 5,
+  "id": "05",
+  "t": 4,
+  "dur": 1,
+  "line": ".",
+  "look": "DAY_SUN",
+  "set": "nightField",
+  "camera": "very wide"
+ },
+ {
+  "n": 6,
+  "id": "06",
+  "t": 5,
+  "dur": 1.03,
+  "line": ".",
+  "look": "DAY_SUN",
+  "set": "nightField",
+  "camera": "very wide"
+ }
+]

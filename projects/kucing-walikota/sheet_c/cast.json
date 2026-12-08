@@ -1,0 +1,48 @@
+{
+ "anak1": {
+  "skin": "#e0b08a",
+  "hair": {
+   "style": "ponytail",
+   "color": "#3a2418"
+  },
+  "outfit": {
+   "torso": {
+    "kind": "plain",
+    "color": "#e8508a"
+   },
+   "sleeves": {
+    "color": "#e8508a",
+    "length": 0.4
+   },
+   "legs": {
+    "color": "#f4f2ee",
+    "length": 0.55,
+    "shoes": "#ffffff"
+   }
+  }
+ },
+ "anak2": {
+  "skin": "#8a5a3a",
+  "hair": {
+   "style": "curly",
+   "color": "#1c1a1a"
+  },
+  "outfit": {
+   "torso": {
+    "kind": "stripes",
+    "color": "#4ab04a",
+    "color2": "#f4f2ee",
+    "bands": 4
+   },
+   "sleeves": {
+    "color": "#4ab04a",
+    "length": 0.4
+   },
+   "legs": {
+    "color": "#3a3a46",
+    "length": 0.55,
+    "shoes": "#141826"
+   }
+  }
+ }
+}

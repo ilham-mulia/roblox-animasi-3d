@@ -1,0 +1,109 @@
+[
+ {
+  "name": "fire_burst",
+  "query": "flamethrower",
+  "kind": "oneshot",
+  "min": 0.3,
+  "max": 8,
+  "keep": 1.6,
+  "avoid": [
+   "ll-q",
+   "(eng)",
+   "cooldown"
+  ]
+ },
+ {
+  "name": "fire",
+  "query": "fire crackling",
+  "kind": "loop",
+  "min": 15,
+  "max": 400
+ },
+ {
+  "name": "bell_toll",
+  "query": "bell toll",
+  "kind": "oneshot",
+  "min": 1,
+  "max": 20,
+  "keep": 3.5,
+  "avoid": [
+   "alarm",
+   "crows",
+   "space"
+  ]
+ },
+ {
+  "name": "drum_hit",
+  "query": "bass drum hit single",
+  "kind": "oneshot",
+  "min": 0.2,
+  "max": 6,
+  "keep": 1.5
+ },
+ {
+  "name": "growl",
+  "query": "dragon growl",
+  "kind": "oneshot",
+  "min": 0.5,
+  "max": 10,
+  "keep": 2.5
+ },
+ {
+  "name": "snore",
+  "query": "snoring",
+  "kind": "oneshot",
+  "min": 1,
+  "max": 15,
+  "keep": 3.0,
+  "avoid": [
+   "ooh",
+   "dog",
+   "tish"
+  ]
+ },
+ {
+  "name": "crowd_murmur",
+  "query": "crowd talking",
+  "kind": "loop",
+  "min": 8,
+  "max": 240,
+  "avoid": [
+   "shouting",
+   "stadium"
+  ]
+ },
+ {
+  "name": "crowd_panic",
+  "query": "crowd panic screaming",
+  "kind": "loop",
+  "min": 4,
+  "max": 120
+ },
+ {
+  "name": "crickets",
+  "query": "crickets chirping",
+  "kind": "loop",
+  "min": 10,
+  "max": 240,
+  "avoid": [
+   "walking",
+   "footsteps"
+  ]
+ },
+ {
+  "name": "metal_snap",
+  "query": "metal snap break",
+  "kind": "oneshot",
+  "min": 0.1,
+  "max": 5,
+  "keep": 1.0
+ },
+ {
+  "name": "hiss",
+  "query": "steam hiss",
+  "kind": "oneshot",
+  "min": 0.3,
+  "max": 15,
+  "keep": 3.0
+ }
+]

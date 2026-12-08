@@ -1,0 +1,1022 @@
+[
+ {
+  "n": 1,
+  "id": "001_kota",
+  "t": 0,
+  "dur": 1.43,
+  "line": "Di kota ini, ada",
+  "look": "DAY_SUN",
+  "set": "nightField",
+  "camera": "very wide, push-in 39 %"
+ },
+ {
+  "n": 2,
+  "id": "002_naga",
+  "t": 1.43,
+  "dur": 2.43,
+  "line": "naga tidur di atas menara jam.",
+  "look": "DAY_SUN",
+  "set": "nightField",
+  "camera": "wide, push-in 34 %"
+ },
+ {
+  "n": 3,
+  "id": "003_dentang",
+  "t": 3.87,
+  "dur": 1.7,
+  "line": "Tiap kali jam berdentang,",
+  "look": "DAY_SUN",
+  "set": "nightField",
+  "camera": "close-up, push-in 30 %, shake"
+ },
+ {
+  "n": 4,
+  "id": "004_diam",
+  "t": 5.57,
+  "dur": 2.23,
+  "line": "seluruh kota wajib diam.",
+  "look": "DAY_SUN",
+  "set": "nightField",
+  "camera": "wide, push-in 27 %"
+ },
+ {
+  "n": 5,
+  "id": "005_pedagang",
+  "t": 7.8,
+  "dur": 1.57,
+  "line": "Pedagang berhenti teriak,",
+  "look": "DAY_SUN",
+  "set": "fireStreet",
+  "camera": "medium, push-in 27 %"
+ },
+ {
+  "n": 6,
+  "id": "006_mobil",
+  "t": 9.37,
+  "dur": 1.47,
+  "line": "mobil matiin mesin,",
+  "look": "DAY_SUN",
+  "set": "fireStreet",
+  "camera": "medium, push-in 35 %"
+ },
+ {
+  "n": 7,
+  "id": "007_bayi",
+  "t": 10.83,
+  "dur": 1.33,
+  "line": "bayi langsung dikasih dot.",
+  "look": "DAY_SUN",
+  "set": "fireStreet",
+  "camera": "medium, push-in 24 %"
+ },
+ {
+  "n": 8,
+  "id": "008_duabelas",
+  "t": 12.17,
+  "dur": 1.93,
+  "line": "Dua belas detik.",
+  "look": "DAY_SUN",
+  "set": "nightField",
+  "camera": "close-up, push-in 41 %"
+ },
+ {
+  "n": 9,
+  "id": "009_suara",
+  "t": 14.1,
+  "dur": 1.63,
+  "line": "Nggak boleh ada suara.",
+  "look": "DAY_SUN",
+  "set": "nightField",
+  "camera": "close-up, push-in 28 %"
+ },
+ {
+  "n": 10,
+  "id": "010_bersuara",
+  "t": 15.73,
+  "dur": 1.43,
+  "line": "Yang bersuara, naganya",
+  "look": "DAY_SUN",
+  "set": "nightField",
+  "camera": "medium, push-in 21 %"
+ },
+ {
+  "n": 11,
+  "id": "011_bukamata",
+  "t": 17.17,
+  "dur": 1.4,
+  "line": "buka satu mata.",
+  "look": "DAY_SUN",
+  "set": "nightField",
+  "camera": "medium, push-in 14 %, shake"
+ },
+ {
+  "n": 12,
+  "id": "012_nyembur",
+  "t": 18.57,
+  "dur": 1.17,
+  "line": "Terus dia nyembur,",
+  "look": "DAY_SUN",
+  "set": "nightField",
+  "camera": "very wide, push-in 27 %, shake"
+ },
+ {
+  "n": 13,
+  "id": "013_orangitu",
+  "t": 19.73,
+  "dur": 1.3,
+  "line": "cuma ke orang itu.",
+  "look": "DAY_SUN",
+  "set": "nightField",
+  "camera": "wide, push-in 25 %"
+ },
+ {
+  "n": 14,
+  "id": "014_ojan",
+  "t": 21.03,
+  "dur": 1.13,
+  "line": "Kayak Bang Ojan,",
+  "look": "DAY_SUN",
+  "set": "nightField",
+  "camera": "medium, whip-in, push-in 37 %"
+ },
+ {
+  "n": 15,
+  "id": "015_konten",
+  "t": 22.17,
+  "dur": 1.77,
+  "line": "yang lagi bikin konten di alun-alun.",
+  "look": "DAY_SUN",
+  "set": "nightField",
+  "camera": "wide, push-in 25 %"
+ },
+ {
+  "n": 16,
+  "id": "016_ketiga",
+  "t": 23.93,
+  "dur": 1.27,
+  "line": "Pas dentang ketiga,",
+  "look": "DAY_SUN",
+  "set": "nightField",
+  "camera": "close-up, push-in 6 %, shake"
+ },
+ {
+  "n": 17,
+  "id": "017_teriak",
+  "t": 25.2,
+  "dur": 0.67,
+  "line": "dia teriak,",
+  "look": "DAY_SUN",
+  "set": "nightField",
+  "camera": "close-up"
+ },
+ {
+  "n": 18,
+  "id": "018_halo",
+  "t": 25.87,
+  "dur": 1.3,
+  "line": "\"Halo, guys!\"",
+  "look": "DAY_SUN",
+  "set": "nightField",
+  "camera": "close-up, push-in 28 %"
+ },
+ {
+  "n": 19,
+  "id": "019_wus",
+  "t": 27.17,
+  "dur": 0.77,
+  "line": "Wus!",
+  "look": "DAY_SUN",
+  "set": "nightField",
+  "camera": "wide, push-in 19 %, shake"
+ },
+ {
+  "n": 20,
+  "id": "020_utuh",
+  "t": 27.93,
+  "dur": 1.93,
+  "line": "Bang Ojan berdiri utuh sedetik.",
+  "look": "DAY_SUN",
+  "set": "nightField",
+  "camera": "close-up, push-in 24 %"
+ },
+ {
+  "n": 21,
+  "id": "021_abu",
+  "t": 29.87,
+  "dur": 1.77,
+  "line": "Terus runtuh jadi abu.",
+  "look": "DAY_SUN",
+  "set": "nightField",
+  "camera": "close-up, shake"
+ },
+ {
+  "n": 22,
+  "id": "022_hp",
+  "t": 31.63,
+  "dur": 2.13,
+  "line": "HP-nya masih ngerekam di tanah.",
+  "look": "DAY_SUN",
+  "set": "nightField",
+  "camera": "close-up, push-in 13 %"
+ },
+ {
+  "n": 23,
+  "id": "023_sebelah",
+  "t": 33.77,
+  "dur": 1.7,
+  "line": "Orang di sebelahnya nggak kena.",
+  "look": "DAY_SUN",
+  "set": "nightField",
+  "camera": "medium, push-in 24 %"
+ },
+ {
+  "n": 24,
+  "id": "024_eskrim",
+  "t": 35.47,
+  "dur": 1.6,
+  "line": "Es krimnya aja nggak meleleh.",
+  "look": "DAY_SUN",
+  "set": "nightField",
+  "camera": "close-up, push-in 9 %"
+ },
+ {
+  "n": 25,
+  "id": "025_tigaratus",
+  "t": 37.07,
+  "dur": 1.97,
+  "line": "Tiga ratus tahun,",
+  "look": "DAY_SUN",
+  "set": "nightField",
+  "camera": "very wide, push-in 25 %, rising"
+ },
+ {
+  "n": 26,
+  "id": "026_meleset",
+  "t": 39.03,
+  "dur": 2.23,
+  "line": "semburannya nggak pernah meleset satu senti,",
+  "look": "DAY_SUN",
+  "set": "nightField",
+  "camera": "very wide, push-in 23 %"
+ },
+ {
+  "n": 27,
+  "id": "027_kenapa",
+  "t": 41.27,
+  "dur": 3.27,
+  "line": "dan nggak ada yang tahu kenapa harus dua belas detik.",
+  "look": "DAY_SUN",
+  "set": "nightField",
+  "camera": "close-up, push-in 45 %"
+ },
+ {
+  "n": 28,
+  "id": "028_aku",
+  "t": 44.53,
+  "dur": 1.53,
+  "line": "Masalahnya, aku cegukan",
+  "look": "DAY_SUN",
+  "set": "nightField",
+  "camera": "medium, whip-in, push-in 47 %, shake"
+ },
+ {
+  "n": 29,
+  "id": "029_lahir",
+  "t": 46.07,
+  "dur": 2.4,
+  "line": "dari lahir, dan nggak pernah berhenti.",
+  "look": "DAY_SUN",
+  "set": "nightField",
+  "camera": "close-up, shake"
+ },
+ {
+  "n": 30,
+  "id": "030_tiapdetik",
+  "t": 48.47,
+  "dur": 2.07,
+  "line": "Satu kali tiap detik, pas banget,",
+  "look": "DAY_SUN",
+  "set": "nightField",
+  "camera": "wide, push-in 20 %, shake"
+ },
+ {
+  "n": 31,
+  "id": "031_jarum",
+  "t": 50.53,
+  "dur": 0.67,
+  "line": "kayak jarum jam.",
+  "look": "DAY_SUN",
+  "set": "nightField",
+  "camera": "close-up"
+ },
+ {
+  "n": 32,
+  "id": "032_ejek",
+  "t": 51.2,
+  "dur": 1.47,
+  "line": "Anak-anak manggil aku",
+  "look": "DAY_SUN",
+  "set": "nightField",
+  "camera": "medium, push-in 29 %"
+ },
+ {
+  "n": 33,
+  "id": "033_jamrusak",
+  "t": 52.67,
+  "dur": 0.87,
+  "line": "Si Jam Rusak.",
+  "look": "DAY_SUN",
+  "set": "nightField",
+  "camera": "medium, shake"
+ },
+ {
+  "n": 34,
+  "id": "034_rumah",
+  "t": 53.53,
+  "dur": 1.6,
+  "line": "Tiap jam berdentang,",
+  "look": "INTERIOR_NEUTRAL",
+  "set": "kitchen",
+  "camera": "medium, push-in 34 %, shake"
+ },
+ {
+  "n": 35,
+  "id": "035_syal",
+  "t": 55.13,
+  "dur": 2.03,
+  "line": "Ibu nutup mulutku pakai syal merahnya.",
+  "look": "INTERIOR_NEUTRAL",
+  "set": "kitchen",
+  "camera": "close-up"
+ },
+ {
+  "n": 36,
+  "id": "036_tahan",
+  "t": 57.17,
+  "dur": 0.9,
+  "line": "\"Tahan, Nak.",
+  "look": "INTERIOR_NEUTRAL",
+  "set": "kitchen",
+  "camera": "close-up, push-in 12 %"
+ },
+ {
+  "n": 37,
+  "id": "037_hitung",
+  "t": 58.07,
+  "dur": 1.63,
+  "line": "Hitung sampai dua belas.\"",
+  "look": "INTERIOR_NEUTRAL",
+  "set": "kitchen",
+  "camera": "medium"
+ },
+ {
+  "n": 38,
+  "id": "038_tiapjam",
+  "t": 59.7,
+  "dur": 2.37,
+  "line": "Dua belas detik, tiap jam,",
+  "look": "INTERIOR_NEUTRAL",
+  "set": "kitchen",
+  "camera": "close-up, push-in 12 %"
+ },
+ {
+  "n": 39,
+  "id": "039_seumur",
+  "t": 62.07,
+  "dur": 1.3,
+  "line": "seumur hidupku.",
+  "look": "DAY_SUN",
+  "set": "nightField",
+  "camera": "medium, push-in 27 %"
+ },
+ {
+  "n": 40,
+  "id": "040_malam",
+  "t": 63.37,
+  "dur": 1.3,
+  "line": "Sampai suatu malam,",
+  "look": "NIGHT_EMBER",
+  "set": "nightField",
+  "camera": "very wide, push-in 33 %, rising"
+ },
+ {
+  "n": 41,
+  "id": "041_berhenti",
+  "t": 64.67,
+  "dur": 1.37,
+  "line": "jam itu berhenti.",
+  "look": "NIGHT_EMBER",
+  "set": "nightField",
+  "camera": "close-up, push-in 30 %, shake"
+ },
+ {
+  "n": 42,
+  "id": "042_macet",
+  "t": 66.03,
+  "dur": 1.77,
+  "line": "Jarumnya macet di angka dua belas.",
+  "look": "NIGHT_EMBER",
+  "set": "nightField",
+  "camera": "close-up, push-in 5 %"
+ },
+ {
+  "n": 43,
+  "id": "043_dentang0",
+  "t": 67.8,
+  "dur": 1.23,
+  "line": "Nggak ada dentang,",
+  "look": "NIGHT_EMBER",
+  "set": "nightField",
+  "camera": "medium, push-in 30 %"
+ },
+ {
+  "n": 44,
+  "id": "044_detak0",
+  "t": 69.03,
+  "dur": 1.1,
+  "line": "nggak ada detak.",
+  "look": "NIGHT_EMBER",
+  "set": "nightField",
+  "camera": "wide, push-in 26 %"
+ },
+ {
+  "n": 45,
+  "id": "045_matakedua",
+  "t": 70.13,
+  "dur": 2.23,
+  "line": "Dan naganya buka mata kedua.",
+  "look": "NIGHT_EMBER",
+  "set": "nightField",
+  "camera": "medium, push-in 11 %, shake"
+ },
+ {
+  "n": 46,
+  "id": "046_darmo",
+  "t": 72.37,
+  "dur": 1.4,
+  "line": "Kakek Darmo, penjaga jam,",
+  "look": "NIGHT_EMBER",
+  "set": "nightField",
+  "camera": "close-up, push-in 30 %"
+ },
+ {
+  "n": 47,
+  "id": "047_benerin",
+  "t": 73.77,
+  "dur": 1.8,
+  "line": "naik buat benerin gigi rodanya.",
+  "look": "NIGHT_EMBER",
+  "set": "nightField",
+  "camera": "medium, push-in 29 %"
+ },
+ {
+  "n": 48,
+  "id": "048_patah",
+  "t": 75.57,
+  "dur": 2.1,
+  "line": "Gigi rodanya patah di tangannya.",
+  "look": "NIGHT_EMBER",
+  "set": "nightField",
+  "camera": "close-up, push-in 29 %, shake"
+ },
+ {
+  "n": 49,
+  "id": "049_wali",
+  "t": 77.67,
+  "dur": 2.4,
+  "line": "Pak Wali muter rekaman suara lonceng dari speaker,",
+  "look": "NIGHT_EMBER",
+  "set": "nightField",
+  "camera": "medium, push-in 27 %"
+ },
+ {
+  "n": 50,
+  "id": "050_meleleh",
+  "t": 80.07,
+  "dur": 1.33,
+  "line": "dan speakernya meleleh.",
+  "look": "NIGHT_EMBER",
+  "set": "nightField",
+  "camera": "medium, push-in 27 %, shake"
+ },
+ {
+  "n": 51,
+  "id": "051_pemadam",
+  "t": 81.4,
+  "dur": 2.13,
+  "line": "Pemadam kebakaran mukul drum besar",
+  "look": "NIGHT_EMBER",
+  "set": "nightField",
+  "camera": "medium, push-in 27 %"
+ },
+ {
+  "n": 52,
+  "id": "052_gantidentang",
+  "t": 83.53,
+  "dur": 1.5,
+  "line": "buat ganti dentang jam.",
+  "look": "NIGHT_EMBER",
+  "set": "nightField",
+  "camera": "medium, push-in 28 %"
+ },
+ {
+  "n": 53,
+  "id": "053_dung1",
+  "t": 85.03,
+  "dur": 0.6,
+  "line": "Dung,",
+  "look": "NIGHT_EMBER",
+  "set": "nightField",
+  "camera": "medium, push-in 7 %, shake"
+ },
+ {
+  "n": 54,
+  "id": "054_dung2",
+  "t": 85.63,
+  "dur": 0.53,
+  "line": "dung,",
+  "look": "NIGHT_EMBER",
+  "set": "nightField",
+  "camera": "medium, push-in 18 %, shake"
+ },
+ {
+  "n": 55,
+  "id": "055_dung3",
+  "t": 86.17,
+  "dur": 1.03,
+  "line": "dung.",
+  "look": "NIGHT_EMBER",
+  "set": "nightField",
+  "camera": "wide, push-in 12 %, shake"
+ },
+ {
+  "n": 56,
+  "id": "056_stik",
+  "t": 87.2,
+  "dur": 2.83,
+  "line": "Yang tersisa cuma dua stik drum berasap.",
+  "look": "NIGHT_EMBER",
+  "set": "nightField",
+  "camera": "close-up, push-in 9 %"
+ },
+ {
+  "n": 57,
+  "id": "057_angkat",
+  "t": 90.03,
+  "dur": 1.6,
+  "line": "Naganya mulai ngangkat kepala,",
+  "look": "NIGHT_EMBER",
+  "set": "nightField",
+  "camera": "very wide, push-in 26 %, rising, shake"
+ },
+ {
+  "n": 58,
+  "id": "058_asap",
+  "t": 91.63,
+  "dur": 2.43,
+  "line": "dan asap keluar dari hidungnya.",
+  "look": "NIGHT_EMBER",
+  "set": "nightField",
+  "camera": "medium, push-in 17 %"
+ },
+ {
+  "n": 59,
+  "id": "059_kotadiam",
+  "t": 94.07,
+  "dur": 1.8,
+  "line": "Seluruh kota diam.",
+  "look": "NIGHT_EMBER",
+  "set": "nightField",
+  "camera": "wide, push-in 26 %"
+ },
+ {
+  "n": 60,
+  "id": "060_tengah",
+  "t": 95.87,
+  "dur": 1.9,
+  "line": "Dan di tengah diam itu…",
+  "look": "NIGHT_EMBER",
+  "set": "nightField",
+  "camera": "medium, push-in 4 %"
+ },
+ {
+  "n": 61,
+  "id": "061_cegukan",
+  "t": 97.77,
+  "dur": 1.2,
+  "line": "aku cegukan.",
+  "look": "NIGHT_EMBER",
+  "set": "nightField",
+  "camera": "close-up, shake"
+ },
+ {
+  "n": 62,
+  "id": "062_hik1",
+  "t": 98.97,
+  "dur": 1,
+  "line": "Hik.",
+  "look": "NIGHT_EMBER",
+  "set": "nightField",
+  "camera": "close-up, push-in 4 %, shake"
+ },
+ {
+  "n": 63,
+  "id": "063_noleh",
+  "t": 99.97,
+  "dur": 1.87,
+  "line": "Semua orang noleh ke aku.",
+  "look": "NIGHT_EMBER",
+  "set": "nightField",
+  "camera": "medium, push-in 23 %"
+ },
+ {
+  "n": 64,
+  "id": "064_meluk",
+  "t": 101.83,
+  "dur": 2,
+  "line": "Ibu meluk aku erat banget.",
+  "look": "NIGHT_EMBER",
+  "set": "nightField",
+  "camera": "close-up, push-in 7 %"
+ },
+ {
+  "n": 65,
+  "id": "065_nggaknyembur",
+  "t": 103.83,
+  "dur": 1.93,
+  "line": "Tapi naganya nggak nyembur.",
+  "look": "NIGHT_EMBER",
+  "set": "nightField",
+  "camera": "medium, push-in 17 %"
+ },
+ {
+  "n": 66,
+  "id": "066_menguap",
+  "t": 105.77,
+  "dur": 1.53,
+  "line": "Naganya menguap.",
+  "look": "NIGHT_EMBER",
+  "set": "nightField",
+  "camera": "medium, push-in 12 %"
+ },
+ {
+  "n": 67,
+  "id": "067_ngerti",
+  "t": 107.3,
+  "dur": 1.7,
+  "line": "Saat itu aku ngerti.",
+  "look": "NIGHT_EMBER",
+  "set": "nightField",
+  "camera": "close-up, whip-in, push-in 31 %"
+ },
+ {
+  "n": 68,
+  "id": "068_bencisuara",
+  "t": 109,
+  "dur": 1.43,
+  "line": "Naga itu nggak benci suara.",
+  "look": "NIGHT_EMBER",
+  "set": "nightField",
+  "camera": "wide, push-in 28 %"
+ },
+ {
+  "n": 69,
+  "id": "069_detak",
+  "t": 110.43,
+  "dur": 2.83,
+  "line": "Dia benci suara yang nutupin detak jam.",
+  "look": "NIGHT_EMBER",
+  "set": "nightField",
+  "camera": "medium, push-in 37 %"
+ },
+ {
+  "n": 70,
+  "id": "070_bukanbuatkita",
+  "t": 113.27,
+  "dur": 2.07,
+  "line": "Dua belas detik itu bukan buat kita,",
+  "look": "DUSK_MAGENTA",
+  "set": "nightField",
+  "camera": "wide, push-in 26 %"
+ },
+ {
+  "n": 71,
+  "id": "071_buatdia",
+  "t": 115.33,
+  "dur": 2.7,
+  "line": "tapi buat dia, biar bisa denger detaknya.",
+  "look": "DUSK_MAGENTA",
+  "set": "nightField",
+  "camera": "medium, push-in 24 %"
+ },
+ {
+  "n": 72,
+  "id": "072_jammati",
+  "t": 118.03,
+  "dur": 2.2,
+  "line": "Dan sekarang, jamnya mati.",
+  "look": "NIGHT_EMBER",
+  "set": "nightField",
+  "camera": "close-up, push-in 7 %, shake"
+ },
+ {
+  "n": 73,
+  "id": "073_lepas",
+  "t": 120.23,
+  "dur": 1.23,
+  "line": "Aku lepas syal Ibu,",
+  "look": "NIGHT_EMBER",
+  "set": "nightField",
+  "camera": "close-up, push-in 27 %"
+ },
+ {
+  "n": 74,
+  "id": "074_lari",
+  "t": 121.47,
+  "dur": 0.67,
+  "line": "terus lari",
+  "look": "NIGHT_EMBER",
+  "set": "nightField",
+  "camera": "medium, pan/whip"
+ },
+ {
+  "n": 75,
+  "id": "075_tangga",
+  "t": 122.13,
+  "dur": 0.73,
+  "line": "naik tangga menara.",
+  "look": "NIGHT_EMBER",
+  "set": "nightField",
+  "camera": "wide, push-in 47 %, rising"
+ },
+ {
+  "n": 76,
+  "id": "076_puncak",
+  "t": 122.87,
+  "dur": 1.17,
+  "line": "Di puncak,",
+  "look": "NIGHT_EMBER",
+  "set": "nightField",
+  "camera": "wide, push-in 26 %"
+ },
+ {
+  "n": 77,
+  "id": "077_pintu",
+  "t": 124.03,
+  "dur": 1.87,
+  "line": "mata naga itu sebesar pintu.",
+  "look": "NIGHT_EMBER",
+  "set": "nightField",
+  "camera": "medium, push-in 14 %"
+ },
+ {
+  "n": 78,
+  "id": "078_kecepetan",
+  "t": 125.9,
+  "dur": 1.77,
+  "line": "Aku cegukan, tapi kecepetan.",
+  "look": "NIGHT_EMBER",
+  "set": "nightField",
+  "camera": "close-up, push-in 5 %, shake"
+ },
+ {
+  "n": 79,
+  "id": "079_hik3a",
+  "t": 127.67,
+  "dur": 0.4,
+  "line": "Hik,",
+  "look": "NIGHT_EMBER",
+  "set": "nightField",
+  "camera": "close-up, shake"
+ },
+ {
+  "n": 80,
+  "id": "080_hik3b",
+  "t": 128.07,
+  "dur": 0.4,
+  "line": "hik,",
+  "look": "NIGHT_EMBER",
+  "set": "nightField",
+  "camera": "medium, push-in 14 %, shake"
+ },
+ {
+  "n": 81,
+  "id": "081_hik3c",
+  "t": 128.47,
+  "dur": 0.4,
+  "line": "hik.",
+  "look": "NIGHT_EMBER",
+  "set": "nightField",
+  "camera": "close-up, shake"
+ },
+ {
+  "n": 82,
+  "id": "082_merah",
+  "t": 128.87,
+  "dur": 1.77,
+  "line": "Matanya nyala merah,",
+  "look": "NIGHT_EMBER",
+  "set": "nightField",
+  "camera": "close-up, push-in 6 %"
+ },
+ {
+  "n": 83,
+  "id": "083_panas",
+  "t": 130.63,
+  "dur": 1.63,
+  "line": "dan panasnya nembus sampai ke bajuku.",
+  "look": "NIGHT_EMBER",
+  "set": "nightField",
+  "camera": "close-up, shake"
+ },
+ {
+  "n": 84,
+  "id": "084_tahan2",
+  "t": 132.27,
+  "dur": 1.17,
+  "line": "\"Tahan, Nak.",
+  "look": "INTERIOR_NEUTRAL",
+  "set": "kitchen",
+  "camera": "close-up, push-in 10 %"
+ },
+ {
+  "n": 85,
+  "id": "085_hitung2",
+  "t": 133.43,
+  "dur": 1.83,
+  "line": "Hitung sampai dua belas.\"",
+  "look": "NIGHT_EMBER",
+  "set": "nightField",
+  "camera": "close-up, push-in 3 %"
+ },
+ {
+  "n": 86,
+  "id": "086_napas",
+  "t": 135.27,
+  "dur": 1.2,
+  "line": "Aku tarik napas.",
+  "look": "NIGHT_EMBER",
+  "set": "nightField",
+  "camera": "close-up, push-in 5 %"
+ },
+ {
+  "n": 87,
+  "id": "087_satu",
+  "t": 136.47,
+  "dur": 0.87,
+  "line": "Satu, hik.",
+  "look": "NIGHT_EMBER",
+  "set": "nightField",
+  "camera": "close-up, shake"
+ },
+ {
+  "n": 88,
+  "id": "088_dua",
+  "t": 137.33,
+  "dur": 1.1,
+  "line": "Dua, hik.",
+  "look": "NIGHT_EMBER",
+  "set": "nightField",
+  "camera": "close-up, push-in 8 %, shake"
+ },
+ {
+  "n": 89,
+  "id": "089_tiga",
+  "t": 138.43,
+  "dur": 1.43,
+  "line": "Tiga, hik.",
+  "look": "NIGHT_EMBER",
+  "set": "nightField",
+  "camera": "close-up, shake"
+ },
+ {
+  "n": 90,
+  "id": "090_pelan",
+  "t": 139.87,
+  "dur": 2.6,
+  "line": "Pelan, pas, kayak jarum jam.",
+  "look": "NIGHT_EMBER",
+  "set": "nightField",
+  "camera": "medium, push-in 30 %"
+ },
+ {
+  "n": 91,
+  "id": "091_keduabelas",
+  "t": 142.47,
+  "dur": 1.33,
+  "line": "Di hitungan kedua belas,",
+  "look": "NIGHT_EMBER",
+  "set": "nightField",
+  "camera": "close-up, push-in 3 %"
+ },
+ {
+  "n": 92,
+  "id": "092_nutup",
+  "t": 143.8,
+  "dur": 0.93,
+  "line": "matanya nutup.",
+  "look": "NIGHT_EMBER",
+  "set": "nightField",
+  "camera": "close-up, push-in 7 %, shake"
+ },
+ {
+  "n": 93,
+  "id": "093_ngorok",
+  "t": 144.73,
+  "dur": 1.97,
+  "line": "Dan naga itu ngorok lagi.",
+  "look": "NIGHT_EMBER",
+  "set": "nightField",
+  "camera": "medium, push-in 23 %"
+ },
+ {
+  "n": 94,
+  "id": "094_dibenerin",
+  "t": 146.7,
+  "dur": 1.73,
+  "line": "Sekarang jamnya udah dibenerin.",
+  "look": "DAY_SUN",
+  "set": "nightField",
+  "camera": "wide, push-in 29 %, rising"
+ },
+ {
+  "n": 95,
+  "id": "095_tengahmalam",
+  "t": 148.43,
+  "dur": 2.8,
+  "line": "Tapi tiap tengah malam, aku tetap naik ke menara.",
+  "look": "NIGHT_EMBER",
+  "set": "nightField",
+  "camera": "medium, push-in 23 %"
+ },
+ {
+  "n": 96,
+  "id": "096_duabelaskali",
+  "t": 151.23,
+  "dur": 2.13,
+  "line": "Aku cegukan dua belas kali,",
+  "look": "NIGHT_EMBER",
+  "set": "nightField",
+  "camera": "close-up, push-in 5 %, shake"
+ },
+ {
+  "n": 97,
+  "id": "097_nyenyak",
+  "t": 153.37,
+  "dur": 2.27,
+  "line": "dan naganya tidur nyenyak.",
+  "look": "NIGHT_EMBER",
+  "set": "nightField",
+  "camera": "very wide, push-in 19 %"
+ },
+ {
+  "n": 98,
+  "id": "098_nggakada",
+  "t": 155.63,
+  "dur": 2.5,
+  "line": "Nggak ada lagi yang manggil aku Si Jam Rusak.",
+  "look": "DAY_SUN",
+  "set": "nightField",
+  "camera": "medium, push-in 24 %"
+ },
+ {
+  "n": 99,
+  "id": "099_cadangan",
+  "t": 158.13,
+  "dur": 2.53,
+  "line": "Sekarang aku Si Jam Cadangan.",
+  "look": "DAY_SUN",
+  "set": "nightField",
+  "camera": "medium"
+ },
+ {
+  "n": 100,
+  "id": "100_kamu",
+  "t": 160.67,
+  "dur": 2.5,
+  "line": "Kalau kamu tinggal di kota ini…",
+  "look": "DUSK_MAGENTA",
+  "set": "nightField",
+  "camera": "very wide, push-in 33 %"
+ },
+ {
+  "n": 101,
+  "id": "101_tanya",
+  "t": 163.17,
+  "dur": 1.9,
+  "line": "suara apa yang paling susah kamu",
+  "look": "DUSK_MAGENTA",
+  "set": "nightField",
+  "camera": "close-up"
+ },
+ {
+  "n": 102,
+  "id": "102_tahanakhir",
+  "t": 165.07,
+  "dur": 2.53,
+  "line": "tahan selama dua belas detik?",
+  "look": "DUSK_MAGENTA",
+  "set": "nightField",
+  "camera": "close-up, push-in 7 %"
+ }
+]

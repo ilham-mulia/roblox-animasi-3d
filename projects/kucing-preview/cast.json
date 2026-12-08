@@ -1,0 +1,273 @@
+{
+ "aku": {
+  "skin": "#d9a27a",
+  "hair": {
+   "style": "spikyTop",
+   "color": "#2a1c14"
+  },
+  "outfit": {
+   "torso": {
+    "kind": "varsity",
+    "color": "#e8b020",
+    "strip": "#f4f2ee",
+    "trim": "#7a5410"
+   },
+   "sleeves": {
+    "color": "#e8b020",
+    "cuff": "#f4f2ee"
+   },
+   "legs": {
+    "color": "#2e4a7a",
+    "shoes": "#f4f4f4"
+   }
+  }
+ },
+ "ibu": {
+  "skin": "#c98e68",
+  "hair": {
+   "style": "bun",
+   "color": "#1c1412"
+  },
+  "outfit": {
+   "torso": {
+    "kind": "plaid",
+    "color": "#8a3a7a",
+    "color2": "#e07a9a"
+   },
+   "sleeves": {
+    "color": "#8a3a7a",
+    "length": 0.5
+   },
+   "legs": {
+    "color": "#5a2a52",
+    "shoes": "#2a1a1a"
+   }
+  }
+ },
+ "nenek": {
+  "skin": "#b98562",
+  "hair": {
+   "style": "bun",
+   "color": "#eceae4"
+  },
+  "outfit": {
+   "torso": {
+    "kind": "coat",
+    "color": "#2e6a4a",
+    "trim": "#e0b040"
+   },
+   "legs": {
+    "color": "#6a4a2a",
+    "shoes": "#1a1410"
+   }
+  }
+ },
+ "broto": {
+  "skin": "#a8744e",
+  "hair": {
+   "style": "beanie",
+   "color": "#f07a1a"
+  },
+  "outfit": {
+   "torso": {
+    "kind": "plain",
+    "color": "#e8641a"
+   },
+   "sleeves": {
+    "color": "#e8641a",
+    "cuff": "#2a2a2e"
+   },
+   "legs": {
+    "color": "#3a3a40",
+    "shoes": "#111111"
+   }
+  }
+ },
+ "buBroto": {
+  "skin": "#d6a676",
+  "hair": {
+   "style": "long",
+   "color": "#3a2418"
+  },
+  "outfit": {
+   "torso": {
+    "kind": "stripes",
+    "color": "#f2e8d8",
+    "color2": "#3a8ad0",
+    "bands": 5
+   },
+   "sleeves": {
+    "color": "#f2e8d8",
+    "length": 0.5
+   },
+   "legs": {
+    "color": "#2b3a67",
+    "shoes": "#1a1a1a"
+   }
+  }
+ },
+ "polisi": {
+  "skin": "#b98562",
+  "hair": {
+   "style": "sidePart",
+   "color": "#1c1a1a"
+  },
+  "outfit": {
+   "torso": {
+    "kind": "coat",
+    "color": "#6a5a3a",
+    "trim": "#f2d040"
+   },
+   "legs": {
+    "color": "#3a3226",
+    "shoes": "#111111"
+   }
+  }
+ },
+ "pemadam": {
+  "skin": "#8a5a3a",
+  "hair": {
+   "style": "beanie",
+   "color": "#d8d8dc"
+  },
+  "outfit": {
+   "torso": {
+    "kind": "plain",
+    "color": "#2a3e6a"
+   },
+   "sleeves": {
+    "color": "#2a3e6a",
+    "cuff": "#f2e040"
+   },
+   "legs": {
+    "color": "#2a3e6a",
+    "shoes": "#111111"
+   }
+  }
+ },
+ "penjual": {
+  "skin": "#c98e68",
+  "hair": {
+   "style": "rainHat",
+   "color": "#d8c088"
+  },
+  "outfit": {
+   "torso": {
+    "kind": "plain",
+    "color": "#3a9a8a"
+   },
+   "sleeves": {
+    "color": "#3a9a8a",
+    "length": 0.5
+   },
+   "legs": {
+    "color": "#e8e0d0",
+    "length": 0.6,
+    "shoes": "#3a3a3a"
+   }
+  }
+ },
+ "pengantinP": {
+  "skin": "#d9a27a",
+  "hair": {
+   "style": "sidePart",
+   "color": "#1c1412"
+  },
+  "outfit": {
+   "torso": {
+    "kind": "coat",
+    "color": "#f4f0e6",
+    "trim": "#d8b040"
+   },
+   "legs": {
+    "color": "#f4f0e6",
+    "shoes": "#2a2a2a"
+   }
+  }
+ },
+ "pengantinW": {
+  "skin": "#e0b08a",
+  "hair": {
+   "style": "bun",
+   "color": "#1c1412"
+  },
+  "outfit": {
+   "torso": {
+    "kind": "coat",
+    "color": "#c8243a",
+    "trim": "#f2d040"
+   },
+   "legs": {
+    "color": "#c8243a",
+    "shoes": "#f2d040"
+   }
+  }
+ },
+ "anak1": {
+  "skin": "#e0b08a",
+  "hair": {
+   "style": "ponytail",
+   "color": "#3a2418"
+  },
+  "outfit": {
+   "torso": {
+    "kind": "plain",
+    "color": "#e8508a"
+   },
+   "sleeves": {
+    "color": "#e8508a",
+    "length": 0.4
+   },
+   "legs": {
+    "color": "#f4f2ee",
+    "length": 0.55,
+    "shoes": "#ffffff"
+   }
+  }
+ },
+ "anak2": {
+  "skin": "#8a5a3a",
+  "hair": {
+   "style": "curly",
+   "color": "#1c1a1a"
+  },
+  "outfit": {
+   "torso": {
+    "kind": "stripes",
+    "color": "#4ab04a",
+    "color2": "#f4f2ee",
+    "bands": 4
+   },
+   "sleeves": {
+    "color": "#4ab04a",
+    "length": 0.4
+   },
+   "legs": {
+    "color": "#3a3a46",
+    "length": 0.55,
+    "shoes": "#141826"
+   }
+  }
+ },
+ "pemadam2": {
+  "skin": "#8a5a3a",
+  "hair": {
+   "style": "beanie",
+   "color": "#d8d8dc"
+  },
+  "outfit": {
+   "torso": {
+    "kind": "plain",
+    "color": "#2a3e6a"
+   },
+   "sleeves": {
+    "color": "#2a3e6a",
+    "cuff": "#f2e040"
+   },
+   "legs": {
+    "color": "#2a3e6a",
+    "shoes": "#111111"
+   }
+  }
+ }
+}

@@ -1,0 +1,42 @@
+[
+ {
+  "n": 1,
+  "id": "01",
+  "t": 0,
+  "dur": 1,
+  "line": ".",
+  "look": "DUSK_MAGENTA",
+  "set": "fireStreet",
+  "camera": "very wide"
+ },
+ {
+  "n": 2,
+  "id": "02",
+  "t": 1,
+  "dur": 1,
+  "line": ".",
+  "look": "NIGHT_EMBER",
+  "set": "fireStreet",
+  "camera": "wide, push-in 3 %"
+ },
+ {
+  "n": 3,
+  "id": "03",
+  "t": 2,
+  "dur": 1,
+  "line": ".",
+  "look": "NIGHT_EMBER",
+  "set": "fireStreet",
+  "camera": "wide"
+ },
+ {
+  "n": 4,
+  "id": "04",
+  "t": 3,
+  "dur": 1.03,
+  "line": ".",
+  "look": "NIGHT_EMBER",
+  "set": "fireStreet",
+  "camera": "wide"
+ }
+]
