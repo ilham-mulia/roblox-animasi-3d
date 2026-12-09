@@ -47,3 +47,32 @@ How to place them:
 | `crowd_panic` | 11.73 s | background layer (give it `dur`) | Crowd Screaming |
 | `crowd_cheer` | 5.13 s | background layer (give it `dur`) | Short Crowd Cheer 2.flac |
 | `hiss` | 3.0 s | single event | Steam.wav |
+
+## More world sounds (house style, CC0)
+| Sound | Length | Kind | Source title |
+|---|---|---|---|
+| `bell_toll` | 3.50 s | single event | Church Bell.wav |
+| `bird_screech` | 2.00 s | single event | Hawk 1 .wav |
+| `birds` | 30.00 s | background layer (give it `dur`) | Birds_Chirping.wav |
+| `burp` | 0.90 s | single event | The Best Burp Sample On The Internet |
+| `crickets` | 30.00 s | background layer (give it `dur`) | Wind through the palm trees and some crickets chirping in the day (Gran Sabana, Venezuela) |
+| `crowd_murmur` | 30.00 s | background layer (give it `dur`) | Large Crowd Talking |
+| `drum_hit` | 1.50 s | single event | [Sky]BassDrum050.aif |
+| `fire_burst` | 1.60 s | single event | Flamethrower.wav |
+| `footsteps` | 30.00 s | background layer (give it `dur`) | Walking on pavement.wav |
+| `giant_stomp` | 0.97 s | single event | Boom_01.wav |
+| `growl` | 1.65 s | single event | dragon growl short idle 2.aiff |
+| `gulp` | 0.44 s | single event | Gulp (1) |
+| `kitten_mew` | 0.60 s | single event | Cat Meow1.wav |
+| `meow` | 1.38 s | single event | Cat meow |
+| `metal_snap` | 1.00 s | single event | Cracking, snapping, and clanging (metal can) |
+| `roar` | 2.50 s | single event | Monster Roar |
+| `rumble` | 3.50 s | single event | Monster Low Rumble 2.wav |
+| `scream_short` | 1.08 s | single event | Cartoon Scream 1.wav |
+| `sneeze` | 1.30 s | single event | Man Sneezing Sneeze |
+| `snore` | 1.75 s | single event | Fast Snore .wav |
+| `squeak` | 0.80 s | single event | Rat.ogg |
+| `water_spray` | 12.78 s | background layer (give it `dur`) | Garden Hose Spraying |
+| `whistle` | 1.40 s | single event | police whistle nearby good detail and echo India.flac |
+| `wind` | 30.00 s | background layer (give it `dur`) | Wind gusts in city park |
+| `wing_flap` | 1.60 s | single event | Large bird wing flutter.wav |

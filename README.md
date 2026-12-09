@@ -4,13 +4,22 @@ Studio untuk membuat video cerita pendek (TikTok / Reels / Shorts, 1080 x 1920) 
 
 ## Contoh
 
-| Kucing Adalah Wali Kota Di Sini | Naga Tidur Di Atas Menara Jam |
-|---|---|
-| ![cover kucing](examples/kucing-walikota_cover.jpg) | ![cover naga](examples/naga-menara_cover.jpg) |
-| [video 540p](examples/kucing-walikota_540p.mp4) | [video 540p](examples/naga-menara_540p.mp4) |
+| Monster Takut Pada Kucing | Kucing Adalah Wali Kota Di Sini | Naga Tidur Di Atas Menara Jam |
+|---|---|---|
+| ![cover monster](examples/kucing-monster_cover.jpg) | ![cover kucing](examples/kucing-walikota_cover.jpg) | ![cover naga](examples/naga-menara_cover.jpg) |
+| [video 540p](examples/kucing-monster_540p.mp4) | [video 540p](examples/kucing-walikota_540p.mp4) | [video 540p](examples/naga-menara_540p.mp4) |
 
-- Storyboard: [kucing](examples/kucing-walikota_storyboard.jpg), [naga](examples/naga-menara_storyboard.jpg)
-- Lembar karakter: [kucing](examples/kucing-walikota_karakter.jpg), [20 contoh karakter](examples/contoh_20_karakter.jpg)
+- Storyboard: [monster](examples/kucing-monster_storyboard.jpg), [kucing](examples/kucing-walikota_storyboard.jpg), [naga](examples/naga-menara_storyboard.jpg)
+- Lembar karakter: [monster](examples/kucing-monster_karakter.jpg), [kucing](examples/kucing-walikota_karakter.jpg), [20 contoh karakter](examples/contoh_20_karakter.jpg)
+- Video 10 detik tanpa narasi, **GLEK!**: [cover](examples/glek-10_cover.jpg), [frame](examples/glek-10_frames.jpg), [video 540p](examples/glek-10_540p.mp4)
+- Bahan: [dunia dan set](examples/contoh_dunia.jpg), [kota modern](examples/contoh_kota.jpg), [12 contoh monster](examples/contoh_monster.jpg)
+- Paket TikTok (caption dan hashtag): [`examples/tiktok/`](examples/tiktok/)
+
+## Alur
+
+Langkah lengkap dari judul sampai paket TikTok, dengan perintah dan contoh di setiap tahap, ada di **[ALUR.md](ALUR.md)**.
+
+judul → naskah → suara → karakter → storyboard → efek suara → render → skor → pelajaran → TikTok
 
 ## Isi
 
@@ -20,7 +29,7 @@ Studio untuk membuat video cerita pendek (TikTok / Reels / Shorts, 1080 x 1920) 
 | `scripts/` | alat bantu: build video, storyboard, align suara, mix audio, cover, skor kualitas |
 | `projects/` | satu folder per video: naskah, `words.json`, `cast.json`, generator shot (`make_story.py`) |
 | `lab/` | pelajaran dari tiap video, laporan dan skor |
-| `examples/` | cover, storyboard dan video contoh berukuran kecil |
+| `examples/` | cover, storyboard, video contoh berukuran kecil, lembar bahan, paket TikTok |
 
 ## Cara pakai singkat
 

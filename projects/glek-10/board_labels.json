@@ -1,0 +1,62 @@
+[
+ {
+  "n": 1,
+  "id": "01",
+  "t": 0,
+  "dur": 2,
+  "line": ".",
+  "look": "DAY_SUN",
+  "set": "nightField",
+  "camera": "very wide, push-in 55 %, pan/whip"
+ },
+ {
+  "n": 2,
+  "id": "02",
+  "t": 2,
+  "dur": 2.17,
+  "line": ".",
+  "look": "DAY_SUN",
+  "set": "nightField",
+  "camera": "medium, pan/whip"
+ },
+ {
+  "n": 3,
+  "id": "03",
+  "t": 4.17,
+  "dur": 1.5,
+  "line": ".",
+  "look": "DAY_SUN",
+  "set": "nightField",
+  "camera": "close-up, push-in 15 %, shake"
+ },
+ {
+  "n": 4,
+  "id": "04",
+  "t": 5.67,
+  "dur": 2,
+  "line": ".",
+  "look": "DAY_SUN",
+  "set": "nightField",
+  "camera": "wide, push-in 8 %, shake"
+ },
+ {
+  "n": 5,
+  "id": "05",
+  "t": 7.67,
+  "dur": 1.07,
+  "line": ".",
+  "look": "DAY_SUN",
+  "set": "nightField",
+  "camera": "wide, shake"
+ },
+ {
+  "n": 6,
+  "id": "06",
+  "t": 8.73,
+  "dur": 1.27,
+  "line": "GLEK!",
+  "look": "DAY_SUN",
+  "set": "nightField",
+  "camera": "wide, push-in 13 %"
+ }
+]

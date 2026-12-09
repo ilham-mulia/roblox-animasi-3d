@@ -18,3 +18,14 @@ lab/samples_ngrams.json
 # sound files: the private pack and downloads stay local (credits.json lists the CC0 sources)
 sfx/*.wav
 sfx/_candidates/
+projects/kucing-monster/story.json
+projects/kucing-monster-sheet/story.json
+projects/studi-gaya/story.json
+projects/glek-10/story.json
+# check renders and sub-sheets (generated, MBs)
+projects/*/check*.json
+projects/*/sub.json
+# frames of the reference video: not ours to publish
+lab/target_ref2/target_sheet.jpg
+# downloaded music stays local (licences differ per track)
+music/

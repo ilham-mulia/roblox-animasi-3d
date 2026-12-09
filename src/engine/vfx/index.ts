@@ -6,6 +6,8 @@ import * as THREE from "three";
 import { Registry } from "../core/registry";
 import { hash01, rng } from "../core/rng";
 import { softDiscTexture } from "../tex/textures";
+import { studUVs, surface } from "../tex/surfaces";
+import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
 
 export type Vfx = { object: THREE.Object3D; update: (f: number, camera: THREE.PerspectiveCamera) => void };
 export type VfxBuilder = (params: Record<string, any>, seed: number) => Vfx;
@@ -422,19 +424,95 @@ vfx.add("cloud", (p, seed) => {
   };
 });
 
-// ---------------------------------------------------------------- props (simple matte primitives)
-// items: [{ shape: "box" | "cyl", pos: [x, y, z] (centre), size: [w, h, d] or [radius, height], color, rotY, rotZ, glow }]
+// ---------------------------------------------------------------- props (matte primitives with optional surfaces)
+// items: [{ shape: "box" | "cyl" | "sphere" | "cone" | "prism", pos: [x, y, z] (centre), size, color, rotX/Y/Z, glow,
+//           bevel (rounded box edges, studs), mat (a surface: tileRoof, paver, redPaver, brick, stoneBase, plaster, concrete,
+//           asphalt, grass, leaf, wood, glassGrid, glass, metal, cloth), tile (studs per texture tile), flipV, segs }]
+//   box [w, h, d]; cyl [radius, height, bottomRadius?]; sphere [rx, ry?, rz?]; cone [radius, height];
+//   prism [w, h, d]: a triangle of width w and height h (apex at the top centre, or at x = apexX) extruded d along z
+const propGeo = (it: any): THREE.BufferGeometry => {
+  const s = it.size ?? [1, 1, 1];
+  switch (it.shape) {
+    case "cyl": return new THREE.CylinderGeometry(s[0], s[2] ?? s[0], s[1], it.segs ?? 20);
+    case "sphere": return new THREE.SphereGeometry(1, it.segs ?? 24, Math.max(8, Math.round((it.segs ?? 24) * 0.66))).scale(s[0], s[1] ?? s[0], s[2] ?? s[0]);
+    case "cone": return new THREE.ConeGeometry(s[0], s[1], it.segs ?? 20);
+    case "prism": {
+      const sh = new THREE.Shape(), ax = it.apexX ?? 0;
+      sh.moveTo(-s[0] / 2, -s[1] / 2); sh.lineTo(s[0] / 2, -s[1] / 2); sh.lineTo(ax, s[1] / 2); sh.closePath();
+      return new THREE.ExtrudeGeometry(sh, { depth: s[2], bevelEnabled: false }).translate(0, 0, -s[2] / 2).toNonIndexed();
+    }
+    default: return it.bevel ? new RoundedBoxGeometry(s[0], s[1], s[2], 2, Math.min(it.bevel, Math.min(s[0], s[1], s[2]) / 2 - 1e-3)) : new THREE.BoxGeometry(s[0], s[1], s[2]);
+  }
+};
 vfx.add("props", (p) => {
   const g = new THREE.Group();
+  const plain = new Map<string, THREE.MeshStandardMaterial>();
   for (const it of (p.items ?? []) as any[]) {
-    const s = it.size ?? [1, 1, 1];
-    const geo = it.shape === "cyl" ? new THREE.CylinderGeometry(s[0], s[2] ?? s[0], s[1], 20) : new THREE.BoxGeometry(s[0], s[1], s[2]);
-    const mat = new THREE.MeshStandardMaterial({ color: it.color ?? "#8a7a6a", roughness: 0.9, emissive: it.glow ? new THREE.Color(it.color ?? "#ffffff") : new THREE.Color(0), emissiveIntensity: it.glow ?? 0 });
+    const geo = propGeo(it);
+    if (geo.getAttribute("normal") == null) geo.computeVertexNormals();
+    let mat: THREE.Material;
+    if (it.mat) {
+      const sf = surface(it.mat, it.color);
+      studUVs(geo, it.tile ?? sf.tile);
+      if (it.swapUV || it.flipV) {
+        const uv = geo.getAttribute("uv");
+        for (let i = 0; i < uv.count; i++) {
+          let u = uv.getX(i), v = uv.getY(i);
+          if (it.swapUV) [u, v] = [v, u];
+          if (it.flipV) v = -v;
+          uv.setXY(i, u, v);
+        }
+      }
+      mat = sf.material;
+    } else {
+      const key = `${it.color ?? "#8a7a6a"}|${it.glow ?? 0}|${it.rough ?? 0.9}`;
+      let m = plain.get(key);
+      if (!m) {
+        m = new THREE.MeshStandardMaterial({ color: it.color ?? "#8a7a6a", roughness: it.rough ?? 0.9, emissive: it.glow ? new THREE.Color(it.color ?? "#ffffff") : new THREE.Color(0), emissiveIntensity: it.glow ?? 0 });
+        plain.set(key, m);
+      }
+      mat = m;
+    }
     const m = new THREE.Mesh(geo, mat);
     m.position.set(...((it.pos ?? [0, 0, 0]) as [number, number, number]));
     m.rotation.set(THREE.MathUtils.degToRad(it.rotX ?? 0), THREE.MathUtils.degToRad(it.rotY ?? 0), THREE.MathUtils.degToRad(it.rotZ ?? 0));
-    m.castShadow = m.receiveShadow = true;
+    m.castShadow = !it.noShadow; m.receiveShadow = true;
     g.add(m);
   }
-  return { object: g, update: () => {} };
+  // optional motion of the whole group (a monster stomping in, lunging):
+  //   keys: [{ f, pos: [dx, dy, dz], rotY?, ease? }]  offsets in studs / degrees, linear or "smooth" between keys
+  //   step: { period, lift, sway }  a heavy walk: the group rises `lift` studs and rocks `sway` degrees once per step
+  //   (step only runs while the keys are moving)
+  const keys = (p.keys ?? []) as { f: number; pos?: number[]; rotY?: number; ease?: string }[];
+  const step = p.step as { period: number; lift?: number; sway?: number } | undefined;
+  const at = (f: number) => {
+    if (!keys.length) return { pos: [0, 0, 0], rotY: 0, moving: false };
+    if (f <= keys[0].f) return { pos: keys[0].pos ?? [0, 0, 0], rotY: keys[0].rotY ?? 0, moving: false };
+    for (let i = 1; i < keys.length; i++) {
+      const k0 = keys[i - 1], k1 = keys[i];
+      if (f <= k1.f) {
+        let t = (f - k0.f) / Math.max(1e-6, k1.f - k0.f);
+        if (k1.ease === "smooth") t = t * t * (3 - 2 * t);
+        if (k1.ease === "snap") t = 1 - Math.pow(1 - t, 3);
+        const a = k0.pos ?? [0, 0, 0], b = k1.pos ?? [0, 0, 0];
+        return { pos: a.map((v, j) => v + (b[j] - v) * t), rotY: (k0.rotY ?? 0) + ((k1.rotY ?? 0) - (k0.rotY ?? 0)) * t, moving: a.some((v, j) => v !== b[j]) };
+      }
+    }
+    const kl = keys[keys.length - 1];
+    return { pos: kl.pos ?? [0, 0, 0], rotY: kl.rotY ?? 0, moving: false };
+  };
+  return {
+    object: g,
+    update: (f: number) => {
+      if (!keys.length && !step) return;
+      const k = at(f);
+      g.position.set(k.pos[0], k.pos[1], k.pos[2]);
+      g.rotation.set(0, THREE.MathUtils.degToRad(k.rotY), 0);
+      if (step && k.moving) {
+        const ph = (f / step.period) * Math.PI;
+        g.position.y += Math.abs(Math.sin(ph)) * (step.lift ?? 0.4);
+        g.rotation.z = THREE.MathUtils.degToRad((step.sway ?? 4) * Math.sin(ph));
+      }
+    },
+  };
 });

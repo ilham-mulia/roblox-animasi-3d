@@ -1,0 +1,138 @@
+{
+ "raka": {
+  "skin": "#e0b08a",
+  "hair": {
+   "style": "messy",
+   "color": "#1c1a1e"
+  },
+  "outfit": {
+   "torso": {
+    "kind": "hoodie",
+    "color": "#9ab0c8",
+    "color2": "#f4f2ee"
+   },
+   "sleeves": {
+    "color": "#2a3448"
+   },
+   "legs": {
+    "color": "#4a6a9a",
+    "denim": true,
+    "shoes": "#f2f2f2"
+   }
+  }
+ },
+ "sari": {
+  "skin": "#d8a27c",
+  "hair": {
+   "style": "softLong",
+   "color": "#4a2a1c"
+  },
+  "outfit": {
+   "torso": {
+    "kind": "floral",
+    "color": "#f6e8dc",
+    "color2": "#e86a8a",
+    "color3": "#f2c230"
+   },
+   "sleeves": {
+    "color": "#f6e8dc",
+    "length": 0.45
+   },
+   "legs": {
+    "color": "#7a3a4a",
+    "shoes": "#3a2a2a"
+   }
+  }
+ },
+ "pakdul": {
+  "skin": "#b8805a",
+  "hair": {
+   "style": "sidePart",
+   "color": "#5a5a5e"
+  },
+  "outfit": {
+   "torso": {
+    "kind": "batik",
+    "color": "#7a4a22",
+    "color2": "#e8b84a",
+    "color3": "#2a1a10"
+   },
+   "sleeves": {
+    "color": "#7a4a22",
+    "length": 0.5
+   },
+   "legs": {
+    "color": "#2a2a30",
+    "shoes": "#5a3a24"
+   }
+  }
+ },
+ "nina": {
+  "skin": "#f0caa8",
+  "hair": {
+   "style": "pigtails",
+   "color": "#2a1a14"
+  },
+  "outfit": {
+   "torso": {
+    "kind": "stripes",
+    "color": "#f2c230",
+    "color2": "#f6f3ec",
+    "bands": 6
+   },
+   "sleeves": {
+    "color": "#f2c230",
+    "length": 0.4
+   },
+   "legs": {
+    "color": "#3a7ac8",
+    "length": 0.55,
+    "denim": true,
+    "shoes": "#e8485a"
+   }
+  }
+ },
+ "kurir": {
+  "skin": "#c8906a",
+  "hair": {
+   "style": "messy",
+   "color": "#2a1e18"
+  },
+  "outfit": {
+   "torso": {
+    "kind": "plain",
+    "color": "#2f9a6a"
+   },
+   "sleeves": {
+    "color": "#2f9a6a",
+    "length": 0.5
+   },
+   "legs": {
+    "color": "#30343c",
+    "shoes": "#1a1a1e"
+   }
+  }
+ },
+ "burt": {
+  "skin": "#a8704a",
+  "hair": {
+   "style": "bun",
+   "color": "#1a1412"
+  },
+  "outfit": {
+   "torso": {
+    "kind": "batik",
+    "color": "#1f3b6a",
+    "color2": "#e8c46a",
+    "color3": "#f6f3ec"
+   },
+   "sleeves": {
+    "color": "#1f3b6a"
+   },
+   "legs": {
+    "color": "#6a3a2a",
+    "shoes": "#2a1a14"
+   }
+  }
+ }
+}

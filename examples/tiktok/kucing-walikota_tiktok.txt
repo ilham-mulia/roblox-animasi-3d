@@ -1,0 +1,11 @@
+VIDEO
+out/kucing-walikota.mp4
+
+COVER
+out/kucing-walikota_cover.jpg  ("WAJIB NUNDUK KE KUCING", KUCING kuning)
+
+CAPTION
+Di kota ini, lewat kucing tanpa nunduk = kena ngeong wali kota. Hewan apa yang paling cocok jadi penguasa kotamu? 🐈
+
+HASHTAG
+#ceritafiksi #kucing #robloxindonesia

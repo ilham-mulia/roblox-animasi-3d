@@ -1,0 +1,93 @@
+[
+ {
+  "name": "footsteps",
+  "query": "footsteps walking concrete sneakers",
+  "kind": "loop",
+  "min": 4,
+  "max": 90,
+  "avoid": [
+   "heel",
+   "snow",
+   "gravel",
+   "running",
+   "stairs"
+  ]
+ },
+ {
+  "name": "giant_stomp",
+  "query": "boom thud",
+  "kind": "oneshot",
+  "min": 0.5,
+  "max": 8,
+  "avoid": [
+   "voice",
+   "explosion",
+   "gun"
+  ]
+ },
+ {
+  "name": "rumble",
+  "query": "rumble",
+  "kind": "oneshot",
+  "min": 1.5,
+  "max": 15,
+  "avoid": [
+   "stomach",
+   "voice",
+   "engine",
+   "car",
+   "thunder"
+  ]
+ },
+ {
+  "name": "gulp",
+  "query": "gulp swallow",
+  "kind": "oneshot",
+  "min": 0.2,
+  "max": 3,
+  "avoid": [
+   "drink",
+   "water"
+  ]
+ },
+ {
+  "name": "birds",
+  "query": "birds chirping park morning",
+  "kind": "loop",
+  "min": 8,
+  "max": 180,
+  "avoid": [
+   "crow",
+   "seagull",
+   "rain"
+  ]
+ },
+ {
+  "name": "roar",
+  "query": "monster roar",
+  "kind": "oneshot",
+  "min": 0.8,
+  "max": 6
+ },
+ {
+  "name": "scream_short",
+  "query": "cartoon scream",
+  "kind": "oneshot",
+  "min": 0.4,
+  "max": 3,
+  "avoid": [
+   "grunt",
+   "tada",
+   "gasp",
+   "woman",
+   "angry"
+  ]
+ },
+ {
+  "name": "burp",
+  "query": "burp",
+  "kind": "oneshot",
+  "min": 0.3,
+  "max": 3
+ }
+]

@@ -8,18 +8,19 @@ import sys, json, subprocess, os
 import numpy as np, cv2, imageio_ffmpeg
 video, proj, sheet = sys.argv[1:4]
 fin = json.load(open(os.path.join(proj, "final.json"))); words = json.load(open(os.path.join(proj, "words.json")))
+SCALE = 4   # frames kept at 1/4 size: a 2.5 min video at full size needs about 27 GB
 cap = cv2.VideoCapture(video); n = int(cap.get(cv2.CAP_PROP_FRAME_COUNT)); fps = cap.get(cv2.CAP_PROP_FPS)
 frames = []
 while True:
     ok, f = cap.read()
     if not ok: break
-    frames.append(f)
+    frames.append(cv2.resize(f, (f.shape[1] // SCALE, f.shape[0] // SCALE), interpolation=cv2.INTER_AREA))
 n = len(frames); H, W = frames[0].shape[:2]
-print(f"video: {W}x{H}, {fps:.0f} fps, {n} frames ({n / fps:.2f} s)")
+print(f"video: {W * SCALE}x{H * SCALE}, {fps:.0f} fps, {n} frames ({n / fps:.2f} s)")
 # caption glyph mask per frame: near-white pixels in the caption band
 band = lambda f: (f[int(H * 0.655):int(H * 0.735), int(W * 0.1):int(W * 0.9)].min(axis=2) > 236)
 masks = [band(f) for f in frames]
-blank = [i for i, m in enumerate(masks) if m.sum() < 150 and i >= fin["captions"][0]["f"]]
+blank = [i for i, m in enumerate(masks) if m.sum() < 150 / SCALE ** 2 and i >= fin["captions"][0]["f"]]
 change = [i for i in range(1, n) if (masks[i] ^ masks[i - 1]).sum() > 0.25 * max(masks[i].sum(), masks[i - 1].sum(), 1)]
 exp = [c["f"] for c in fin["captions"] if c["f"] > 0]
 off = [min(change, key=lambda x: abs(x - e)) - e for e in exp]
@@ -38,7 +39,7 @@ loud = np.nonzero(20 * np.log10(rms) > -50)[0]; end = (loud[-1] + 1) * win / 160
 print(f"audio: {len(a) / 16000:.2f} s; last sound at {end:.2f} s (speech ends {words['speech_end']:.2f} s); silent hold {n / fps - end:.2f} s; level in the last 0.1 s of sound {20 * np.log10(rms[loud[-1] - 9:loud[-1] + 1].mean()):.1f} dBFS")
 try:
     from faster_whisper import WhisperModel
-    segs, _ = WhisperModel("small", device="cpu", compute_type="int8").transcribe(a, word_timestamps=True, language="en")
+    segs, _ = WhisperModel("small", device="cpu", compute_type="int8").transcribe(a, word_timestamps=True, language=json.load(open("lab/config.json")).get("language", "en"))
     heard = [w for s in segs for w in s.words]
     if len(heard) == len(fin["captions"]):
         d = [c["f"] / fps - w.start for c, w in zip(fin["captions"], heard)]

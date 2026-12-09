@@ -1,0 +1,24 @@
+{
+ "raka": {
+  "skin": "#e0b08a",
+  "hair": {
+   "style": "messy",
+   "color": "#1c1a1e"
+  },
+  "outfit": {
+   "torso": {
+    "kind": "hoodie",
+    "color": "#9ab0c8",
+    "color2": "#f4f2ee"
+   },
+   "sleeves": {
+    "color": "#2a3448"
+   },
+   "legs": {
+    "color": "#4a6a9a",
+    "denim": true,
+    "shoes": "#f2f2f2"
+   }
+  }
+ }
+}

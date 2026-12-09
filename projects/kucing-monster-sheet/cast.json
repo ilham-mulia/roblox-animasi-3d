@@ -1,0 +1,178 @@
+{
+ "aku": {
+  "skin": "#d6a07a",
+  "hair": {
+   "style": "messy",
+   "color": "#2a1a12"
+  },
+  "outfit": {
+   "torso": {
+    "kind": "hoodie",
+    "color": "#3f8f6a",
+    "color2": "#f2ecd8"
+   },
+   "sleeves": {
+    "color": "#3f8f6a"
+   },
+   "legs": {
+    "color": "#4a6a9a",
+    "length": 0.55,
+    "denim": true,
+    "shoes": "#f2f2f2"
+   }
+  }
+ },
+ "rio": {
+  "skin": "#e8b896",
+  "hair": {
+   "style": "spikyTop",
+   "color": "#4a2a18"
+  },
+  "outfit": {
+   "torso": {
+    "kind": "plaid",
+    "color": "#2f5a9a",
+    "color2": "#a8cfee"
+   },
+   "sleeves": {
+    "color": "#2f5a9a",
+    "length": 0.45
+   },
+   "legs": {
+    "color": "#30343c",
+    "shoes": "#e8485a"
+   }
+  }
+ },
+ "bimo": {
+  "skin": "#c8906a",
+  "hair": {
+   "style": "sidePart",
+   "color": "#1c1410"
+  },
+  "outfit": {
+   "torso": {
+    "kind": "stripes",
+    "color": "#e8762a",
+    "color2": "#f6f3ec",
+    "bands": 5
+   },
+   "sleeves": {
+    "color": "#e8762a",
+    "length": 0.45
+   },
+   "legs": {
+    "color": "#3a5a8a",
+    "denim": true,
+    "shoes": "#1e1e22"
+   }
+  }
+ },
+ "nenek": {
+  "skin": "#b98562",
+  "hair": {
+   "style": "bun",
+   "color": "#e8e6e0"
+  },
+  "outfit": {
+   "torso": {
+    "kind": "batik",
+    "color": "#5a2a6a",
+    "color2": "#e8c46a",
+    "color3": "#f6f3ec"
+   },
+   "sleeves": {
+    "color": "#5a2a6a"
+   },
+   "legs": {
+    "color": "#3a2a3a",
+    "shoes": "#5a3a24"
+   }
+  }
+ },
+ "pakwali": {
+  "skin": "#a8704a",
+  "hair": {
+   "style": "sidePart",
+   "color": "#5a5a5e"
+  },
+  "outfit": {
+   "torso": {
+    "kind": "batik",
+    "color": "#1f5a3a",
+    "color2": "#e8c46a",
+    "color3": "#102a1a"
+   },
+   "sleeves": {
+    "color": "#1f5a3a"
+   },
+   "legs": {
+    "color": "#2a2a30",
+    "shoes": "#1a1a1e"
+   }
+  }
+ },
+ "satpam": {
+  "skin": "#b8805a",
+  "hair": {
+   "style": "beanie",
+   "color": "#1e2a44"
+  },
+  "outfit": {
+   "torso": {
+    "kind": "plain",
+    "color": "#2a3a5a"
+   },
+   "sleeves": {
+    "color": "#2a3a5a",
+    "length": 0.5
+   },
+   "legs": {
+    "color": "#1e2433",
+    "shoes": "#141414"
+   }
+  }
+ },
+ "bakso": {
+  "skin": "#c8906a",
+  "hair": {
+   "style": "rainHat",
+   "color": "#c8a060"
+  },
+  "outfit": {
+   "torso": {
+    "kind": "plain",
+    "color": "#e8e4da"
+   },
+   "sleeves": {
+    "color": "#e8e4da",
+    "length": 0.4
+   },
+   "legs": {
+    "color": "#5a5a62",
+    "shoes": "#3a2a20"
+   }
+  }
+ },
+ "polisi": {
+  "skin": "#a87048",
+  "hair": {
+   "style": "sidePart",
+   "color": "#141414"
+  },
+  "outfit": {
+   "torso": {
+    "kind": "plain",
+    "color": "#7a6640"
+   },
+   "sleeves": {
+    "color": "#7a6640",
+    "length": 0.5
+   },
+   "legs": {
+    "color": "#4a3e28",
+    "shoes": "#141414"
+   }
+  }
+ }
+}
