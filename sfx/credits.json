@@ -457,5 +457,122 @@
   "kind": "oneshot",
   "seconds": 0.8,
   "check": "event stands 45 dB above the quiet parts, at 0.11 s"
+ },
+ "footsteps": {
+  "title": "Walking on pavement.wav",
+  "creator": "JohnsonBrandEditing",
+  "licence": "CC0 1.0 (public domain)",
+  "page": "https://freesound.org/people/JohnsonBrandEditing/sounds/244310",
+  "source": "freesound",
+  "query": "footsteps walking concrete sneakers",
+  "kind": "loop",
+  "seconds": 30.0,
+  "check": "loudness spread 3.8 dB"
+ },
+ "gulp": {
+  "title": "Gulp (1)",
+  "creator": "OwlStorm",
+  "licence": "CC0 1.0 (public domain)",
+  "page": "https://freesound.org/people/OwlStorm/sounds/151234",
+  "source": "freesound",
+  "query": "gulp swallow",
+  "kind": "oneshot",
+  "seconds": 0.44,
+  "check": "event stands 65 dB above the quiet parts, at 0.11 s"
+ },
+ "birds": {
+  "title": "Birds_Chirping.wav",
+  "creator": "Vitaandthewoolf",
+  "licence": "CC0 1.0 (public domain)",
+  "page": "https://freesound.org/people/Vitaandthewoolf/sounds/523469",
+  "source": "freesound",
+  "query": "birds chirping park morning",
+  "kind": "loop",
+  "seconds": 30.0,
+  "check": "loudness spread 2.3 dB"
+ },
+ "roar": {
+  "title": "Monster Roar",
+  "creator": "NicknameLarry",
+  "licence": "CC0 1.0 (public domain)",
+  "page": "https://freesound.org/people/NicknameLarry/sounds/487513",
+  "source": "freesound",
+  "query": "monster roar",
+  "kind": "oneshot",
+  "seconds": 2.5,
+  "check": "event stands 107 dB above the quiet parts, at 0.08 s"
+ },
+ "scream_short": {
+  "title": "Cartoon Scream 1.wav",
+  "creator": "unknown (CC0, picked from the candidate files)",
+  "licence": "CC0 1.0 (public domain)",
+  "page": null,
+  "source": "freesound",
+  "query": "cartoon scream",
+  "kind": "oneshot",
+  "seconds": 0.36,
+  "check": "picked by hand: the measured pick was a voice line, not a scream"
+ },
+ "burp": {
+  "title": "The Best Burp Sample On The Internet",
+  "creator": "scooterfort",
+  "licence": "CC0 1.0 (public domain)",
+  "page": "https://freesound.org/people/scooterfort/sounds/570266",
+  "source": "freesound",
+  "query": "burp",
+  "kind": "oneshot",
+  "seconds": 0.9,
+  "check": "event stands 77 dB above the quiet parts, at 0.06 s"
+ },
+ "giant_stomp": {
+  "title": "Boom_01.wav",
+  "creator": "unknown (CC0, picked from the candidate files)",
+  "licence": "CC0 1.0 (public domain)",
+  "page": null,
+  "source": "freesound",
+  "query": "boom thud",
+  "kind": "oneshot",
+  "seconds": 2.5,
+  "check": "picked by hand from the candidates: the measured pick was the wrong kind of sound"
+ },
+ "rumble": {
+  "title": "Monster Low Rumble 2.wav",
+  "creator": "unknown (CC0, picked from the candidate files)",
+  "licence": "CC0 1.0 (public domain)",
+  "page": null,
+  "source": "freesound",
+  "query": "rumble",
+  "kind": "oneshot",
+  "seconds": 2.5,
+  "check": "picked by hand from the candidates: the measured pick was the wrong kind of sound"
+ },
+ "purr": {
+  "title": "Cat purring",
+  "creator": "cubilon",
+  "licence": "CC0 1.0 (public domain)",
+  "page": "https://freesound.org/people/cubilon/sounds/130968",
+  "source": "freesound",
+  "query": "cat purring",
+  "kind": "loop",
+  "seconds": 25.16,
+  "check": "loudness spread 1.8 dB"
+ },
+ "cloth_rip": {
+  "title": "Short Ripping Sound",
+  "creator": "Kodack",
+  "licence": "CC0 1.0 (public domain)",
+  "page": "https://freesound.org/people/Kodack/sounds/256307",
+  "source": "freesound",
+  "query": "cloth tear rip",
+  "kind": "oneshot",
+  "seconds": 1.6,
+  "check": "event stands 71 dB above the quiet parts, at 0.37 s"
+ },
+ "cat_hiss": {
+  "title": "Cat hissing - Zabuhailo",
+  "creator": null,
+  "license": "CC0",
+  "page": null,
+  "source": "openverse"
  }
 }

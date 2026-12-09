@@ -4,13 +4,13 @@ Studio untuk membuat video cerita pendek (TikTok / Reels / Shorts, 1080 x 1920) 
 
 ## Contoh
 
-| Kucing Adalah Wali Kota Di Sini | Naga Tidur Di Atas Menara Jam |
-|---|---|
-| ![cover kucing](examples/kucing-walikota_cover.jpg) | ![cover naga](examples/naga-menara_cover.jpg) |
-| [video 540p](examples/kucing-walikota_540p.mp4) | [video 540p](examples/naga-menara_540p.mp4) |
+| Monster Takut Pada Kucing | Kucing Adalah Wali Kota Di Sini | Naga Tidur Di Atas Menara Jam |
+|---|---|---|
+| ![cover monster](examples/kucing-monster_cover.jpg) | ![cover kucing](examples/kucing-walikota_cover.jpg) | ![cover naga](examples/naga-menara_cover.jpg) |
+| [video 540p](examples/kucing-monster_540p.mp4) | [video 540p](examples/kucing-walikota_540p.mp4) | [video 540p](examples/naga-menara_540p.mp4) |
 
-- Storyboard: [kucing](examples/kucing-walikota_storyboard.jpg), [naga](examples/naga-menara_storyboard.jpg)
-- Lembar karakter: [kucing](examples/kucing-walikota_karakter.jpg), [20 contoh karakter](examples/contoh_20_karakter.jpg)
+- Storyboard: [monster](examples/kucing-monster_storyboard.jpg), [kucing](examples/kucing-walikota_storyboard.jpg), [naga](examples/naga-menara_storyboard.jpg)
+- Lembar karakter: [monster](examples/kucing-monster_karakter.jpg), [kucing](examples/kucing-walikota_karakter.jpg), [20 contoh karakter](examples/contoh_20_karakter.jpg)
 
 ## Isi
 

@@ -1,0 +1,94 @@
+[
+ {
+  "t": 0,
+  "type": "birds",
+  "dur": 5.6,
+  "gain": -5
+ },
+ {
+  "t": 0,
+  "type": "whoosh_air",
+  "gain": -8
+ },
+ {
+  "t": 2,
+  "type": "footsteps",
+  "dur": 2.1666666666666665,
+  "gain": -6
+ },
+ {
+  "t": 2.2,
+  "type": "whistle",
+  "gain": -3
+ },
+ {
+  "t": 4.166666666666667,
+  "type": "rumble",
+  "gain": -4
+ },
+ {
+  "t": 4.266666666666667,
+  "type": "giant_stomp"
+ },
+ {
+  "t": 4.7,
+  "type": "whoosh_quick",
+  "gain": -6
+ },
+ {
+  "t": 5.066666666666666,
+  "type": "giant_stomp"
+ },
+ {
+  "t": 5.666666666666667,
+  "type": "giant_stomp",
+  "gain": -2
+ },
+ {
+  "t": 5.8,
+  "type": "roar"
+ },
+ {
+  "t": 6.166666666666667,
+  "type": "giant_stomp",
+  "gain": -1
+ },
+ {
+  "t": 6.666666666666667,
+  "type": "giant_stomp"
+ },
+ {
+  "t": 7.166666666666667,
+  "type": "giant_stomp",
+  "gain": 1
+ },
+ {
+  "t": 7.666666666666667,
+  "type": "scream_short",
+  "gain": -2
+ },
+ {
+  "t": 7.8,
+  "type": "whoosh_air",
+  "gain": -3
+ },
+ {
+  "t": 8.266666666666667,
+  "type": "giant_stomp"
+ },
+ {
+  "t": 8.733333333333333,
+  "type": "gulp",
+  "gain": 2
+ },
+ {
+  "t": 8.766666666666667,
+  "type": "pop_soft",
+  "gain": -4
+ },
+ {
+  "t": 9.466666666666667,
+  "type": "burp",
+  "gain": -2
+ }
+]

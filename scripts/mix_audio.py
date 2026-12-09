@@ -17,6 +17,7 @@ ap = argparse.ArgumentParser()
 ap.add_argument("narration"); ap.add_argument("words"); ap.add_argument("out")
 ap.add_argument("--music"); ap.add_argument("--sounds"); ap.add_argument("--bed-db", type=float, default=7.0); ap.add_argument("--sfx-dir", default="sfx")
 ap.add_argument("--no-bed", action="store_true", help="no music bed at all (the user finds the synthesised pad annoying)")
+ap.add_argument("--fx-gain", type=float, default=0.0, help="dB on all effects (an effects-only video can take +3 to +5)")
 a = ap.parse_args()
 
 def load(path):
@@ -39,7 +40,8 @@ else:
             bed += env * (np.sin(2 * np.pi * f * t) + 0.35 * np.sin(2 * np.pi * 2 * f * t + 0.3) + 0.15 * np.sin(2 * np.pi * 3 * f * t))
     bed *= 1 + 0.05 * np.sin(2 * np.pi * 0.2 * t)
 rms = lambda x: float(np.sqrt((x[np.abs(x) > 1e-4] ** 2).mean() + 1e-12))
-voice *= 0.25 / rms(voice)                      # voice to about -12 dBFS RMS while speaking
+if (np.abs(voice) > 1e-4).any():
+    voice *= 0.25 / rms(voice)                  # voice to about -12 dBFS RMS while speaking (a silent track = an effects-only video)
 if not a.no_bed:
     bed *= (0.25 / rms(bed)) * 10 ** (-a.bed_db / 20)
 bed[: int(0.05 * SR)] *= np.linspace(0, 1, int(0.05 * SR))   # no click at the start; the END is a hard stop on purpose
@@ -81,6 +83,7 @@ if a.sounds:
         else:
             c = clip(s["type"]); w = c * (ONE_SHOT_PEAK / max(1e-6, np.abs(c).max())) * g
         w = w[: n - i0]; fx[i0:i0 + len(w)] += w; count += 1
+fx *= 10 ** (a.fx_gain / 20)
 fx = np.tanh(fx / 0.45) * 0.45                       # loud effects are squashed instead of pulling the whole mix down
 mix = voice + bed + fx
 over = np.abs(mix) > 0.7                              # untouched below 0.7; only the rare peaks above it are rounded off, so the voice keeps its level

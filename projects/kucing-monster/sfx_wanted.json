@@ -1,0 +1,5 @@
+[
+ {"name": "purr", "query": "cat purring", "kind": "loop", "min": 3, "max": 90, "avoid": ["voice", "music", "engine"]},
+ {"name": "cloth_rip", "query": "cloth tear rip", "kind": "oneshot", "min": 0.3, "max": 5, "avoid": ["voice", "paper", "music"]},
+ {"name": "cat_hiss", "query": "cat hiss", "kind": "oneshot", "min": 0.3, "max": 5, "avoid": ["voice", "steam", "snake", "music"]}
+]

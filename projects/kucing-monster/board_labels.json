@@ -1,0 +1,852 @@
+[
+ {
+  "n": 1,
+  "id": "01_kota",
+  "t": 0,
+  "dur": 3.03,
+  "line": "Di kota ini, monster takut sama kucing.",
+  "look": "DAY_SUN",
+  "set": "nightField",
+  "camera": "very wide, push-in 29 %"
+ },
+ {
+  "n": 2,
+  "id": "02_pagar",
+  "t": 3.03,
+  "dur": 2.03,
+  "line": "Mereka tinggal di balik pagar kota.",
+  "look": "DAY_SUN",
+  "set": "nightField",
+  "camera": "wide, push-in 30 %"
+ },
+ {
+  "n": 3,
+  "id": "03_semua",
+  "t": 5.07,
+  "dur": 1.9,
+  "line": "Makanya semua orang punya kucing.",
+  "look": "DAY_SUN",
+  "set": "nightField",
+  "camera": "medium, push-in 16 %"
+ },
+ {
+  "n": 4,
+  "id": "04_bakso",
+  "t": 6.97,
+  "dur": 2.17,
+  "line": "Tukang bakso bawa kucing di gerobaknya.",
+  "look": "DAY_SUN",
+  "set": "nightField",
+  "camera": "medium, push-in 23 %"
+ },
+ {
+  "n": 5,
+  "id": "05_satpam",
+  "t": 9.13,
+  "dur": 2.5,
+  "line": "Pak satpam bawa tiga kucing sekaligus.",
+  "look": "DAY_SUN",
+  "set": "nightField",
+  "camera": "close-up, push-in 27 %"
+ },
+ {
+  "n": 6,
+  "id": "06_aturan",
+  "t": 11.63,
+  "dur": 1.5,
+  "line": "Aturannya cuma satu.",
+  "look": "DUSK_MAGENTA",
+  "set": "nightField",
+  "camera": "close-up, push-in 35 %"
+ },
+ {
+  "n": 7,
+  "id": "07_wajib",
+  "t": 13.13,
+  "dur": 2.5,
+  "line": "Keluar malam, wajib gendong kucing.",
+  "look": "NIGHT_EMBER",
+  "set": "nightField",
+  "camera": "medium, push-in 25 %"
+ },
+ {
+  "n": 8,
+  "id": "08_bimo",
+  "t": 15.63,
+  "dur": 2.63,
+  "line": "Bimo nggak percaya, jadi dia siaran langsung",
+  "look": "NIGHT_EMBER",
+  "set": "nightField",
+  "camera": "close-up, push-in 19 %"
+ },
+ {
+  "n": 9,
+  "id": "09_jalan",
+  "t": 18.27,
+  "dur": 2.07,
+  "line": "sambil jalan malam tanpa kucing.",
+  "look": "NIGHT_EMBER",
+  "set": "nightField",
+  "camera": "medium, push-in 17 %"
+ },
+ {
+  "n": 10,
+  "id": "10_tuhkan",
+  "t": 20.33,
+  "dur": 1.93,
+  "line": "\"Tuh kan, nggak ada apa-apa.\"",
+  "look": "NIGHT_EMBER",
+  "set": "nightField",
+  "camera": "close-up, push-in 12 %"
+ },
+ {
+  "n": 11,
+  "id": "11_tangan",
+  "t": 22.27,
+  "dur": 1.7,
+  "line": "Sebuah tangan panjang keluar",
+  "look": "NIGHT_EMBER",
+  "set": "nightField",
+  "camera": "medium, push-in 15 %"
+ },
+ {
+  "n": 12,
+  "id": "12_jerit",
+  "t": 23.97,
+  "dur": 1.47,
+  "line": "dari balik pagar.",
+  "look": "NIGHT_EMBER",
+  "set": "nightField",
+  "camera": "close-up, push-in 10 %, shake"
+ },
+ {
+  "n": 13,
+  "id": "13_hp",
+  "t": 25.43,
+  "dur": 2.53,
+  "line": "Besok paginya, cuma HP-nya yang ketemu.",
+  "look": "DAY_SUN",
+  "set": "nightField",
+  "camera": "close-up, push-in 15 %"
+ },
+ {
+  "n": 14,
+  "id": "14_rekam",
+  "t": 27.97,
+  "dur": 0.63,
+  "line": "Masih ngerekam.",
+  "look": "DAY_SUN",
+  "set": "nightField",
+  "camera": "close-up, push-in 30 %"
+ },
+ {
+  "n": 15,
+  "id": "15_wali",
+  "t": 28.6,
+  "dur": 2.53,
+  "line": "Pak Wali ngitung kucing tiap malam.",
+  "look": "DUSK_MAGENTA",
+  "set": "nightField",
+  "camera": "medium, push-in 16 %"
+ },
+ {
+  "n": 16,
+  "id": "16_seratus",
+  "t": 31.13,
+  "dur": 1.13,
+  "line": "Pas seratus.",
+  "look": "DUSK_MAGENTA",
+  "set": "nightField",
+  "camera": "wide, push-in 15 %"
+ },
+ {
+  "n": 17,
+  "id": "17_pojok",
+  "t": 32.27,
+  "dur": 2.8,
+  "line": "Anehnya, kucing suka ngeliatin pojok kosong.",
+  "look": "DUSK_MAGENTA",
+  "set": "nightField",
+  "camera": "medium, push-in 30 %"
+ },
+ {
+  "n": 18,
+  "id": "18_nenek",
+  "t": 35.07,
+  "dur": 1.97,
+  "line": "Nenek selalu bilang satu hal.",
+  "look": "DAY_SUN",
+  "set": "nightField",
+  "camera": "close-up, push-in 26 %"
+ },
+ {
+  "n": 19,
+  "id": "19_kalau",
+  "t": 37.03,
+  "dur": 2.37,
+  "line": "\"Kalau kucing ngeliatin sesuatu yang kosong,",
+  "look": "DUSK_MAGENTA",
+  "set": "nightField",
+  "camera": "close-up, push-in 19 %"
+ },
+ {
+  "n": 20,
+  "id": "20_kosong",
+  "t": 39.4,
+  "dur": 2.03,
+  "line": "berarti itu nggak kosong.\"",
+  "look": "DUSK_MAGENTA",
+  "set": "nightField",
+  "camera": "medium, push-in 15 %"
+ },
+ {
+  "n": 21,
+  "id": "21_moci",
+  "t": 41.43,
+  "dur": 1.5,
+  "line": "Kucingku namanya Moci.",
+  "look": "DAY_SUN",
+  "set": "nightField",
+  "camera": "close-up, push-in 21 %"
+ },
+ {
+  "n": 22,
+  "id": "22_kabur",
+  "t": 42.93,
+  "dur": 1.3,
+  "line": "Moci hobi kabur.",
+  "look": "DAY_SUN",
+  "set": "nightField",
+  "camera": "close-up, push-in 17 %"
+ },
+ {
+  "n": 23,
+  "id": "23_ngejar",
+  "t": 44.23,
+  "dur": 2,
+  "line": "Jadi tiap hari aku ngejar dia.",
+  "look": "DAY_SUN",
+  "set": "nightField",
+  "camera": "close-up, push-in 63 %, pan/whip"
+ },
+ {
+  "n": 24,
+  "id": "24_kolong_mobil",
+  "t": 46.23,
+  "dur": 1.2,
+  "line": "Masuk kolong mobil,",
+  "look": "DAY_SUN",
+  "set": "nightField",
+  "camera": "close-up, push-in 15 %"
+ },
+ {
+  "n": 25,
+  "id": "25_kolong_meja",
+  "t": 47.43,
+  "dur": 0.93,
+  "line": "kolong meja,",
+  "look": "DAY_SUN",
+  "set": "nightField",
+  "camera": "close-up, push-in 12 %"
+ },
+ {
+  "n": 26,
+  "id": "26_kolong_jembatan",
+  "t": 48.37,
+  "dur": 1.07,
+  "line": "kolong jembatan.",
+  "look": "DAY_SUN",
+  "set": "nightField",
+  "camera": "close-up, push-in 12 %"
+ },
+ {
+  "n": 27,
+  "id": "27_hafal",
+  "t": 49.43,
+  "dur": 3.3,
+  "line": "Aku hafal semua kucing di kota ini, sampai cara jalannya.",
+  "look": "DAY_SUN",
+  "set": "nightField",
+  "camera": "close-up, push-in 24 %"
+ },
+ {
+  "n": 28,
+  "id": "28_anakkolong",
+  "t": 52.73,
+  "dur": 2.1,
+  "line": "Anak-anak manggil aku Anak Kolong,",
+  "look": "DAY_SUN",
+  "set": "nightField",
+  "camera": "medium, push-in 15 %"
+ },
+ {
+  "n": 29,
+  "id": "29_rio",
+  "t": 54.83,
+  "dur": 2.6,
+  "line": "apalagi Rio, yang kucingnya paling gendut sekota.",
+  "look": "DAY_SUN",
+  "set": "nightField",
+  "camera": "close-up, push-in 21 %"
+ },
+ {
+  "n": 30,
+  "id": "30_seratussatu",
+  "t": 57.43,
+  "dur": 3.53,
+  "line": "Lalu suatu malam, kucingnya jadi seratus satu.",
+  "look": "NIGHT_EMBER",
+  "set": "nightField",
+  "camera": "medium, pull-back x1.6, pan/whip"
+ },
+ {
+  "n": 31,
+  "id": "31_putih",
+  "t": 60.97,
+  "dur": 2.43,
+  "line": "Kucing putih, bulunya kayak kapas.",
+  "look": "NIGHT_EMBER",
+  "set": "nightField",
+  "camera": "close-up, push-in 26 %"
+ },
+ {
+  "n": 32,
+  "id": "32_kalem",
+  "t": 63.4,
+  "dur": 1.53,
+  "line": "Kalem, nggak pernah nyakar.",
+  "look": "NIGHT_EMBER",
+  "set": "nightField",
+  "camera": "close-up, push-in 18 %"
+ },
+ {
+  "n": 33,
+  "id": "33_rebutan",
+  "t": 64.93,
+  "dur": 2.1,
+  "line": "Anak-anak rebutan gendong dia.",
+  "look": "NIGHT_EMBER",
+  "set": "nightField",
+  "camera": "close-up, push-in 21 %"
+ },
+ {
+  "n": 34,
+  "id": "34_gendong",
+  "t": 67.03,
+  "dur": 2.07,
+  "line": "Tapi tiap anak yang gendong si putih...",
+  "look": "NIGHT_EMBER",
+  "set": "nightField",
+  "camera": "medium, push-in 12 %"
+ },
+ {
+  "n": 35,
+  "id": "35_nggakpulang",
+  "t": 69.1,
+  "dur": 1.37,
+  "line": "nggak pulang.",
+  "look": "NIGHT_EMBER",
+  "set": "nightField",
+  "camera": "close-up, push-in 30 %"
+ },
+ {
+  "n": 36,
+  "id": "36_gerbang",
+  "t": 70.47,
+  "dur": 1.77,
+  "line": "Pak satpam nambah kucing di gerbang.",
+  "look": "NIGHT_EMBER",
+  "set": "nightField",
+  "camera": "medium, push-in 18 %"
+ },
+ {
+  "n": 37,
+  "id": "37_hilang1",
+  "t": 72.23,
+  "dur": 0.77,
+  "line": "Tetap hilang.",
+  "look": "DAY_SUN",
+  "set": "nightField",
+  "camera": "close-up, push-in 25 %"
+ },
+ {
+  "n": 38,
+  "id": "38_dua",
+  "t": 73,
+  "dur": 1.77,
+  "line": "Pak Wali nyuruh bawa dua kucing.",
+  "look": "DAY_SUN",
+  "set": "nightField",
+  "camera": "close-up, push-in 18 %"
+ },
+ {
+  "n": 39,
+  "id": "39_hilang2",
+  "t": 74.77,
+  "dur": 0.93,
+  "line": "Tetap hilang.",
+  "look": "DAY_SUN",
+  "set": "nightField",
+  "camera": "close-up, push-in 25 %"
+ },
+ {
+  "n": 40,
+  "id": "40_polisi",
+  "t": 75.7,
+  "dur": 1.57,
+  "line": "Polisi jaga semalaman.",
+  "look": "NIGHT_EMBER",
+  "set": "nightField",
+  "camera": "close-up, push-in 23 %"
+ },
+ {
+  "n": 41,
+  "id": "41_hilang3",
+  "t": 77.27,
+  "dur": 1.07,
+  "line": "Tetap hilang.",
+  "look": "DAY_SUN",
+  "set": "nightField",
+  "camera": "close-up, push-in 25 %"
+ },
+ {
+  "n": 42,
+  "id": "42_pulang",
+  "t": 78.33,
+  "dur": 2.83,
+  "line": "Dan tiap pagi, si putih pulang sendirian.",
+  "look": "DAY_SUN",
+  "set": "nightField",
+  "camera": "wide, push-in 15 %"
+ },
+ {
+  "n": 43,
+  "id": "43_dengkur",
+  "t": 81.17,
+  "dur": 0.97,
+  "line": "Mendengkur.",
+  "look": "DAY_SUN",
+  "set": "nightField",
+  "camera": "close-up, push-in 25 %"
+ },
+ {
+  "n": 44,
+  "id": "44_gendut",
+  "t": 82.13,
+  "dur": 1.43,
+  "line": "Sedikit lebih gendut.",
+  "look": "DAY_SUN",
+  "set": "nightField",
+  "camera": "close-up, push-in 15 %"
+ },
+ {
+  "n": 45,
+  "id": "45_giliran",
+  "t": 83.57,
+  "dur": 1.57,
+  "line": "Malam itu, giliran Rio.",
+  "look": "NIGHT_EMBER",
+  "set": "nightField",
+  "camera": "close-up, push-in 21 %"
+ },
+ {
+  "n": 46,
+  "id": "46_sadar",
+  "t": 85.13,
+  "dur": 3.43,
+  "line": "Aku lagi ngejar Moci di kolong mobil waktu aku sadar,",
+  "look": "NIGHT_EMBER",
+  "set": "nightField",
+  "camera": "close-up, push-in 15 %"
+ },
+ {
+  "n": 47,
+  "id": "47_satuarah",
+  "t": 88.57,
+  "dur": 2.37,
+  "line": "seratus kucing ngeliatin ke satu arah yang sama.",
+  "look": "NIGHT_EMBER",
+  "set": "nightField",
+  "camera": "medium, push-in 23 %"
+ },
+ {
+  "n": 48,
+  "id": "48_kesiputih",
+  "t": 90.93,
+  "dur": 1.37,
+  "line": "Ke si putih.",
+  "look": "NIGHT_EMBER",
+  "set": "nightField",
+  "camera": "medium, push-in 30 %"
+ },
+ {
+  "n": 49,
+  "id": "49_ekor",
+  "t": 92.3,
+  "dur": 2.17,
+  "line": "Ekornya melengkung ke arah yang salah.",
+  "look": "NIGHT_EMBER",
+  "set": "nightField",
+  "camera": "close-up, push-in 25 %"
+ },
+ {
+  "n": 50,
+  "id": "50_kedip",
+  "t": 94.47,
+  "dur": 1.1,
+  "line": "Nggak pernah kedip.",
+  "look": "NIGHT_EMBER",
+  "set": "nightField",
+  "camera": "close-up, push-in 30 %"
+ },
+ {
+  "n": 51,
+  "id": "51_nenek2",
+  "t": 95.57,
+  "dur": 2.37,
+  "line": "\"Kalau kucing ngeliatin sesuatu yang kosong,",
+  "look": "DUSK_MAGENTA",
+  "set": "nightField",
+  "camera": "close-up, push-in 15 %"
+ },
+ {
+  "n": 52,
+  "id": "52_aku_sadar",
+  "t": 97.93,
+  "dur": 2.1,
+  "line": "berarti itu nggak kosong.\"",
+  "look": "NIGHT_EMBER",
+  "set": "nightField",
+  "camera": "close-up, push-in 25 %"
+ },
+ {
+  "n": 53,
+  "id": "53_bukantakut",
+  "t": 100.03,
+  "dur": 2.03,
+  "line": "Monster nggak takut sama kucing.",
+  "look": "NIGHT_EMBER",
+  "set": "nightField",
+  "camera": "close-up, push-in 28 %"
+ },
+ {
+  "n": 54,
+  "id": "54_dilihat",
+  "t": 102.07,
+  "dur": 1.97,
+  "line": "Monster takut dilihat kucing.",
+  "look": "NIGHT_EMBER",
+  "set": "nightField",
+  "camera": "close-up, push-in 30 %"
+ },
+ {
+  "n": 55,
+  "id": "55_nyamar",
+  "t": 104.03,
+  "dur": 2.53,
+  "line": "Makanya dia nyamar jadi salah satunya.",
+  "look": "NIGHT_EMBER",
+  "set": "nightField",
+  "camera": "close-up, push-in 28 %"
+ },
+ {
+  "n": 56,
+  "id": "56_lari",
+  "t": 106.57,
+  "dur": 0.87,
+  "line": "Aku lari.",
+  "look": "NIGHT_EMBER",
+  "set": "nightField",
+  "camera": "close-up, push-in 20 %"
+ },
+ {
+  "n": 57,
+  "id": "57_kgerobak",
+  "t": 107.43,
+  "dur": 1.03,
+  "line": "Lewat kolong gerobak,",
+  "look": "NIGHT_EMBER",
+  "set": "nightField",
+  "camera": "close-up, push-in 21 %"
+ },
+ {
+  "n": 58,
+  "id": "58_kbangku",
+  "t": 108.47,
+  "dur": 0.8,
+  "line": "kolong bangku,",
+  "look": "NIGHT_EMBER",
+  "set": "nightField",
+  "camera": "close-up, push-in 8 %"
+ },
+ {
+  "n": 59,
+  "id": "59_kpagar",
+  "t": 109.27,
+  "dur": 1,
+  "line": "kolong pagar.",
+  "look": "NIGHT_EMBER",
+  "set": "nightField",
+  "camera": "close-up, push-in 9 %"
+ },
+ {
+  "n": 60,
+  "id": "60_robek",
+  "t": 110.27,
+  "dur": 1.37,
+  "line": "Bulu putih itu robek.",
+  "look": "NIGHT_EMBER",
+  "set": "nightField",
+  "camera": "close-up, push-in 15 %, shake"
+ },
+ {
+  "n": 61,
+  "id": "61_mulut",
+  "t": 111.63,
+  "dur": 1.5,
+  "line": "Dari dalamnya keluar mulut.",
+  "look": "NIGHT_EMBER",
+  "set": "nightField",
+  "camera": "medium, push-in 10 %"
+ },
+ {
+  "n": 62,
+  "id": "62_gede",
+  "t": 113.13,
+  "dur": 0.3,
+  "line": "Gede.",
+  "look": "NIGHT_EMBER",
+  "set": "nightField",
+  "camera": "medium, push-in 5 %"
+ },
+ {
+  "n": 63,
+  "id": "63_gigi",
+  "t": 113.43,
+  "dur": 1.3,
+  "line": "Penuh gigi.",
+  "look": "NIGHT_EMBER",
+  "set": "nightField",
+  "camera": "close-up, push-in 30 %"
+ },
+ {
+  "n": 64,
+  "id": "64_rio_jerit",
+  "t": 114.73,
+  "dur": 1.03,
+  "line": "Rio menjerit.",
+  "look": "NIGHT_EMBER",
+  "set": "nightField",
+  "camera": "close-up, push-in 15 %, shake"
+ },
+ {
+  "n": 65,
+  "id": "65_turun",
+  "t": 115.77,
+  "dur": 1.8,
+  "line": "Mulut itu turun ke arahnya...",
+  "look": "NIGHT_EMBER",
+  "set": "nightField",
+  "camera": "medium, push-in 12 %"
+ },
+ {
+  "n": 66,
+  "id": "66_moci_teriak",
+  "t": 117.57,
+  "dur": 0.77,
+  "line": "\"Moci!\"",
+  "look": "NIGHT_EMBER",
+  "set": "nightField",
+  "camera": "close-up, push-in 12 %, shake"
+ },
+ {
+  "n": 67,
+  "id": "67_loncat",
+  "t": 118.33,
+  "dur": 1.97,
+  "line": "Moci loncat dari kolong mobil.",
+  "look": "NIGHT_EMBER",
+  "set": "nightField",
+  "camera": "close-up, push-in 10 %"
+ },
+ {
+  "n": 68,
+  "id": "68_kedua",
+  "t": 120.3,
+  "dur": 0.9,
+  "line": "Lalu kucing kedua.",
+  "look": "NIGHT_EMBER",
+  "set": "nightField",
+  "camera": "close-up, push-in 12 %"
+ },
+ {
+  "n": 69,
+  "id": "69_sepuluh",
+  "t": 121.2,
+  "dur": 1.1,
+  "line": "Kesepuluh.",
+  "look": "NIGHT_EMBER",
+  "set": "nightField",
+  "camera": "medium, push-in 15 %"
+ },
+ {
+  "n": 70,
+  "id": "70_seratus",
+  "t": 122.3,
+  "dur": 1.07,
+  "line": "Keseratus.",
+  "look": "NIGHT_EMBER",
+  "set": "nightField",
+  "camera": "medium, push-in 20 %"
+ },
+ {
+  "n": 71,
+  "id": "71_berdiri",
+  "t": 123.37,
+  "dur": 0.87,
+  "line": "Semuanya berdiri.",
+  "look": "NIGHT_EMBER",
+  "set": "nightField",
+  "camera": "medium, push-in 8 %"
+ },
+ {
+  "n": 72,
+  "id": "72_ngeliatin",
+  "t": 124.23,
+  "dur": 1.07,
+  "line": "Ngeliatin.",
+  "look": "NIGHT_EMBER",
+  "set": "nightField",
+  "camera": "close-up, push-in 25 %"
+ },
+ {
+  "n": 73,
+  "id": "73_sunyi",
+  "t": 125.3,
+  "dur": 1.27,
+  "line": "Nggak ada yang ngeong.",
+  "look": "NIGHT_EMBER",
+  "set": "nightField",
+  "camera": "medium, push-in 6 %"
+ },
+ {
+  "n": 74,
+  "id": "74_mengkerut",
+  "t": 126.57,
+  "dur": 1.27,
+  "line": "Makhluk itu mengkerut.",
+  "look": "NIGHT_EMBER",
+  "set": "nightField",
+  "camera": "medium, push-in 10 %"
+ },
+ {
+  "n": 75,
+  "id": "75_mundur",
+  "t": 127.83,
+  "dur": 0.73,
+  "line": "Mundur.",
+  "look": "NIGHT_EMBER",
+  "set": "nightField",
+  "camera": "medium, push-in 5 %"
+ },
+ {
+  "n": 76,
+  "id": "76_kabur",
+  "t": 128.57,
+  "dur": 1.47,
+  "line": "Kabur ke balik pagar.",
+  "look": "NIGHT_EMBER",
+  "set": "nightField",
+  "camera": "wide, push-in 10 %"
+ },
+ {
+  "n": 77,
+  "id": "77_bulukosong",
+  "t": 130.03,
+  "dur": 2.4,
+  "line": "Yang tersisa cuma bulu putih kosong.",
+  "look": "NIGHT_EMBER",
+  "set": "nightField",
+  "camera": "close-up, push-in 20 %"
+ },
+ {
+  "n": 78,
+  "id": "78_sandal",
+  "t": 132.43,
+  "dur": 2.2,
+  "line": "Isinya sandal-sandal kecil.",
+  "look": "NIGHT_EMBER",
+  "set": "nightField",
+  "camera": "close-up, push-in 30 %"
+ },
+ {
+  "n": 79,
+  "id": "79_sekarang",
+  "t": 134.63,
+  "dur": 2.93,
+  "line": "Sekarang, tiap kucing baru harus ketemu aku dulu.",
+  "look": "DAY_SUN",
+  "set": "nightField",
+  "camera": "close-up, push-in 13 %"
+ },
+ {
+  "n": 80,
+  "id": "80_riomasih",
+  "t": 137.57,
+  "dur": 1.8,
+  "line": "Rio masih manggil aku Anak Kolong.",
+  "look": "DAY_SUN",
+  "set": "nightField",
+  "camera": "medium, push-in 18 %"
+ },
+ {
+  "n": 81,
+  "id": "81_ikutnyari",
+  "t": 139.37,
+  "dur": 1.37,
+  "line": "Sambil ikut nyari Moci.",
+  "look": "DAY_SUN",
+  "set": "nightField",
+  "camera": "close-up, push-in 15 %"
+ },
+ {
+  "n": 82,
+  "id": "82_masihkabur",
+  "t": 140.73,
+  "dur": 1.37,
+  "line": "Moci masih suka kabur.",
+  "look": "DAY_SUN",
+  "set": "nightField",
+  "camera": "close-up, push-in 48 %, pan/whip"
+ },
+ {
+  "n": 83,
+  "id": "83_kearahku",
+  "t": 142.1,
+  "dur": 3,
+  "line": "Tapi sekarang, dia kaburnya ke arahku.",
+  "look": "DAY_SUN",
+  "set": "nightField",
+  "camera": "close-up, push-in 18 %"
+ },
+ {
+  "n": 84,
+  "id": "84_tanya",
+  "t": 145.1,
+  "dur": 2.83,
+  "line": "Kalau kucingmu tiba-tiba bertingkah aneh...",
+  "look": "DAY_SUN",
+  "set": "nightField",
+  "camera": "close-up, push-in 15 %"
+ },
+ {
+  "n": 85,
+  "id": "85_tanya2",
+  "t": 147.93,
+  "dur": 3.47,
+  "line": "gimana caramu tahu itu benar-benar kucingmu?",
+  "look": "DAY_SUN",
+  "set": "nightField",
+  "camera": "close-up, push-in 25 %"
+ }
+]

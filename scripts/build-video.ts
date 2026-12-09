@@ -43,7 +43,7 @@ const captionText = (spoken: string) => {
   return low;
 };
 const captions = words.map((w, i) => ({ w: captionText(w.w), f: frameOf(i) })).filter((c) => c.w);
-if (captions.length && captions[0].f > 0) captions[0].f = Math.min(captions[0].f, 2); // nothing blank at the start
+if (captions.length && captions[0].f > 0 && !story.blankStart) captions[0].f = Math.min(captions[0].f, 2); // nothing blank at the start (story.blankStart: an effects-only video may start without a word)
 
 // caption-only sound words sit in the pause after a spoken word
 const sounds: { t: number; type: string; dur?: number; gain?: number }[] = [];
