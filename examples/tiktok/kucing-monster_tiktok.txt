@@ -1,0 +1,11 @@
+VIDEO
+out/kucing-monster.mp4
+
+COVER
+out/kucing-monster_cover.jpg  ("JANGAN GENDONG KUCING KE-101", KUCING KE-101 kuning)
+
+CAPTION
+Di kota ini, keluar malam wajib gendong kucing. Tapi kucing ke-101 itu... kok nggak pernah kedip? 🐈
+
+HASHTAG
+#ceritahoror #kucing #robloxindonesia
