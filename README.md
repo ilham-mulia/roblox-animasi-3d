@@ -20,7 +20,7 @@ Studio untuk membuat video cerita pendek (TikTok / Reels / Shorts, portrait 9:16
 
 ## Alur
 
-Langkah lengkap dari judul sampai paket TikTok, dengan perintah dan contoh di setiap tahap, ada di **[ALUR.md](ALUR.md)**.
+Langkah lengkap dari judul sampai paket TikTok, dengan perintah dan contoh di setiap tahap, ada di **[ALUR.md](ALUR.md)**. Penjelasan rinci tentang monster, cek kamera anti-slop, render 720p 60 fps, musik latar, dan semua bahan ada di **[PANDUAN.md](PANDUAN.md)**.
 
 judul → naskah → suara → karakter → storyboard → **cek kamera anti-slop** → efek suara + musik latar → render 720p 60 fps → skor → pelajaran → TikTok
 
