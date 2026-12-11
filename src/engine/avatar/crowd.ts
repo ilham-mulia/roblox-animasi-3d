@@ -32,6 +32,7 @@ export type CrowdSpec = {
   /** fraction that cheer (arms-up loop), and fraction carrying spears */
   cheer?: number;
   spears?: number;
+  gap?: number;
   seed?: number;
   /** which faces the members wear (default calm; cheer > 0.4 defaults to cheer) */
   mood?: string;
@@ -62,10 +63,25 @@ export const buildCrowd = (spec: CrowdSpec) => {
   const faces = MOODS[spec.mood ?? ((spec.cheer ?? 0) > 0.4 ? "cheer" : "calm")] ?? MOODS.calm;
   const baseYaw = ((spec.facing ?? 0) * Math.PI) / 180, walkYaw = ((spec.walkDir ?? spec.facing ?? 0) * Math.PI) / 180;
   const speed = spec.speed ?? (spec.run ? 0.42 : 0.2), stride = spec.run ? 6.5 : 4.6;
+  // keep people apart: a body is 4 studs wide with its arms, so try a few spots and take the first clear one
+  // (or the one farthest from everyone placed so far)
+  const placed: [number, number][] = [], gap = spec.gap ?? 3.4;
+  const spot = (): [number, number] => {
+    let best: [number, number] = [x0 + r() * W, z0 + r() * D], bestD = -1;
+    for (let k = 0; k < 40; k++) {
+      const c: [number, number] = k === 0 ? best : [x0 + r() * W, z0 + r() * D];
+      const d = placed.reduce((m, q) => Math.min(m, Math.hypot(q[0] - c[0], q[1] - c[1])), Infinity);
+      if (d >= gap) { best = c; bestD = d; break; }
+      if (d > bestD) { best = c; bestD = d; }
+    }
+    placed.push(best);
+    return best;
+  };
   const who = Array.from({ length: n }, (_, i) => {
+    const [px, pz] = spot();
     const walking = r() < (spec.walk ?? 0), back = !!spec.bothWays && r() < 0.5;
     return {
-      x: x0 + r() * W, z: z0 + r() * D, yaw: baseYaw + (r() - 0.5) * 0.5, walking, travel: walkYaw + (back ? Math.PI : 0),
+      x: px, z: pz, yaw: baseYaw + (r() - 0.5) * 0.5, walking, travel: walkYaw + (back ? Math.PI : 0),
       cheer: !walking && r() < (spec.cheer ?? 0.15), spear: r() < (spec.spears ?? 0), phase: r() * 12, rate: 0.8 + r() * 0.45, i,
       skin: Math.floor(r() * SKINS.length), face: Math.floor(r() * faces.length), slot: 0,
     };

@@ -5,7 +5,7 @@ import { AbsoluteFill, Audio, staticFile } from "remotion";
 import { CanvasHost } from "./CanvasHost";
 import { Captions, type Caption } from "./Captions";
 
-export type FinalProps = { shots: Record<string, unknown>; captions: Caption[]; audio?: string; scale?: number };
+export type FinalProps = { shots: Record<string, unknown>; captions: Caption[]; audio?: string; scale?: number; outFps?: number };
 
 export const Final: React.FC<FinalProps> = ({ shots, captions, audio, scale }) => (
   <AbsoluteFill style={{ background: "#000" }}>

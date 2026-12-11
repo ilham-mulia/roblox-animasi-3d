@@ -1,0 +1,6 @@
+_b = box(1.5, 1.4, 1.4) | bevel(all, 0.03) | move(0, 0, 0.6)
+head = _b | cut(box(0.3, 0.3, 0.22, at=(0.32, -0.7, 0.78))) | cut(box(0.3, 0.3, 0.22, at=(-0.32, -0.7, 0.78))) | cut(box(0.7, 0.3, 0.1, at=(0, -0.7, 0.3))) | mat("main", color=(0.769, 0.604, 0.392), metallic=0.0, roughness=0.95)
+tape = box(1.52, 0.3, 0.06, at=(0, 0, 1.31)) | mat("accent", color=(0.604, 0.455, 0.282), metallic=0.0, roughness=0.7)
+eyes = box(0.28, 0.1, 0.2, at=(0.32, -0.6, 0.78)) | add(box(0.28, 0.1, 0.2, at=(-0.32, -0.6, 0.78))) | add(box(0.66, 0.1, 0.08, at=(0, -0.6, 0.3))) | mat("dark", color=(0.078, 0.078, 0.078), metallic=0.0, roughness=0.9)
+ant = cyl(0.04, 0.5, at=(0.3, 0, 1.55)) | mat("metal", color=(0.541, 0.541, 0.541), metallic=0.8, roughness=0.4)
+bulb = sphere(0.1) | move(0.3, 0, 1.82) | mat("glow", color=(1.000, 0.290, 0.227), metallic=0.0, roughness=0.7, emissive=(1.000, 0.165, 0.102), emissive_strength=2.0)

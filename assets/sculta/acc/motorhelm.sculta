@@ -1,0 +1,4 @@
+_h = sphere(0.86) | scale(1, 1.05, 0.95) | move(0, 0.02, 0.66) | cut(box(3, 3, 1, at=(0, 0, -0.32)))
+helm = _h | cut(box(1.1, 1, 0.62, at=(0, -0.8, 0.62))) | mat("main", color=(0.165, 0.478, 0.227), metallic=0.0, roughness=0.35)
+visor = box(1.12, 0.06, 0.6) | bevel(vertical, 0.2) | move(0, -0.78, 0.66) | mat("glass", color=(0.165, 0.188, 0.220), metallic=0.3, roughness=0.05)
+stripe = box(0.14, 1.75, 0.06) | move(0, 0.05, 1.46) | mat("accent", color=(0.949, 0.949, 0.949), metallic=0.0, roughness=0.4)

@@ -1,0 +1,4 @@
+grip = cyl(0.09, 0.5, axis=x) | mat("accent", color=(0.227, 0.165, 0.133), metallic=0.0, roughness=0.8)
+guard = box(0.16, 0.16, 0.7, at=(0, -0.15, 0)) | mat("metal", color=(0.227, 0.227, 0.227), metallic=0.85, roughness=0.3)
+blade = box(0.09, 2.0, 0.34) | move(0, -1.2, 0) | add(box(0.09, 0.3, 0.16, at=(0, -2.3, 0))) | mat("dark", color=(0.165, 0.133, 0.125), metallic=0.0, roughness=0.5)
+lava = box(0.1, 1.8, 0.1) | move(0, -1.2, 0) | mat("glow", color=(1.000, 0.478, 0.102), metallic=0.0, roughness=0.7, emissive=(1.000, 0.353, 0.039), emissive_strength=3.0)

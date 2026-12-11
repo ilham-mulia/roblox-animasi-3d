@@ -1,0 +1,3 @@
+brim = cyl(1.12, 0.06, segs=48, at=(0, 0, 1.0)) | mat("main", color=(0.110, 0.102, 0.125), metallic=0.0, roughness=0.8)
+crown = cone(0.62, 0.48, 0.55) | align_z0(1.0) | mat("main", color=(0.110, 0.102, 0.125), metallic=0.0, roughness=0.8)
+band = cyl(0.63, 0.12, segs=40, at=(0, 0, 1.1)) | mat("accent", color=(0.788, 0.635, 0.227), metallic=0.6, roughness=0.4)

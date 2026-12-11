@@ -84,7 +84,11 @@ const shots = story.shots.map((s: any, i: number) => {
   return {
     ...rest, frames,
     actors: (s.actors ?? []).map((a0: any) => {
-      const { to, talk, path, ...a } = a0;
+      const { to, talk, path, size, lift, ...a } = a0;
+      // "size" / "lift": [{ u | f | word, v }] keys, converted to local frames
+      const keysOut = (ks: any[] | undefined) => ks?.map((k: any) => ({ f: k.word !== undefined ? local(k.word) : k.u !== undefined ? Math.round(k.u * (frames - 1)) : k.f, v: k.v }));
+      if (size) a.size = keysOut(size);
+      if (lift) a.lift = keysOut(lift);
       // "talk": true = every word of the shot, or [firstWord, lastWord]; the mouth moves from each word's start to its end
       let talkOut: number[][] | undefined;
       if (talk) {
@@ -110,7 +114,13 @@ const castPath = path.join(dir, "cast.json");
 const cast = fs.existsSync(castPath) ? JSON.parse(fs.readFileSync(castPath, "utf8")) : undefined;
 const file = shotsFile.parse({ fps: FPS, width: story.width ?? 720, height: story.height ?? 960, shots, cast });
 for (const s of file.shots) for (const a of s.actors) if (cast && !cast[a.character]) throw new Error(`shot ${s.id}: character "${a.character}" is not in cast.json (${Object.keys(cast).join(", ")})`);
-fs.writeFileSync(path.join(dir, "final.json"), JSON.stringify({ shots: file, captions, audio: story.audio }, null, 1));
+// output size and rate from lab/config.json "render" (default 720 wide at 60 fps, the story's aspect kept, 1.5x supersampling);
+// a story's own "render" block overrides it. Everything is still timed in 30 fps story frames.
+const cfgPath = path.join(dir, "..", "..", "lab", "config.json");
+const R = { width: 720, fps: 60, supersample: 1.5, ...(fs.existsSync(cfgPath) ? JSON.parse(fs.readFileSync(cfgPath, "utf8")).render ?? {} : {}), ...(story.render ?? {}) };
+const outW = R.width, outH = Math.round((R.width * file.height) / file.width / 2) * 2;
+fs.writeFileSync(path.join(dir, "final.json"), JSON.stringify({ shots: { ...file, width: outW, height: outH }, captions, audio: story.audio, outFps: R.fps, scale: R.supersample }, null, 1));
+console.log(`render: ${outW} x ${outH} at ${R.fps} fps, supersample ${R.supersample}`);
 sounds.sort((a, b) => a.t - b.t);
 fs.writeFileSync(path.join(dir, "sounds.json"), JSON.stringify(sounds, null, 1));
 const lens = shots.map((s: any) => s.frames / FPS);

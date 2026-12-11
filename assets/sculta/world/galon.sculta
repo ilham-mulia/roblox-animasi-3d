@@ -1,0 +1,3 @@
+stand = box(1.1, 1.0, 2.6) | bevel(all, 0.08) | move(0, 0, 1.3) | mat("white", color=(0.933, 0.941, 0.949), metallic=0.0, roughness=0.5)
+taps = box(0.14, 0.2, 0.2) | move(0.2, -0.55, 1.9) | add(box(0.14, 0.2, 0.2) | move(-0.2, -0.55, 1.9)) | mat("accent", color=(0.227, 0.416, 0.847), metallic=0.0, roughness=0.5)
+bottle = cyl(0.5, 1.3, segs=14, at=(0, 0, 3.25)) | add(cyl(0.2, 0.3, segs=10, at=(0, 0, 2.6))) | mat("glass", color=(0.541, 0.784, 0.941), metallic=0.0, roughness=0.1)

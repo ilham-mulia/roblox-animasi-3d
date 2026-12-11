@@ -1,0 +1,4 @@
+roof = box(6, 2.4, 0.2) | move(0, 0, 3.2) | mat("main", color=(0.165, 0.416, 0.722), metallic=0.0, roughness=0.5)
+posts = cyl(0.09, 3.2, segs=6, at=(2.8, 1.0, 1.6)) | add(cyl(0.09, 3.2, segs=6, at=(-2.8, 1.0, 1.6))) | add(cyl(0.09, 3.2, segs=6, at=(2.8, -1.0, 1.6))) | add(cyl(0.09, 3.2, segs=6, at=(-2.8, -1.0, 1.6))) | mat("metal", color=(0.541, 0.557, 0.588), metallic=0.8, roughness=0.4)
+back = box(5.6, 0.08, 2.0) | move(0, 1.0, 1.8) | mat("glass", color=(0.749, 0.878, 0.941), metallic=0.0, roughness=0.1)
+seat = box(4.4, 0.6, 0.12) | move(0, 0.6, 0.95) | mat("accent", color=(0.910, 0.910, 0.910), metallic=0.0, roughness=0.6)

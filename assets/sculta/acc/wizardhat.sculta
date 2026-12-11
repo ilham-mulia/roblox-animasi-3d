@@ -1,0 +1,4 @@
+brim = cyl(1.05, 0.06, segs=48, at=(0, 0, 1.0)) | mat("main", color=(0.290, 0.165, 0.478), metallic=0.0, roughness=0.8)
+cone1 = cone(0.64, 0.3, 0.8) | align_z0(1.0) | mat("main", color=(0.290, 0.165, 0.478), metallic=0.0, roughness=0.8)
+tip = cone(0.31, 0.04, 0.7) | rot(-28, 0, 0) | move(0, 0.16, 2.05) | mat("main", color=(0.290, 0.165, 0.478), metallic=0.0, roughness=0.8)
+band = cyl(0.65, 0.12, segs=40, at=(0, 0, 1.1)) | mat("accent", color=(0.910, 0.761, 0.290), metallic=0.6, roughness=0.4)

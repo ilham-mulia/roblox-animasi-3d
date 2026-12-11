@@ -1,0 +1,3 @@
+strap = torus(0.63, 0.045) | scale(1, 1, 1.4) | move(0, 0, 1.0) | mat("accent", color=(0.290, 0.227, 0.165), metallic=0.0, roughness=0.8)
+rims = pipe(0.21, 0.15, 0.16) | rot(90, 0, 0) | move(0.24, -0.66, 1.02) | add(pipe(0.21, 0.15, 0.16) | rot(90, 0, 0) | move(-0.24, -0.66, 1.02)) | add(box(0.12, 0.08, 0.06, at=(0, -0.66, 1.02))) | mat("metal", color=(0.690, 0.533, 0.251), metallic=0.85, roughness=0.3)
+glass = cyl(0.16, 0.05, axis=y, at=(0.24, -0.7, 1.02)) | add(cyl(0.16, 0.05, axis=y, at=(-0.24, -0.7, 1.02))) | mat("glass", color=(0.494, 0.784, 0.847), metallic=0.2, roughness=0.08, emissive=(0.165, 0.353, 0.400), emissive_strength=0.6)

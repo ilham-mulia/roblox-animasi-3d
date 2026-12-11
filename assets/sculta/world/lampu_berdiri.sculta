@@ -1,0 +1,2 @@
+base = cyl(0.4, 0.1, z0=0) | add(cyl(0.05, 4.2, segs=6, at=(0, 0, 2.1))) | mat("dark", color=(0.133, 0.125, 0.118), metallic=0.0, roughness=0.6)
+shade = cone(0.6, 0.35, 0.8, segs=12) | align_z0(4.0) | mat("glow", color=(0.965, 0.910, 0.784), metallic=0.0, roughness=0.85, emissive=(1.000, 0.878, 0.627), emissive_strength=1.0)

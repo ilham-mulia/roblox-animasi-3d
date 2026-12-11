@@ -1,0 +1,2 @@
+book = box(0.6, 0.12, 0.8) | bevel(all, 0.02) | move(0, -0.25, -0.2) | mat("main", color=(0.165, 0.353, 0.659), metallic=0.0, roughness=0.7)
+pages = box(0.56, 0.1, 0.76) | move(0.03, -0.25, -0.2) | mat("accent", color=(0.957, 0.941, 0.894), metallic=0.0, roughness=0.9)

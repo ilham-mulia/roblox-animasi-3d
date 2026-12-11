@@ -7,6 +7,8 @@ import { Registry } from "../core/registry";
 import { hash01, rng } from "../core/rng";
 import { softDiscTexture } from "../tex/textures";
 import { studUVs, surface } from "../tex/surfaces";
+import { applySkin, MONSTER_SKINS } from "../core/skin";
+import { modelClone } from "../core/models";
 import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
 
 export type Vfx = { object: THREE.Object3D; update: (f: number, camera: THREE.PerspectiveCamera) => void };
@@ -512,6 +514,347 @@ vfx.add("props", (p) => {
         const ph = (f / step.period) * Math.PI;
         g.position.y += Math.abs(Math.sin(ph)) * (step.lift ?? 0.4);
         g.rotation.z = THREE.MathUtils.degToRad((step.sway ?? 4) * Math.sin(ph));
+      }
+    },
+  };
+});
+
+// ---------------------------------------------------------------- model
+// A GLB model from public/models/<src>.glb (made with sculta: assets/sculta/*.sculta, see lab/lessons.md).
+//   { type: "model", src, pos: [x, y, z], yaw?, scale?, noShadow? }  or  { type: "model", items: [{ src, pos, yaw, scale }, ...] }
+// sculta models are Z-up in metres; the GLB export turns them Y-up, so 1 sculta unit = 1 stud and z0 = 0 sits on the ground.
+// keys: [{ f, pos: [dx, dy, dz], rotY? }] move the whole group, as for props.
+vfx.add("model", (p) => {
+  const g = new THREE.Group();
+  const items = (p.items ?? [p]) as any[];
+  // many copies of one model (trees, grass, rice, rocks): drawn as instanced meshes, one draw call per part
+  const bySrc = new Map<string, any[]>();
+  for (const it of items) { const k = it.src + "|" + JSON.stringify(it.tint ?? {}); (bySrc.get(k) ?? bySrc.set(k, []).get(k)!).push(it); }
+  const single: any[] = [];
+  const mtx = new THREE.Matrix4(), q = new THREE.Quaternion(), sv = new THREE.Vector3(), pv = new THREE.Vector3();
+  for (const list of bySrc.values()) {
+    if (list.length < 6) { single.push(...list); continue; }
+    const proto = modelClone(list[0].src, list[0].tint);
+    proto.updateMatrixWorld(true);
+    proto.traverse((o) => {
+      const mesh = o as THREE.Mesh;
+      if (!mesh.isMesh) return;
+      const inst = new THREE.InstancedMesh(mesh.geometry, mesh.material, list.length);
+      list.forEach((it, i) => {
+        const s = it.scale ?? 1, sc = Array.isArray(s) ? s : [s, s, s];
+        mtx.compose(pv.set(...((it.pos ?? [0, 0, 0]) as [number, number, number])), q.setFromAxisAngle(new THREE.Vector3(0, 1, 0), THREE.MathUtils.degToRad(it.yaw ?? 0)), sv.set(sc[0], sc[1], sc[2]));
+        inst.setMatrixAt(i, mtx.multiply(mesh.matrixWorld));
+      });
+      inst.castShadow = !p.noShadow && !list[0].noShadow; inst.receiveShadow = true;
+      inst.frustumCulled = false;
+      g.add(inst);
+    });
+  }
+  for (const it of single) {
+    const m = modelClone(it.src);
+    m.position.set(...((it.pos ?? [0, 0, 0]) as [number, number, number]));
+    m.rotation.y = THREE.MathUtils.degToRad(it.yaw ?? 0);
+    const s = it.scale ?? 1;
+    if (Array.isArray(s)) m.scale.set(s[0], s[1], s[2]); else m.scale.setScalar(s);
+    if (it.noShadow) m.traverse((o) => { o.castShadow = false; });
+    g.add(m);
+  }
+  const keys = (p.keys ?? []) as { f: number; pos?: number[]; rotY?: number }[];
+  return {
+    object: g,
+    update: (f: number) => {
+      if (!keys.length) return;
+      let k0 = keys[0], k1 = keys[0];
+      for (const k of keys) { if (k.f <= f) k0 = k; if (k.f >= f) { k1 = k; break; } k1 = k; }
+      const t = k1.f === k0.f ? 1 : (f - k0.f) / (k1.f - k0.f), s = t * t * (3 - 2 * t);
+      const a = k0.pos ?? [0, 0, 0], b = k1.pos ?? [0, 0, 0];
+      g.position.set(a[0] + (b[0] - a[0]) * s, a[1] + (b[1] - a[1]) * s, a[2] + (b[2] - a[2]) * s);
+      g.rotation.y = THREE.MathUtils.degToRad((k0.rotY ?? 0) + ((k1.rotY ?? 0) - (k0.rotY ?? 0)) * s);
+    },
+  };
+});
+
+// ---------------------------------------------------------------- animal
+// Living animals from sculta models (assets/sculta/make_animals.py): the part names drive the motion.
+//   { type: "animal", src: "anjing", pos: [x, z] | [x, y, z], yaw?, scale?, tint?, act?, path?, seed? }
+//   or { type: "animal", items: [ {...}, {...} ] } for several in one effect.
+//   act: "idle" (breathe, look around, wag) | "peck" (chicken, duck, pigeon) | "graze" (horse, cow, goat) |
+//        "walk" (legs step; give a path) | "hop" (rabbit; give a path) | "sit" (lies low, slow wag)
+//   path: [{ f, pos: [x, z] }] in shot frames; the animal faces where it goes.
+vfx.add("animal", (p, seed) => {
+  const root = new THREE.Group();
+  const V = THREE.Vector3;
+  const rigs = ((p.items ?? [p]) as any[]).map((it, k) => {
+    const m = modelClone(it.src, it.tint);
+    const skins = it.skin === false ? null : { ...(MONSTER_SKINS[it.src] ?? {}), ...(it.skin ?? {}) };
+    if (skins && Object.keys(skins).length) applySkin(m, skins);
+    m.updateMatrixWorld(true);
+    const ctr = new THREE.Box3().setFromObject(m).getCenter(new V());
+    const kindOf = (n: string) => { for (const k of ["head", "tail", "leg", "wing", "jaw", "seg", "fin", "arm"]) if (n.startsWith(k)) return k; return "body"; };
+    const groups: Record<string, THREE.Object3D[]> = {};
+    for (const ch of [...m.children]) {
+      const kd = kindOf(ch.name || "");
+      const key = kd === "head" || kd === "tail" || kd === "jaw" ? kd : kd === "body" ? "" : ch.name;
+      if (!key) continue;
+      (groups[key] ??= []).push(ch);
+    }
+    const piv: Record<string, THREE.Group> = {};
+    for (const [key, objs] of Object.entries(groups)) {
+      const bb = new THREE.Box3(); objs.forEach((o) => bb.expandByObject(o));
+      const kd = kindOf(key);
+      // legs and arms hinge at the top, at the end nearest the body; segments turn about their own centre; the rest at the point nearest the centre
+      const pv = kd === "leg" || kd === "arm" ? (() => { const q = bb.clampPoint(ctr, new V()); q.y = bb.max.y; return q; })() : kd === "seg" ? bb.getCenter(new V()) : bb.clampPoint(ctr, new V());
+      const g = new THREE.Group(); g.position.copy(pv); m.add(g);
+      for (const o of objs) { o.position.sub(pv); g.add(o); }
+      piv[key] = g;
+    }
+    const mbb = new THREE.Box3().setFromObject(m), mH = Math.max(1e-3, mbb.max.y - mbb.min.y);
+    const chain = Object.keys(piv).filter((k) => /^seg\d{2}/.test(k)).sort();
+    const segW: Record<string, number> = {};
+    for (let i = 0; i < chain.length; i++) {
+      const g = piv[chain[i]];
+      segW[chain[i]] = Math.min(1, Math.max(0, (g.position.y - mbb.min.y) / mH));
+      if (i > 0) { const par = piv[chain[i - 1]]; m.updateMatrixWorld(true); par.attach(g); }
+    }
+    if (chain.length) for (const k of ["head", "jaw"]) if (piv[k]) { m.updateMatrixWorld(true); piv[chain[chain.length - 1]].attach(piv[k]); }
+    const legSide: Record<string, boolean> = {};
+    for (const [key, g] of Object.entries(piv)) if (key.startsWith("leg")) { const bb = new THREE.Box3().setFromObject(g); legSide[key] = bb.max.x - bb.min.x > (bb.max.y - bb.min.y) * 0.9; }
+    const holder = new THREE.Group(); holder.add(m);
+    const s = it.scale ?? 1; holder.scale.setScalar(s);
+    // things that ride on it (a village on a turtle's shell): models placed in studs relative to its feet, carried along as it moves and breathes
+    for (const c of (it.carry ?? []) as any[]) {
+      const o = modelClone(c.src, c.tint);
+      const cp = c.pos ?? [0, 0, 0], cs = (c.scale ?? 1) / s;
+      o.position.set(cp[0] / s, cp[1] / s, cp[2] / s); o.rotation.y = THREE.MathUtils.degToRad(c.yaw ?? 0); o.scale.setScalar(cs);
+      m.add(o);
+    }
+    root.add(holder);
+    const pos = (it.pos ?? [0, 0]) as number[];
+    const path = it.path && it.path.length > 1 ? (it.path as { f: number; pos: number[] }[]) : null;
+    const ph = hash01((seed ?? 0) + k * 31) * 100;
+    return { m, holder, piv, act: (it.act ?? "idle") as string, path, base: pos.length === 3 ? pos : [pos[0], 0, pos[1]], yaw: THREE.MathUtils.degToRad(it.yaw ?? 0), ph, s, rise: it.rise, bob: it.bob ?? 0, close: it.snap ?? /ikan_raksasa|hiu_biru/.test(it.src), chain, segW, legSide, wave: it.wave ?? 1 };
+  });
+  // the roar beat, in the manner of studio animation: anticipation (a small pull back), a fast strike that overshoots,
+  // a hold, then a slow settle. -0.35 .. 1.1 over one cycle of `period` frames.
+  const beat = (t: number, period: number) => {
+    const u = (((t % period) + period) % period) / period;
+    if (u < 0.18) return -0.35 * Math.sin((u / 0.18) * Math.PI * 0.5);                    // wind up
+    if (u < 0.3) { const k = (u - 0.18) / 0.12; return -0.35 + 1.45 * (1 - Math.pow(1 - k, 3)); }   // strike to 1.1
+    if (u < 0.36) return 1.1 - 0.1 * ((u - 0.3) / 0.06);                                // overshoot settles to 1
+    if (u < 0.62) return 1;                                                             // hold
+    const k = (u - 0.62) / 0.38; return 1 - k * k * (3 - 2 * k);                        // slow release
+  };
+  // a fish whose jaw is modelled wide open snaps it shut when roaring; others drop the jaw open
+  const it_jawClose = (r: any) => !!r.close;
+  const legSign = (n: string) => { if (/FL|BR/.test(n)) return 1; if (/FR|BL/.test(n)) return -1; const q = n.match(/([LR])(\d)/); return q ? (q[1] === "L" ? 1 : -1) * (+q[2] % 2 ? 1 : -1) : 1; };
+  return {
+    object: root,
+    update: (f: number) => {
+      for (const r of rigs) {
+        let [x, y, z] = r.base, heading = r.yaw, dist = 0, moving = false;
+        if (r.path) {
+          const P = r.path; let px = P[0].pos[0], pz = P[0].pos[1];
+          for (let i = 1; i < P.length; i++) {
+            const a = P[i - 1], b = P[i], dx = b.pos[0] - a.pos[0], dz = b.pos[1] - a.pos[1], len = Math.hypot(dx, dz);
+            const u = b.f === a.f ? 1 : Math.min(1, Math.max(0, (f - a.f) / (b.f - a.f)));
+            if (len > 1e-3 && (u > 0 || i === 1)) heading = Math.atan2(dx, dz);
+            if (u > 0 && u < 1) moving = true;
+            px = a.pos[0] + dx * u; pz = a.pos[1] + dz * u; dist += len * u;
+            if (u < 1) break;
+          }
+          x = px; z = pz;
+        }
+        const t = f + r.ph, P = r.piv, act = r.act;
+        r.holder.position.set(x, y, z); r.holder.rotation.set(0, heading, 0);
+        r.m.position.set(0, 0, 0); r.m.rotation.set(0, 0, 0);
+        r.m.scale.set(1, 1 + 0.018 * Math.sin(t * 0.13), 1);                       // breathing
+        const stepping = moving && (act === "walk" || act === "hop" || r.path);
+        const cyc = (dist / (0.9 * r.s)) * Math.PI;                                   // one stride per ~0.9 body units
+        for (const [key, g] of Object.entries(P)) {
+          g.rotation.set(0, 0, 0);
+          if (key.startsWith("leg")) {
+            const sg = legSign(key), sideL = /L\d|FL|BL/.test(key) ? 1 : -1;
+            if (r.legSide[key]) {   // a spider's leg: swing forward about the vertical, lift on the forward stroke, twitch when still
+              const ph2 = cyc * 1.4 + (sg > 0 ? 0 : Math.PI);
+              g.rotation.y = stepping ? 0.32 * Math.sin(ph2) * sideL : 0.04 * Math.sin(t * 0.21 + key.length * 1.7 + +((key.match(/\d/) ?? ["0"])[0]));
+              g.rotation.z = stepping ? sideL * -0.28 * Math.max(0, Math.cos(ph2)) : sideL * -0.03 * Math.max(0, Math.sin(t * 0.13 + key.charCodeAt(4)));
+              if (act === "roar" && /[LR]1/.test(key)) g.rotation.z = sideL * -0.9 * Math.max(0, beat(t, 120));
+            } else g.rotation.x = stepping && act !== "hop" ? 0.55 * Math.sin(cyc) * sg : 0;
+          }
+          if (key.startsWith("wing")) g.rotation.z = (key.endsWith("L") ? -1 : 1) * (0.08 + (Math.sin(t * 0.07) > 0.93 ? 0.6 * Math.abs(Math.sin(t * 1.4)) : 0));
+        }
+        const swim = act === "swim";
+        if (P.tail) P.tail.rotation.y = swim ? 0.3 * Math.sin(t * 0.12) : (act === "sit" ? 0.25 : 0.5) * Math.sin(t * (act === "sit" ? 0.12 : 0.45));
+        let si = 0;
+        for (const [key, g] of Object.entries(P)) {
+          if (key.startsWith("seg")) {
+            if (r.chain.length) {
+              const w = r.segW[key] ?? 0, i = r.chain.indexOf(key), lunge = act === "roar" ? beat(t - i * 1.5, 150) : 0;   // the lunge travels up the body: follow-through
+              g.rotation.z = r.wave * w * (0.045 * Math.sin(t * 0.05 - i * 0.32) + 0.02 * Math.sin(t * 0.11 - i * 0.6));
+              g.rotation.x = r.wave * w * (0.03 * Math.sin(t * 0.04 - i * 0.28 + 1.3) + 0.035 * lunge);
+              g.rotation.y = r.wave * w * 0.02 * Math.sin(t * 0.03 - i * 0.2);
+            } else g.rotation.set(0.25 * Math.sin(t * 0.09 - si * 0.9), (swim ? 0.12 : 0.08) * Math.sin(t * 0.1 - si++ * 0.7), 0.2 * Math.sin(t * 0.07 - si * 1.3));
+          }
+          if (key.startsWith("fin")) g.rotation.z = (key.endsWith("L") ? -1 : 1) * 0.25 * Math.sin(t * 0.1);
+          if (key === "jaw") {
+            const c = (t % 90) / 90, snap = c < 0.12 ? c / 0.12 : c < 0.22 ? 1 - (c - 0.12) / 0.1 : 0;
+            g.rotation.x = act === "roar" ? (it_jawClose(r) ? -0.5 * snap + 0.12 * Math.sin(t * 0.3) : 0.55 * Math.sin(Math.min(1, c / 0.5) * Math.PI)) : 0.06 + 0.07 * Math.sin(t * 0.05);
+          }
+          if (key.startsWith("arm")) g.rotation.x = stepping ? -0.45 * Math.sin(cyc) * legSign(key) : (act === "roar" ? -1.6 * (0.4 + 0.6 * Math.max(0, beat(t - 2, 120))) : 0) + 0.12 * Math.sin(t * 0.05 + (key.endsWith("L") ? 0 : 1.5));
+        }
+        if (P.head) {
+          const h = P.head;
+          if (act === "peck") {
+            const c = (t % 46) / 46, dip = c < 0.25 ? Math.sin((c / 0.25) * Math.PI) : 0;
+            h.rotation.x = 0.95 * dip; h.rotation.y = 0.3 * Math.sin(t * 0.05);
+            if (stepping) h.position.z += 0;   // keep
+          } else if (act === "graze") {
+            const up = Math.max(0, Math.sin(t * 0.02)) > 0.85 ? 0.2 : 0.75;
+            h.rotation.x = up + 0.05 * Math.sin(t * 0.3); h.rotation.y = 0.1 * Math.sin(t * 0.04);
+          } else {
+            h.rotation.y = 0.4 * Math.sin(t * 0.025) * (stepping ? 0.3 : 1); h.rotation.x = 0.06 * Math.sin(t * 0.07);
+          }
+        }
+        if (act === "hop" && moving) { r.m.position.y = 0.35 * r.s * Math.abs(Math.sin(cyc * 0.5)); r.m.rotation.x = -0.15 * Math.sin(cyc); }
+        else if (stepping) r.m.position.y = 0.04 * r.s * Math.abs(Math.sin(cyc));
+        r.m.rotation.z += 0.012 * Math.sin(t * 0.031); r.m.rotation.x += 0.008 * Math.sin(t * 0.027 + 2);
+        if (stepping) { r.m.rotation.z += 0.035 * Math.sin(cyc); }
+        if (swim) { r.holder.rotation.y += 0.06 * Math.sin(t * 0.06); if (P.tail) P.tail.rotation.y = 0.45 * Math.sin(t * 0.12); }
+        if (swim) { r.m.position.y = 0.25 * Math.sin(t * 0.04); r.m.rotation.z = 0.04 * Math.sin(t * 0.05); r.m.rotation.x = 0.03 * Math.sin(t * 0.04 + 1); }
+        if (act === "float") { r.m.position.y = 0.35 + 0.3 * Math.sin(t * 0.06); r.m.rotation.z = 0.06 * Math.sin(t * 0.045); }
+        if (act === "roar" && P.head) P.head.rotation.x = -0.25 * beat(t - 3, 120);   // the head trails the body by 3 frames
+        if (r.bob) r.m.position.y += r.bob * Math.sin(t * 0.03);
+        if (r.rise) { const R0 = r.rise, u = Math.min(1, Math.max(0, (f - R0.f0) / Math.max(1, R0.f1 - R0.f0))); const c1 = 1.4, c3 = c1 + 1, back = 1 + c3 * Math.pow(u - 1, 3) + c1 * Math.pow(u - 1, 2);   // easeOutBack
+          r.m.position.y -= (R0.depth ?? 10) * (1 - back); if (u < 1 && u > 0) { r.m.rotation.z += 0.04 * Math.sin(f * 0.9) * (1 - u); r.m.rotation.x += 0.03 * Math.sin(f * 0.7 + 1) * (1 - u); } }
+        if (act === "sit") { r.m.position.y = -0.25 * r.s; for (const [key, g] of Object.entries(P)) if (key.startsWith("leg")) g.rotation.x = key.includes("F") ? -1.2 : 1.3; }
+      }
+    },
+  };
+});
+
+
+// ---------------------------------------------------------------- snow
+// Falling flakes in a box that wraps vertically: soft discs that drift sideways as they fall. Stateless (frame -> positions).
+//   { type: "snow", count (1500), box [w, h, d], centre [x, y, z], size (0.18), speed (0.06 studs/frame), drift (0.5), opacity (0.9) }
+vfx.add("snow", (p, seed) => {
+  const n = p.count ?? 1500, box: [number, number, number] = p.box ?? [40, 24, 30], centre: [number, number, number] = p.centre ?? [0, 10, 0];
+  const speed = p.speed ?? 0.06, drift = p.drift ?? 0.5;
+  const pos = new Float32Array(n * 3), geo = new THREE.BufferGeometry();
+  geo.setAttribute("position", new THREE.BufferAttribute(pos, 3));
+  const mat = new THREE.PointsMaterial({ map: disc(), size: p.size ?? 0.18, transparent: true, opacity: p.opacity ?? 0.9, depthWrite: false, color: p.color ?? "#ffffff", sizeAttenuation: true });
+  const pts = new THREE.Points(geo, mat);
+  pts.frustumCulled = false;
+  return {
+    object: pts,
+    update: (f) => {
+      for (let i = 0; i < n; i++) {
+        const h = (a: number) => hash01(i * 5 + a, seed);
+        const sp = speed * (0.6 + h(3) * 0.8);
+        const y = ((h(1) * box[1] - f * sp) % box[1] + box[1]) % box[1];
+        const x = centre[0] + (h(0) - 0.5) * box[0] + Math.sin(f * 0.03 + h(4) * 6.3) * drift;
+        const z = centre[2] + (h(2) - 0.5) * box[2] + Math.cos(f * 0.025 + h(4) * 6.3) * drift * 0.6;
+        pos.set([x, centre[1] - box[1] / 2 + y, z], i * 3);
+      }
+      geo.attributes.position.needsUpdate = true;
+    },
+  };
+});
+
+
+// ---------------------------------------------------------------- burst (something breaking out of the ground or the water)
+// Ground: a jagged crack decal that spreads out from the point, a dark pit, rock chunks flung out that fall and settle,
+// and a rolling dust cloud. Water: a foam ring that spreads and fades, droplets and a spray column.
+// Stateless (frame -> state), so it renders the same in any order.
+//   { type: "burst", kind ("ground" | "water"), pos [x, y, z], radius (8), f0 (0), count (60), size (1), dust (1), glow (colour or none), color, dustColor }
+const crackTexture = (seed: number, glow: boolean) => {
+  const c = document.createElement("canvas"); c.width = c.height = 512;
+  const g = c.getContext("2d")!, r = rng(seed);
+  const grd = g.createRadialGradient(256, 256, 0, 256, 256, 120);
+  grd.addColorStop(0, "rgba(10,6,4,1)"); grd.addColorStop(0.55, "rgba(30,20,12,0.85)"); grd.addColorStop(1, "rgba(40,28,16,0)");
+  g.fillStyle = grd; g.fillRect(0, 0, 512, 512);
+  g.lineCap = "round"; g.lineJoin = "round";
+  const branch = (x: number, y: number, a: number, len: number, w: number, depth: number) => {
+    g.beginPath(); g.moveTo(x, y);
+    for (let s = 0; s < 8 && len > 0; s++) {
+      a += (r() - 0.5) * 0.7; const st = len / (8 - s);
+      x += Math.cos(a) * st; y += Math.sin(a) * st; len -= st; g.lineTo(x, y);
+      if (depth < 3 && r() < 0.28) { g.stroke(); branch(x, y, a + (r() < 0.5 ? -1 : 1) * (0.5 + r() * 0.6), len * 0.6, w * 0.6, depth + 1); g.beginPath(); g.moveTo(x, y); }
+    }
+    g.lineWidth = w; g.stroke();
+  };
+  g.strokeStyle = glow ? "rgba(255,140,40,1)" : "rgba(14,8,5,1)";
+  if (glow) { g.shadowColor = "rgba(255,110,20,1)"; g.shadowBlur = 14; }
+  for (let k = 0; k < 11; k++) branch(256, 256, (k / 11) * Math.PI * 2 + r() * 0.4, 170 + r() * 80, 9 + r() * 5, 0);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
+};
+const ringTexture = () => {
+  const c = document.createElement("canvas"); c.width = c.height = 256;
+  const g = c.getContext("2d")!, grd = g.createRadialGradient(128, 128, 60, 128, 128, 126);
+  grd.addColorStop(0, "rgba(255,255,255,0)"); grd.addColorStop(0.6, "rgba(255,255,255,0.9)"); grd.addColorStop(0.8, "rgba(240,250,255,0.6)"); grd.addColorStop(1, "rgba(255,255,255,0)");
+  g.fillStyle = grd; g.fillRect(0, 0, 256, 256);
+  return new THREE.CanvasTexture(c);
+};
+vfx.add("burst", (p, seed) => {
+  const water = p.kind === "water", R = p.radius ?? 8, f0 = p.f0 ?? 0, n = p.count ?? 60, sz = p.size ?? 1;
+  const [px, py, pz]: number[] = p.pos ?? [0, 0, 0];
+  const g = new THREE.Group(); g.position.set(px, py, pz);
+  const r = rng(seed + 91);
+  // decal: cracks + pit (ground) or a foam ring (water)
+  const decal = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({
+    map: water ? ringTexture() : crackTexture(seed, !!p.glow), transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -4, opacity: 1, fog: true,
+  }));
+  decal.rotation.x = -Math.PI / 2; decal.position.y = 0.06; decal.renderOrder = 2; g.add(decal);
+  const decal2 = water ? new THREE.Mesh(new THREE.PlaneGeometry(1, 1), (decal.material as THREE.Material).clone()) : null;
+  if (decal2) { decal2.rotation.x = -Math.PI / 2; decal2.position.y = 0.07; g.add(decal2); }
+  // chunks / droplets
+  const geo = water ? new THREE.SphereGeometry(0.5, 8, 6) : new THREE.DodecahedronGeometry(0.5, 0);
+  const mat = new THREE.MeshStandardMaterial({ color: p.color ?? (water ? "#e8f4ff" : "#5a4630"), roughness: water ? 0.15 : 0.95, transparent: water, opacity: water ? 0.85 : 1 });
+  const inst = new THREE.InstancedMesh(geo, mat, n); inst.castShadow = !water; inst.frustumCulled = false; g.add(inst);
+  const C = Array.from({ length: n }, () => {
+    const a = r() * Math.PI * 2, rad = R * (0.15 + 0.5 * r());
+    return { a, rad, x0: Math.cos(a) * rad * 0.5, z0: Math.sin(a) * rad * 0.5, vh: (water ? 0.25 : 0.18) + r() * 0.35, vy: (water ? 0.6 : 0.45) + r() * (water ? 0.9 : 0.6), d: Math.floor(r() * 14), s: sz * (water ? 0.25 + r() * 0.45 : 0.4 + r() * 1.3), spin: [r() * 6, r() * 6, r() * 6] };
+  });
+  // dust / spray: soft sprites
+  const dn = Math.round((p.dust ?? 1) * 28), dust: THREE.Sprite[] = [];
+  for (let i = 0; i < dn; i++) {
+    const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: disc(), color: p.dustColor ?? (water ? "#ffffff" : "#8a7458"), transparent: true, depthWrite: false, opacity: 0 }));
+    g.add(sp); dust.push(sp);
+  }
+  const D = dust.map(() => ({ a: r() * Math.PI * 2, v: 0.08 + r() * 0.2, up: (water ? 0.25 : 0.06) + r() * (water ? 0.5 : 0.12), d: Math.floor(r() * 18), s: 2 + r() * 3 }));
+  const M4 = new THREE.Matrix4(), Q = new THREE.Quaternion(), E = new THREE.Euler(), V = new THREE.Vector3(), S = new THREE.Vector3();
+  const grav = 0.035;
+  return {
+    object: g,
+    update: (f) => {
+      const t = f - f0;
+      g.visible = t >= 0;
+      if (t < 0) return;
+      const grow = 1 - Math.pow(1 - Math.min(1, t / 22), 3);
+      if (!water) { decal.scale.setScalar(Math.max(0.01, R * 2.6 * grow)); }
+      else {
+        const k1 = Math.min(1, t / 50), k2 = Math.min(1, Math.max(0, (t - 14) / 50));
+        decal.scale.setScalar(Math.max(0.01, R * (0.6 + 2.4 * k1))); (decal.material as THREE.MeshBasicMaterial).opacity = 1 - k1;
+        decal2!.scale.setScalar(Math.max(0.01, R * (0.4 + 2.0 * k2))); (decal2!.material as THREE.MeshBasicMaterial).opacity = k2 > 0 ? 1 - k2 : 0;
+      }
+      for (let i = 0; i < n; i++) {
+        const c = C[i], tt = t - c.d;
+        if (tt < 0) { S.set(0, 0, 0); M4.compose(V.set(0, -50, 0), Q, S); inst.setMatrixAt(i, M4); continue; }
+        // ballistic until it lands, then rest (rocks) or vanish (water)
+        const tLand = (2 * c.vy) / grav, tf = Math.min(tt, tLand);
+        const h = c.vh * tf, y = c.vy * tf - 0.5 * grav * tf * tf;
+        const x = c.x0 + Math.cos(c.a) * h, z = c.z0 + Math.sin(c.a) * h;
+        const sc = water ? (tt > tLand ? 0 : c.s) : c.s;
+        E.set(c.spin[0] * tf * 0.05, c.spin[1] * tf * 0.05, c.spin[2] * tf * 0.05); Q.setFromEuler(E);
+        M4.compose(V.set(x, Math.max(c.s * 0.3, y), z), Q, S.set(sc, sc * (water ? 1 : 0.75), sc)); inst.setMatrixAt(i, M4);
+      }
+      inst.instanceMatrix.needsUpdate = true;
+      for (let i = 0; i < dn; i++) {
+        const d = D[i], tt = t - d.d, sp = dust[i];
+        if (tt < 0) { sp.material.opacity = 0; continue; }
+        const k = Math.min(1, tt / 110), out = R * 0.3 + d.v * tt * (1 - k * 0.5);
+        sp.position.set(Math.cos(d.a) * out, 0.6 + d.up * tt * (1 - k * 0.6), Math.sin(d.a) * out);
+        sp.scale.setScalar(d.s * sz * (1 + tt * 0.04));
+        sp.material.opacity = (water ? 0.7 : 0.55) * Math.min(1, tt / 6) * (1 - k);
       }
     },
   };

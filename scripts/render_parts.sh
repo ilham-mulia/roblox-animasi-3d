@@ -4,7 +4,7 @@
 # Writes out/<name>_parts/partN.mp4 (muted), then out/<name>.mp4 with the mixed audio public/audio/<name>.wav.
 set -e
 NAME=$1; PARTS=${2:-4}
-TOTAL=$(node -e "const p=require('./projects/$NAME/final.json');console.log(p.shots.shots.reduce((a,x)=>a+x.frames,0))")
+TOTAL=$(node -e "const p=require('./projects/$NAME/final.json');console.log(Math.round(p.shots.shots.reduce((a,x)=>a+x.frames,0)*(p.outFps??30)/30))")
 [ "$TOTAL" -gt 0 ] 2>/dev/null || { echo "could not read the frame count"; exit 1; }
 D=out/${NAME}_parts; mkdir -p $D; : > $D/list.txt
 for ((k=0; k<PARTS; k++)); do
@@ -12,7 +12,7 @@ for ((k=0; k<PARTS; k++)); do
   echo "file 'part$k.mp4'" >> $D/list.txt
   if [ -f $D/part$k.mp4 ]; then echo "PART $k done already ($a-$b)"; continue; fi
   echo "PART $k start ($a-$b)"
-  npx remotion render src/index.ts Final $D/part$k.tmp.mp4 --props=projects/$NAME/final.json --gl=angle --crf=16 \
+  npx remotion render src/index.ts Final $D/part$k.tmp.mp4 --props=projects/$NAME/final.json --gl=angle --crf=18 \
     --concurrency=2 --timeout=180000 --muted --frames=$a-$b > $D/part$k.log 2>&1
   mv $D/part$k.tmp.mp4 $D/part$k.mp4; echo "PART $k finished"
 done

@@ -1,0 +1,7 @@
+counter = box(6.0, 2.0, 2.4) | bevel(all, 0.04) | move(0, 0, 1.2) | mat("main", color=(0.847, 0.816, 0.753), metallic=0.0, roughness=0.7)
+doors = box(1.4, 0.05, 1.8) | move(-2.1, -1.0, 1.0) | add(box(1.4, 0.05, 1.8) | move(-0.6, -1.0, 1.0)) | add(box(1.4, 0.05, 1.8) | move(0.9, -1.0, 1.0)) | add(box(1.4, 0.05, 1.8) | move(2.4, -1.0, 1.0)) | mat("wood", color=(0.659, 0.471, 0.290), metallic=0.0, roughness=0.85)
+top = box(6.1, 2.1, 0.14) | move(0, 0, 2.45) | mat("accent", color=(0.227, 0.227, 0.243), metallic=0.0, roughness=0.4)
+stove = box(1.6, 1.2, 0.12) | move(-1.6, -0.1, 2.56) | add(cyl(0.3, 0.08, at=(-2.0, -0.1, 2.64))) | add(cyl(0.3, 0.08, at=(-1.2, -0.1, 2.64))) | mat("dark", color=(0.133, 0.125, 0.118), metallic=0.0, roughness=0.6)
+sink = box(1.4, 1.0, 0.1) | move(1.6, -0.1, 2.54) | add(cyl(0.05, 0.6, segs=6, at=(1.6, 0.45, 2.85))) | mat("metal", color=(0.784, 0.800, 0.831), metallic=0.8, roughness=0.25)
+pot = cyl(0.32, 0.4, segs=12, at=(-2.0, -0.1, 2.88)) | mat("metal", color=(0.541, 0.557, 0.588), metallic=0.8, roughness=0.3)
+uppers = box(6.0, 1.0, 1.6) | bevel(all, 0.04) | move(0, 0.5, 5.6) | mat("wood", color=(0.659, 0.471, 0.290), metallic=0.0, roughness=0.85)

@@ -1,0 +1,1 @@
+bush = box(2.0, 1.6, 1.2) | bevel(all, 0.35) | move(0, 0, 0.6) | add(box(1.4, 1.2, 1.0) | bevel(all, 0.3) | move(0.6, 0.2, 1.1)) | add(box(1.2, 1.1, 0.9) | bevel(all, 0.3) | move(-0.6, -0.1, 1.0)) | mat("leaf", color=(0.310, 0.620, 0.212), metallic=0.0, roughness=0.85)

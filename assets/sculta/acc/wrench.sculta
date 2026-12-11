@@ -1,0 +1,2 @@
+bar = box(0.12, 0.9, 0.05, at=(0, -0.4, 0)) | mat("metal", color=(0.722, 0.737, 0.769), metallic=0.9, roughness=0.3)
+jaw = pipe(0.16, 0.08, 0.05) | rot(90, 0, 0) | move(0, -0.92, 0) | cut(box(0.12, 0.3, 0.3, at=(0, -1.06, 0))) | mat("metal", color=(0.722, 0.737, 0.769), metallic=0.9, roughness=0.3)

@@ -1,0 +1,3 @@
+base = cyl(0.45, 0.1, z0=0) | add(cyl(0.06, 3.0, segs=6, at=(0, 0, 1.5))) | mat("main", color=(0.227, 0.541, 0.847), metallic=0.0, roughness=0.5)
+head = cyl(0.75, 0.25, segs=16, axis=y, at=(0, 0, 3.2)) | mat("white", color=(0.910, 0.933, 0.957), metallic=0.0, roughness=0.4)
+hub = cyl(0.15, 0.3, axis=y, at=(0, -0.08, 3.2)) | mat("main", color=(0.227, 0.541, 0.847), metallic=0.0, roughness=0.5)

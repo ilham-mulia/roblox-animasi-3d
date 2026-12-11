@@ -1,0 +1,3 @@
+dome = sphere(0.67) | scale(1, 1, 0.68) | cut(box(3, 3, 2, at=(0, 0, -1))) | move(0, 0, 0.88) | mat("main", color=(0.831, 0.165, 0.165), metallic=0.0, roughness=0.7)
+bill = box(1.0, 0.56, 0.06) | bevel(vertical, 0.2, segs=3) | move(0, -0.76, 0.9) | mat("accent", color=(0.949, 0.949, 0.949), metallic=0.0, roughness=0.6)
+badge = cyl(0.12, 0.04, axis=y, at=(0, -0.62, 1.12)) | mat("glow", color=(0.941, 0.816, 0.251), metallic=0.0, roughness=0.5)

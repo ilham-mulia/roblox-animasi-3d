@@ -1,0 +1,3 @@
+frame = box(1.8, 0.1, 1.4) | move(0, 0, 0) | mat("wood", color=(0.722, 0.518, 0.227), metallic=0.0, roughness=0.6)
+art = box(1.5, 0.05, 1.1) | move(0, -0.04, 0) | mat("main", color=(0.353, 0.604, 0.847), metallic=0.0, roughness=0.8)
+hill = box(1.5, 0.04, 0.4) | move(0, -0.07, -0.33) | mat("accent", color=(0.416, 0.722, 0.290), metallic=0.0, roughness=0.8)

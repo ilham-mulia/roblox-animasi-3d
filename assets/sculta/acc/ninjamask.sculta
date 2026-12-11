@@ -1,0 +1,1 @@
+mask = cyl(0.64, 0.5, segs=40) | align_z0(-0.02) | mat("main", color=(0.094, 0.094, 0.118), metallic=0.0, roughness=0.9)

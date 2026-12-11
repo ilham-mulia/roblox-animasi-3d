@@ -1,0 +1,1 @@
+hill = sphere(30) | scale(1, 0.8, 0.32) | cut(box(80, 80, 30, at=(0, 0, -15))) | mat("main", color=(0.478, 0.722, 0.353), metallic=0.0, roughness=0.95)

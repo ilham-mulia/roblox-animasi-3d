@@ -16,14 +16,25 @@ import { buildCrowd } from "../avatar/crowd";
 import { vfx } from "../vfx";
 import { hash01 } from "../core/rng";
 import type { Mouth } from "../avatar/faces";
+import { checkCamera } from "../camera/check";
 
-const STRIDE: Record<string, number> = { walk: 4.6, runLeaning: 6.5 }; // studs covered by one loop of the clip
+// a value eased smoothly between [{ f, v }] keys (held before the first and after the last)
+const keyAt = (ks: { f: number; v: number }[] | undefined, f: number, dflt: number) => {
+  if (!ks || !ks.length) return dflt;
+  if (f <= ks[0].f) return ks[0].v;
+  for (let i = 1; i < ks.length; i++) if (f <= ks[i].f) {
+    const u = (f - ks[i - 1].f) / Math.max(1e-6, ks[i].f - ks[i - 1].f), e = u * u * (3 - 2 * u);
+    return ks[i - 1].v + (ks[i].v - ks[i - 1].v) * e;
+  }
+  return ks[ks.length - 1].v;
+};
+const STRIDE: Record<string, number> = { walk: 4.6, runLeaning: 6.5, creepWalk: 3.2 }; // studs covered by one loop of the clip
 const TALK: Mouth[] = ["bigD", "smallD", "o", "smallD"];                 // mouth shapes cycled while a word is spoken, 3 frames each
 
 const SAMPLES = 8; // the reference smears into about 8 discrete ghost copies
 const BLUR_DEG = 0.45, BLUR_MOVE = 0.35; // per-frame camera turn (deg) / travel (studs) above which a frame is blurred
 
-type Built = { stage: Stage; spec: ShotSpec; start: number; update: (local: number) => void; seed: number };
+type Built = { stage: Stage; spec: ShotSpec; start: number; update: (local: number) => void; seed: number; subjects: () => { obj: THREE.Object3D; kind: "actor" | "animal" }[]; crowdCount: number };
 
 const buildShot = (e: Engine, spec: ShotSpec, start: number, index: number, CAST: ReturnType<typeof castFile.parse>): Built => {
   const scene = new THREE.Scene();
@@ -73,11 +84,13 @@ const buildShot = (e: Engine, spec: ShotSpec, start: number, index: number, CAST
       }
       return [x, z, dist, a.yaw !== undefined ? THREE.MathUtils.degToRad(a.yaw) : head];
     };
+    av.root.userData.tag = "actor:" + a.character;
     return { av, a, at, blob, path };
   });
   const seed = index * 7919 + 13;
   const fx = (spec.vfx ?? []).map((v, k) => {
     const built = vfx.get(v.type)(v as Record<string, any>, seed + k * 101);
+    built.object.userData.tag = v.type + (Array.isArray((v as any).items) && (v as any).items[0]?.src ? ":" + (v as any).items.map((it: any) => it.src).join("+").slice(0, 60) : "");
     scene.add(built.object);
     const q = v as Record<string, any>;   // "follow": index of the actor this effect travels with, "lag": frames it trails behind
     return { ...built, follow: typeof q.follow === "number" ? (q.follow as number) : -1, lag: (q.lag as number) ?? 0 };
@@ -90,7 +103,9 @@ const buildShot = (e: Engine, spec: ShotSpec, start: number, index: number, CAST
   const update = (local: number) => {
     actors.forEach(({ av, a, at, blob, path }, ai) => {
       const [x, z, dist, heading] = at(local);
-      av.root.position.set(x, 0, z); av.root.rotation.y = heading; blob.position.set(x, 0.02, z);
+      const size = keyAt(a.size, local, 1), lift = keyAt(a.lift, local, 0);
+      av.root.position.set(x, lift, z); av.root.rotation.y = heading; av.root.scale.setScalar(size);
+      blob.position.set(x, 0.02, z); blob.scale.setScalar(size); blob.visible = lift > -0.5 && lift < 1.5;
       const pose: Pose = {};
       for (const c of [...(a.clips ?? [])].sort((p, q) => p.at - q.at)) if (local >= c.at) {
         // a walker's steps follow the ground: the loop advances with the distance covered, not with time
@@ -117,7 +132,9 @@ const buildShot = (e: Engine, spec: ShotSpec, start: number, index: number, CAST
     }
     for (const v of setFx) v.update(local, camera);
   };
-  return { stage: { scene, camera, post: look.post }, spec, start, update, seed };
+  const subjects = () => [...actors.map((x) => ({ obj: x.av.root as THREE.Object3D, kind: "actor" as const })),
+    ...fx.filter((v, k) => spec.vfx?.[k]?.type === "animal" && (((spec.vfx?.[k] as any).items?.length ?? 0) === 1 || (spec.vfx?.[k] as any).subject)).flatMap((v) => v.object.children.map((c) => ({ obj: c as THREE.Object3D, kind: "animal" as const })))];
+  return { stage: { scene, camera, post: look.post }, spec, start, update, seed, subjects, crowdCount: crowds.length };
 };
 
 programs.add("reel", (e, props) => {
@@ -145,6 +162,7 @@ programs.add("reel", (e, props) => {
       const b = at(t);
       b.update(t - b.start + (b.spec.startAt ?? 0));
       e.setStage(b.stage);
+      if (file.camCheck) console.log("[camcheck] " + JSON.stringify({ shot: b.spec.id, local: Math.round(t - b.start + (b.spec.startAt ?? 0)), ...checkCamera(b.stage.scene, b.stage.camera, b.spec, b.subjects(), b.crowdCount) }));
     },
     samples: (frame) => {
       const b = at(frame), mb = b.spec.motionBlur ?? "auto", local = frame - b.start + (b.spec.startAt ?? 0);

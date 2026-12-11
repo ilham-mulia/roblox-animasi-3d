@@ -1,0 +1,2 @@
+orb = sphere(0.28) | move(0, -0.3, -0.25) | mat("glow", color=(0.690, 0.290, 1.000), metallic=0.0, roughness=0.1, emissive=(0.604, 0.165, 1.000), emissive_strength=3.0)
+halo = torus(0.38, 0.025) | rot(70, 0, 0) | move(0, -0.3, -0.25) | mat("glow", color=(0.878, 0.690, 1.000), metallic=0.0, roughness=0.7, emissive=(0.753, 0.502, 1.000), emissive_strength=2.0)

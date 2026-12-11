@@ -3,7 +3,7 @@ import * as THREE from "three";
 import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
 const RoundedBox = class extends RoundedBoxGeometry { constructor(w: number, h: number, d: number, r: number) { super(w, h, d, 3, r); } };
 
-export type HairStyle = "sidePart" | "bob" | "long" | "ponytail" | "tufts" | "bun" | "curly" | "spikyTop" | "bald" | "beanie" | "rainHat" | "messy" | "softLong" | "pigtails";
+export type HairStyle = "sidePart" | "bob" | "long" | "ponytail" | "tufts" | "bun" | "curly" | "spikyTop" | "bald" | "beanie" | "rainHat" | "messy" | "softLong" | "pigtails" | "quiff" | "swept" | "short";
 
 // anime-style hair from the reference: many flattened, tapered clumps hanging from a dome, with a fringe over the forehead
 const CLUMP = new THREE.ConeGeometry(1, 1, 6, 1).rotateX(Math.PI).translate(0, -0.5, 0).scale(1, 1, 0.55); // root at y 0, tip down at y -1, flattened
@@ -122,6 +122,28 @@ export const buildHair = (style: HairStyle, color: string) => {
         clump(grp, m, [sx * 0.8, 1.02, -0.1], [sx * 0.7, -1, -0.1], 1.0, 0.27, 0);
         clump(grp, m, [sx * 0.82, 1.0, -0.05], [sx * 0.35, -1, 0.15], 0.85, 0.22, 0.5);
       }
+      break;
+    }
+    case "quiff": {   // short sides, a tall front swept up and back (pompadour)
+      const m = new THREE.MeshStandardMaterial({ color, roughness: 0.55 });
+      add(grp, new THREE.SphereGeometry(0.67, 20, 10, 0, Math.PI * 2, 0, Math.PI * 0.5), m, [0, 0.8, -0.04], [-0.18, 0, 0], [1.0, 0.78, 1.02]);
+      add(grp, new RoundedBox(0.9, 0.42, 0.8, 0.18), m, [0, 1.3, 0.12], [-0.35, 0, 0]);
+      for (const [x, z, l] of [[-0.25, 0.42, 0.5], [0.0, 0.5, 0.58], [0.25, 0.42, 0.5]] as const) clump(grp, m, [x, 1.25, z], [x * 0.4, 0.75, 0.6], l, 0.2, 0.2);
+      for (const sx of [-1, 1]) add(grp, new RoundedBox(0.1, 0.4, 0.5, 0.04), m, [sx * 0.6, 0.78, 0.02]);
+      break;
+    }
+    case "swept": {   // medium anime hair swept to one side: a long fringe across the forehead, layered clumps at the back
+      const m = new THREE.MeshStandardMaterial({ color, roughness: 0.6 });
+      add(grp, new THREE.SphereGeometry(0.7, 20, 10, 0, Math.PI * 2, 0, Math.PI * 0.55), m, [0, 0.74, -0.03], [-0.1, 0, 0], [1.03, 0.92, 1.05]);
+      for (const a of ring(9, 1.2, Math.PI * 2 - 1.2)) { const sx = Math.sin(a), cz = Math.cos(a); clump(grp, m, [sx * 0.6, 1.02, cz * 0.6 - 0.05], [sx * 0.35, -1, cz * 0.45], 0.55 + 0.1 * Math.sin(a * 2.3), 0.25, a); }
+      for (const [x, l] of [[-0.45, 0.55], [-0.22, 0.6], [0.02, 0.56], [0.25, 0.48], [0.45, 0.36]] as const) clump(grp, m, [x, 1.2, 0.5], [0.75, -1, 0.4], l, 0.22, 0.35);
+      for (const [x, z] of [[-0.25, -0.1], [0.15, -0.25], [0.3, 0.15]] as const) clump(grp, m, [x, 1.35, z], [x * 2, 0.6, z * 2 - 0.3], 0.35, 0.2, x);
+      break;
+    }
+    case "short": {   // a close crop that fits under helmets and hats
+      const m = new THREE.MeshStandardMaterial({ color, roughness: 0.7 });
+      add(grp, new THREE.SphereGeometry(0.64, 20, 10, 0, Math.PI * 2, 0, Math.PI * 0.5), m, [0, 0.82, -0.04], [-0.22, 0, 0], [1.0, 0.7, 1.0]);
+      for (const sx of [-1, 1]) add(grp, new RoundedBox(0.08, 0.32, 0.4, 0.03), m, [sx * 0.6, 0.8, 0.05]);
       break;
     }
     case "beanie": // H11

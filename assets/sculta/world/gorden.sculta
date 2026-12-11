@@ -1,0 +1,2 @@
+left = box(1.2, 0.2, 5.0) | bevel(all, 0.08) | move(-1.6, 0, 2.5) | add(box(1.2, 0.2, 5.0) | bevel(all, 0.08) | move(1.6, 0, 2.5)) | mat("cloth", color=(0.910, 0.784, 0.627), metallic=0.0, roughness=0.95)
+rod = cyl(0.06, 4.8, axis=x, at=(0, 0, 5.1)) | mat("metal", color=(0.541, 0.416, 0.227), metallic=0.6, roughness=0.4)

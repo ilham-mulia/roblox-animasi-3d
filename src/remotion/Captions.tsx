@@ -28,8 +28,8 @@ export const useCaptionFont = () => {
 };
 
 export const Captions: React.FC<{ captions: Caption[] }> = ({ captions }) => {
-  const frame = useCurrentFrame();
-  const { height, width } = useVideoConfig();
+  const { height, width, fps } = useVideoConfig();
+  const frame = (useCurrentFrame() * 30) / fps;   // caption times are 30 fps story frames
   const ready = useCaptionFont();
   let word: string | null = null;
   for (const c of captions) if (c.f <= frame) word = c.w; else break;

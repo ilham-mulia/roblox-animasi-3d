@@ -1,0 +1,2 @@
+trunk = cyl(0.35, 2.4, segs=6, z0=0) | mat("wood", color=(0.541, 0.353, 0.204), metallic=0.0, roughness=0.85)
+leaves = cone(2.6, 0.6, 3.2, segs=7) | align_z0(1.6) | add(cone(2.1, 0.4, 3.0, segs=7) | align_z0(3.6)) | add(cone(1.5, 0.05, 3.0, segs=7) | align_z0(5.6)) | mat("leaf", color=(0.184, 0.478, 0.243), metallic=0.0, roughness=0.85)

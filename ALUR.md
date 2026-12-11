@@ -8,7 +8,9 @@ flowchart TD
     B --> C[3. Rekam suara ✋]
     C --> D[4. Lembar karakter ✋]
     D --> E[5. Beat dan storyboard ✋]
-    E --> F[6. Efek suara, musik, file proyek ✋]
+    E --> K[5b. Cek kamera anti-slop: stage.py + camera_check]
+    K -->|ada CHECK| E
+    K -->|semua bersih| F[6. Efek suara, musik, file proyek ✋]
     F --> G[7. Render MP4]
     G --> H[8. Skor kualitas]
     H --> I[9. Catat pelajaran]
@@ -26,7 +28,8 @@ flowchart TD
 | 4 | Karakter | `cast.json` + lembar karakter | [`cast.json`](projects/kucing-monster/cast.json), [lembar karakter](examples/kucing-monster_karakter.jpg) |
 | 5 | Storyboard | tabel beat + satu frame per shot | [`beats.md`](projects/kucing-monster/beats.md), [storyboard](examples/kucing-monster_storyboard.jpg) |
 | 6 | File proyek | efek suara + audio campuran | [`sounds.json`](projects/kucing-monster/sounds.json), [`sfx_wanted.json`](projects/kucing-monster/sfx_wanted.json) |
-| 7 | Render | MP4 1080 x 1920 | [video 540p](examples/kucing-monster_540p.mp4) |
+| 5b | Cek kamera | setiap shot lolos `camera_check` | [contoh laporan](#5b-cek-kamera-anti-slop) |
+| 7 | Render | MP4 720 x 1280, 60 fps (bawaan) | [video 540p](examples/kucing-monster_540p.mp4), [pratinjau monster 720p60](examples/monster_hidup_720p60.mp4) |
 | 8 | Skor | nilai dibanding video target | [`lab/scores.csv`](lab/scores.csv) |
 | 9 | Pelajaran | laporan + `lessons.md` | [`lab/reports/kucing-monster.md`](lab/reports/kucing-monster.md), [`lab/lessons.md`](lab/lessons.md) |
 | 10 | TikTok | cover, caption, 3 hashtag | [cover](examples/kucing-monster_cover.jpg), [teks](examples/tiktok/kucing-monster_tiktok.txt) |
@@ -102,6 +105,42 @@ Contoh baris dari [`beats.md`](projects/kucing-monster/beats.md) (85 shot, 151 d
 
 ![storyboard](examples/kucing-monster_storyboard.jpg)
 
+## 5b. Cek kamera anti-slop
+Aturan pemilik studio: tidak boleh ada shot "slop", yaitu orang terpotong, saling menutupi, terlalu kecil atau dekat, kamera diam, atau kota yang kosong.
+
+**Tata posisi lewat layar, jangan menebak koordinat.** Di `make_story.py`:
+```python
+sys.path.insert(0, "scripts"); from stage import run_at, stand_at, screen, clean
+c = move([4, 2.2, 62], [70, 45, -150], [2, 2.2, 56], [72, 56, -160], 60)   # kamera setinggi mata
+run_at(A, "paktani", c, (0.25, 26), (0.2, 15))      # lari: 25 % dari kiri & 26 stud -> 20 % & 15 stud
+stand_at(A, "nelayan", c, (0.76, 13), yaw=200, face="hollowShock", clip="pointUp")
+```
+`stage.py` menolak posisi yang membuat kepala keluar dari area aman (12-88 % lebar, 20-66 % tinggi), memenuhi layar lebih dari 70 %, atau menutupi tokoh lain. Pesan galatnya menyebut apa yang harus diubah.
+
+**Lalu cek semua shot:**
+```
+npx tsx scripts/camera_check.ts projects/<nama>
+```
+Mesin merender tiap shot di 15 %, 50 % dan 85 % durasinya, lalu melapor:
+
+```
+CHECK 04 Ikan raksasa dari laut
+        BLOCKED animal:ikan_raksasa by actor:nelayan x24 (63 % of 38 points hidden)  (frames 52)
+        CLUTTER model:kelapa+... covers 13 % in front  (frames 52)
+OK    05 Hiu biru di dermaga
+...
+12/12 shots clean; frames in out/<nama>_camcheck
+```
+Perbaiki sampai semuanya `OK`, lalu lihat sendiri frame di `out/<nama>_camcheck/`. Tempat terbuka (kota, desa, pantai, sawah) harus ada orangnya. Kalau ceritanya memang sepi, beri `"empty": true` pada shot itu.
+
+Animasi mengikuti prinsip film animasi besar:
+- antisipasi sebelum gerakan besar (monster menarik kepala sebelum mengaum);
+- overshoot lalu mengendap (monster yang keluar dari tanah naik melewati tinggi akhirnya lalu turun sedikit);
+- follow-through (terjangan merambat dari badan ke kepala);
+- kamera selalu `easeInOutSine`.
+
+![cek kamera](examples/camcheck_sheet.jpg)
+
 ## 6. Efek suara, musik, file proyek ✋
 Efek suara diambil dari `sfx/` (daftarnya ada di [`sfx/usage.md`](sfx/usage.md)). Suara yang belum ada ditulis di `sfx_wanted.json`, lalu diunduh dari sumber CC0 **setelah disetujui**.
 
@@ -109,13 +148,17 @@ Efek suara diambil dari `sfx/` (daftarnya ada di [`sfx/usage.md`](sfx/usage.md))
 .venv/Scripts/python scripts/sfx_fetch.py projects/<nama>/sfx_wanted.json sfx
 .venv/Scripts/python scripts/mix_audio.py projects/<nama>/audio/narration.wav projects/<nama>/words.json public/audio/<nama>.wav --sounds projects/<nama>/sounds.json --sfx-dir sfx [--music music.wav]
 ```
-Musik diletakkan 7 dB di bawah suara narator. Hak pakai musik dicek sendiri oleh pemilik video.
+**Musik latar bawaan:** lagu pilihan pemilik studio (`music/bg_default.wav`) otomatis dipasang pelan di setiap video, 16 dB di bawah suara narator (diatur di `lab/config.json` bagian "music"). File musik tidak ikut di repo. Di laptop baru, taruh lagunya di `music/bg_default.wav`:
+```
+ffmpeg -i lagu.mp3 -ac 1 -ar 48000 music/bg_default.wav
+```
+Untuk musik lain di satu video, tambahkan `--music file.wav`. Hak pakai musik dicek sendiri oleh pemilik video.
 
 ## 7. Render
-Durasi render kira-kira 10 detik untuk persiapan, ditambah ±0,15 detik per frame. Video 2,5 menit butuh sekitar 2 jam. Video yang lebih dari 1 menit dirender per bagian supaya kalau gagal, cukup bagian itu yang diulang. **Jangan sleep atau hibernate laptop saat render.**
+**Bawaan: 720 x 1280, 60 fps** (`lab/config.json` bagian "render"). Waktu cerita tetap dihitung 30 fps; setiap frame keluaran digambar tepat di waktu setengah-frame-nya, jadi gerakannya halus dan tidak melambat. Kalau perlu versi 1080p, isi `"render": {"width": 1080}` di story. Kecepatannya di laptop ini (14 core, `--concurrency=6`): video 42 detik di 720p 60 fps (2.522 frame) selesai dalam ±3,5 menit, jadi kira-kira **5 menit per menit video**. Video yang lebih dari 1 menit dirender per bagian supaya kalau gagal, cukup bagian itu yang diulang. **Jangan sleep atau hibernate laptop saat render.**
 
 ```
-npx remotion render src/index.ts Final out/<nama>.mp4 --props=projects/<nama>/final.json --gl=angle --crf=16 --concurrency=2 --timeout=180000
+npx remotion render src/index.ts Final out/<nama>.mp4 --props=projects/<nama>/final.json --gl=angle --crf=20 --concurrency=6 --timeout=240000
 bash scripts/render_parts.sh <nama> 4        # versi per bagian
 ```
 
@@ -157,9 +200,31 @@ Contoh **GLEK!** (`projects/glek-10`) terdiri dari 6 shot, hanya efek suara, dan
 | ![frame glek](examples/glek-10_frames.jpg) | ![cover glek](examples/glek-10_cover.jpg) | [video 540p](examples/glek-10_540p.mp4) |
 
 ## Bahan yang tersedia
-| Dunia dan set | Kota modern | 12 contoh monster |
+Semua karakter, map, hewan dan monster ada di repo ini dan di skill (`skill/blocky-3d-story-video/references/catalogue.md`).
+
+| 20 warga (profesi) | 20 karakter keren | 9 hewan |
+|---|---|---|
+| ![warga](examples/warga_20.jpg) | ![karakter](examples/karakter_keren_20.jpg) | ![hewan](examples/hewan_9.jpg) |
+| `projects/warga/cast.json` | `projects/karakter-keren/cast.json` | efek `animal` |
+
+| Dunia hidup: kota, desa, pantai, gunung 5 cuaca, dalam rumah | 49 objek dunia |
+|---|---|
+| ![dunia hidup](examples/dunia_hidup.jpg) | ![objek](examples/world_objs.jpg) |
+| `projects/dunia-hidup/worlds.py` | `assets/sculta/make_world.py` |
+
+| 18 monster v3 (kulit bertekstur, bergerak) | Monster raksasa pembawa kota | Monster di dunia |
+|---|---|---|
+| ![monster v3](examples/monster_kartu.jpg) | ![raksasa](examples/monster_raksasa.jpg) | ![monster dunia](examples/monster_dunia.jpg) |
+| `assets/sculta/make_monsters.py`, `projects/monster-kartu` | `projects/monster-raksasa` | `projects/monster-dunia` |
+
+Pratinjau gerak monster (12 adegan, efek retakan tanah dan cipratan air, 720p 60 fps): [video](examples/monster_hidup_720p60.mp4), proyek `projects/monster-hidup`.
+
+| Dunia dan set lama | Kota modern | 12 monster dari props |
 |---|---|---|
 | ![dunia](examples/contoh_dunia.jpg) | ![kota](examples/contoh_kota.jpg) | ![monster](examples/contoh_monster.jpg) |
+
+## Skill Claude
+Folder [`skill/blocky-3d-story-video`](skill/blocky-3d-story-video) berisi skill yang menjalankan alur ini: `SKILL.md`, katalog, panduan gaya, aturan anti-slop, dan contoh. Studio ini sendiri adalah templatenya. Untuk memasang di komputer baru, salin folder itu ke `~/.claude/skills/`. Lalu salin isi repo ini ke folder `template/` di dalamnya, atau biarkan skill memakai studio ini langsung.
 
 ## Setup di laptop baru
 ```
@@ -167,4 +232,6 @@ npm install
 python -m venv .venv
 .venv/Scripts/python -m pip install -r requirements.txt
 ```
+Untuk membuat model 3D baru (monster, objek): `cd tools/sculta && npm ci`.
+
 Yang perlu dipasang: Node.js 18 ke atas, Python 3.10 ke atas, FFmpeg, Git, dan Microsoft Visual C++ Runtime (dibutuhkan `faster-whisper`). Render pertama akan mengunduh headless browser (±130 MB).

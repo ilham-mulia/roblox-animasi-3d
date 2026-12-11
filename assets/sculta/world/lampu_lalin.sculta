@@ -1,0 +1,5 @@
+pole = cyl(0.12, 5.2, segs=8, z0=0) | mat("metal", color=(0.227, 0.243, 0.267), metallic=0.6, roughness=0.5)
+box = box(0.6, 0.5, 1.6) | bevel(all, 0.08) | move(0, -0.3, 4.6) | mat("dark", color=(0.133, 0.125, 0.118), metallic=0.0, roughness=0.6)
+red = cyl(0.18, 0.1, axis=y, at=(0, -0.58, 5.1)) | mat("glow", color=(1.000, 0.227, 0.165), metallic=0.0, roughness=0.85, emissive=(1.000, 0.165, 0.102), emissive_strength=2.5)
+amber = cyl(0.18, 0.1, axis=y, at=(0, -0.58, 4.6)) | mat("accent", color=(0.416, 0.353, 0.125), metallic=0.0, roughness=0.5)
+green = cyl(0.18, 0.1, axis=y, at=(0, -0.58, 4.1)) | mat("white", color=(0.102, 0.290, 0.165), metallic=0.0, roughness=0.5)

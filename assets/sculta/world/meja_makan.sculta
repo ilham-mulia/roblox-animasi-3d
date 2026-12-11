@@ -1,0 +1,4 @@
+top = box(4.6, 2.6, 0.14) | bevel(all, 0.04) | move(0, 0, 2.2) | add(box(0.16, 0.16, 2.2) | move(2.0, 1.0, 1.1)) | add(box(0.16, 0.16, 2.2) | move(-2.0, 1.0, 1.1)) | add(box(0.16, 0.16, 2.2) | move(2.0, -1.0, 1.1)) | add(box(0.16, 0.16, 2.2) | move(-2.0, -1.0, 1.1)) | mat("wood", color=(0.541, 0.353, 0.204), metallic=0.0, roughness=0.85)
+cloth = box(3.0, 1.0, 0.03) | move(0, 0, 2.29) | mat("cloth", color=(0.910, 0.847, 0.753), metallic=0.0, roughness=0.95)
+dishes = cyl(0.4, 0.08, at=(-1.2, -0.6, 2.32)) | add(cyl(0.4, 0.08, at=(1.2, 0.6, 2.32))) | add(cyl(0.45, 0.35, segs=12, at=(0, 0, 2.45))) | mat("white", color=(0.965, 0.957, 0.941), metallic=0.0, roughness=0.4)
+food = sphere(0.35) | scale(1, 1, 0.5) | move(0, 0, 2.66) | mat("accent", color=(0.910, 0.627, 0.251), metallic=0.0, roughness=0.7)
