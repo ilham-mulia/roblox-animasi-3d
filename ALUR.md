@@ -1,5 +1,7 @@
 # Alur Pembuatan Video
 
+Penjelasan rinci tiap alat (stage.py, camera_check, monster, efek, render, musik) ada di [PANDUAN.md](PANDUAN.md).
+
 Satu video dibuat dalam 10 tahap. Setiap tahap yang bertanda ✋ berhenti dulu sampai disetujui, baru lanjut ke tahap berikutnya. Contoh di setiap tahap diambil dari video **Monster Takut Pada Kucing** (`projects/kucing-monster`).
 
 ```mermaid
