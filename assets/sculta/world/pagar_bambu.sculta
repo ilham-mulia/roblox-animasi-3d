@@ -1,0 +1,1 @@
+posts = cyl(0.08, 1.4, segs=6, at=(-2, 0, 0.7)) | add(cyl(0.08, 1.4, segs=6), at=[(0, 0, 0.7), (2, 0, 0.7)]) | add(cyl(0.06, 4.2, segs=6, axis=x, at=(0, 0, 1.1))) | add(cyl(0.06, 4.2, segs=6, axis=x, at=(0, 0, 0.55))) | mat("wood", color=(0.722, 0.627, 0.376), metallic=0.0, roughness=0.85)

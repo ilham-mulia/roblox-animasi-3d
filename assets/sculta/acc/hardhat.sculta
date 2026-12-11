@@ -1,0 +1,3 @@
+_d = sphere(0.72) | scale(1, 1.06, 0.78) | cut(box(3, 3, 2, at=(0, 0, -1)))
+hat = _d | add(box(0.2, 1.42, 0.12, at=(0, 0, 0.52))) | move(0, 0, 0.9) | mat("main", color=(0.949, 0.761, 0.106), metallic=0.0, roughness=0.45)
+brim = cyl(0.8, 0.05, segs=40, at=(0, 0, 0.92)) | add(box(1.0, 0.45, 0.05, at=(0, -0.72, 0.92))) | mat("main", color=(0.949, 0.761, 0.106), metallic=0.0, roughness=0.45)

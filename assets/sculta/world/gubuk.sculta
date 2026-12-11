@@ -1,0 +1,3 @@
+posts = cyl(0.14, 2.6, segs=6, at=(1.4, 1.2, 1.3)) | add(cyl(0.14, 2.6, segs=6), at=[(-1.4, 1.2, 1.3), (1.4, -1.2, 1.3), (-1.4, -1.2, 1.3)]) | mat("wood", color=(0.541, 0.353, 0.204), metallic=0.0, roughness=0.85)
+deck = box(3.2, 2.8, 0.15) | move(0, 0, 1.0) | mat("wood", color=(0.659, 0.478, 0.290), metallic=0.0, roughness=0.85)
+roof = cone(3.0, 0.1, 1.8, segs=4) | rot(0, 0, 45) | scale(1.15, 1.0, 1) | align_z0(2.6) | mat("roof", color=(0.722, 0.604, 0.353), metallic=0.0, roughness=0.95)

@@ -1,0 +1,3 @@
+vine = torus(0.63, 0.05) | move(0, 0, 1.02) | mat("accent", color=(0.298, 0.604, 0.235), metallic=0.0, roughness=0.8)
+petals = sphere(0.11) | move(0.66, 0, 1.05) | add(sphere(0.11), at=[(0.66 * cos(2 * pi * i / 9), 0.66 * sin(2 * pi * i / 9), 1.05) for i in range(1, 9)]) | mat("main", color=(1.000, 0.478, 0.690), metallic=0.0, roughness=0.7)
+hearts = sphere(0.06) | move(0.66 * cos(0.35), 0.66 * sin(0.35), 1.08) | add(sphere(0.06), at=[(0.66 * cos(2 * pi * i / 9 + 0.35), 0.66 * sin(2 * pi * i / 9 + 0.35), 1.08) for i in range(1, 9)]) | mat("glow", color=(1.000, 0.878, 0.376), metallic=0.0, roughness=0.6)

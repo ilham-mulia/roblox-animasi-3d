@@ -1,0 +1,4 @@
+box = box(2.6, 1.4, 1.0) | bevel(all, 0.06) | move(0, 0, 1.4) | mat("main", color=(0.165, 0.541, 0.800), metallic=0.0, roughness=0.7)
+roof = box(2.9, 1.7, 0.12) | move(0, 0, 2.9) | add(cyl(0.05, 1.4, segs=6, at=(1.25, 0.65, 2.2))) | add(cyl(0.05, 1.4, segs=6, at=(-1.25, 0.65, 2.2))) | add(cyl(0.05, 1.4, segs=6, at=(1.25, -0.65, 2.2))) | add(cyl(0.05, 1.4, segs=6, at=(-1.25, -0.65, 2.2))) | mat("accent", color=(0.949, 0.949, 0.949), metallic=0.0, roughness=0.6)
+wheels = cyl(0.45, 0.14, axis=x, at=(1.4, 0.2, 0.45)) | add(cyl(0.45, 0.14, axis=x, at=(-1.4, 0.2, 0.45))) | mat("dark", color=(0.133, 0.125, 0.118), metallic=0.0, roughness=0.6)
+glass = box(2.2, 0.05, 0.6) | move(0, -0.73, 1.6) | mat("glass", color=(0.749, 0.878, 0.941), metallic=0.0, roughness=0.1)

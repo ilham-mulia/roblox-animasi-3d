@@ -1,0 +1,4 @@
+crown = cyl(0.72, 0.3, segs=40) | align_z0(1.06) | scale(1, 1.06, 1) | mat("main", color=(0.353, 0.275, 0.188), metallic=0.0, roughness=0.6)
+band = cyl(0.64, 0.16, segs=40) | align_z0(0.92) | mat("dark", color=(0.102, 0.102, 0.102), metallic=0.0, roughness=0.5)
+peak = box(0.9, 0.42, 0.05) | bevel(vertical, 0.18, segs=3) | rot(-12, 0, 0) | move(0, -0.68, 0.95) | mat("dark", color=(0.102, 0.102, 0.102), metallic=0.0, roughness=0.25)
+badge = cyl(0.11, 0.04, axis=y, at=(0, -0.74, 1.18)) | mat("metal", color=(0.878, 0.722, 0.251), metallic=0.9, roughness=0.25)

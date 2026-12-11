@@ -34,6 +34,20 @@ programs.add("sheet.cast", (e, props) => {
   return (frame) => avatars.forEach((a) => (a.root.rotation.y = THREE.MathUtils.degToRad(frame * 12)));
 });
 
+// one character, full body, three-quarter view (portrait cards for the example library)
+//   props: { cast, id?, yaw? (degrees, default 25), expression? }
+programs.add("sheet.one", (e, props) => {
+  dayRig(e.scene, 30);
+  const cast = castOf(props), id = (props.id as string) ?? Object.keys(cast)[0];
+  const a = new Avatar(cast[id], (props.expression as string) ?? "neutralTalk");
+  a.root.rotation.y = THREE.MathUtils.degToRad((props.yaw as number) ?? 25);
+  e.scene.add(a.root);
+  e.camera.fov = 30; e.camera.updateProjectionMatrix();
+  e.camera.position.set(0, 4.6, 13.2);
+  e.camera.lookAt(0, 3.25, 0);
+  return () => {};
+});
+
 programs.add("sheet.faces", (e, props) => {
   dayRig(e.scene, 30);
   const cast = castOf(props), def = cast[Object.keys(cast)[0]], names = Object.keys(EXPRESSIONS);

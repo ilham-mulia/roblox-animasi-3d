@@ -84,6 +84,52 @@ clips.add("walk", {
     bodyRoll: S(0, -2.2, 0, 2.2), torsoPitch: [{ f: 0, v: 3 }],
   },
 });
+// creepWalk: a slow, hunched stalk for a creature: chest bent forward, head hanging, long arms swinging loose ahead of
+// the body, knees never straight, a heavy dip on each step
+clips.add("creepWalk", {
+  loop: true, period: 32,
+  tracks: {
+    "L.shoulderPitch": [{ f: 0, v: 8 }, { f: 16, v: 34, ease: "sine" }, { f: 32, v: 8, ease: "sine" }],
+    "R.shoulderPitch": [{ f: 0, v: 34 }, { f: 16, v: 8, ease: "sine" }, { f: 32, v: 34, ease: "sine" }],
+    "L.shoulderRoll": [{ f: 0, v: 4 }], "R.shoulderRoll": [{ f: 0, v: 4 }],
+    "L.elbow": [{ f: 0, v: 10 }, { f: 16, v: 24, ease: "sine" }, { f: 32, v: 10, ease: "sine" }],
+    "R.elbow": [{ f: 0, v: 24 }, { f: 16, v: 10, ease: "sine" }, { f: 32, v: 24, ease: "sine" }],
+    "L.hipPitch": [{ f: 0, v: 24 }, { f: 16, v: -18, ease: "sine" }, { f: 32, v: 24, ease: "sine" }],
+    "R.hipPitch": [{ f: 0, v: -18 }, { f: 16, v: 24, ease: "sine" }, { f: 32, v: -18, ease: "sine" }],
+    "L.knee": [{ f: 0, v: 14 }, { f: 6, v: 12, ease: "sine" }, { f: 16, v: 20, ease: "sine" }, { f: 23, v: 52, ease: "sine" }, { f: 29, v: 18, ease: "sine" }, { f: 32, v: 14, ease: "sine" }],
+    "R.knee": [{ f: 0, v: 20 }, { f: 7, v: 52, ease: "sine" }, { f: 13, v: 18, ease: "sine" }, { f: 16, v: 14, ease: "sine" }, { f: 22, v: 12, ease: "sine" }, { f: 32, v: 20, ease: "sine" }],
+    rootY: [{ f: 0, v: -0.3 }, { f: 8, v: -0.05, ease: "sine" }, { f: 16, v: -0.3, ease: "sine" }, { f: 24, v: -0.05, ease: "sine" }, { f: 32, v: -0.3, ease: "sine" }],
+    chestPitch: [{ f: 0, v: 24 }], headPitch: [{ f: 0, v: -8 }, { f: 16, v: -2, ease: "sine" }, { f: 32, v: -8, ease: "sine" }],
+    torsoYaw: [{ f: 0, v: 5 }, { f: 16, v: -5, ease: "sine" }, { f: 32, v: 5, ease: "sine" }],
+    headYaw: [{ f: 0, v: -6 }, { f: 16, v: 6, ease: "sine" }, { f: 32, v: -6, ease: "sine" }],
+    bodyRoll: [{ f: 0, v: 3 }, { f: 16, v: -3, ease: "sine" }, { f: 32, v: 3, ease: "sine" }],
+  },
+});
+// leanOver: folds slowly at the waist over someone's face, head tipped back up to stay face to face, hands reaching low
+clips.add("leanOver", {
+  tracks: {
+    chestPitch: [{ f: 0, v: 20 }, { f: 22, v: 72, ease: "smooth" }, { f: 60, v: 76, ease: "sine" }],
+    headPitch: [{ f: 0, v: -5 }, { f: 22, v: -52, ease: "smooth" }, { f: 60, v: -56, ease: "sine" }],
+    headRoll: [{ f: 0, v: 0 }, { f: 30, v: 10, ease: "smooth" }, { f: 70, v: 14, ease: "sine" }],
+    "L.shoulderPitch": [{ f: 0, v: 10 }, { f: 22, v: 58, ease: "smooth" }], "R.shoulderPitch": [{ f: 0, v: 10 }, { f: 22, v: 64, ease: "smooth" }],
+    "L.shoulderRoll": [{ f: 0, v: 6 }, { f: 22, v: 16, ease: "smooth" }], "R.shoulderRoll": [{ f: 0, v: 6 }, { f: 22, v: 16, ease: "smooth" }],
+    "L.elbow": [{ f: 0, v: 10 }, { f: 22, v: 30, ease: "smooth" }], "R.elbow": [{ f: 0, v: 10 }, { f: 22, v: 36, ease: "smooth" }],
+    "L.knee": [{ f: 0, v: 10 }, { f: 22, v: 22, ease: "smooth" }], "R.knee": [{ f: 0, v: 10 }, { f: 22, v: 22, ease: "smooth" }],
+    "L.hipPitch": [{ f: 0, v: 0 }, { f: 22, v: -10, ease: "smooth" }], "R.hipPitch": [{ f: 0, v: 0 }, { f: 22, v: -10, ease: "smooth" }],
+    rootY: [{ f: 0, v: 0 }, { f: 22, v: -0.35, ease: "smooth" }],
+  },
+});
+// standStill for a creature: hunched, swaying a little, head tilting
+clips.add("creepIdle", {
+  loop: true, period: 90,
+  tracks: {
+    chestPitch: [{ f: 0, v: 18 }, { f: 45, v: 22, ease: "sine" }, { f: 90, v: 18, ease: "sine" }],
+    headPitch: [{ f: 0, v: -8 }], headRoll: [{ f: 0, v: -8 }, { f: 45, v: 10, ease: "sine" }, { f: 90, v: -8, ease: "sine" }],
+    "L.shoulderPitch": [{ f: 0, v: 14 }], "R.shoulderPitch": [{ f: 0, v: 20 }], "L.elbow": [{ f: 0, v: 14 }], "R.elbow": [{ f: 0, v: 18 }],
+    "L.knee": [{ f: 0, v: 14 }], "R.knee": [{ f: 0, v: 14 }], "L.hipPitch": [{ f: 0, v: 4 }], "R.hipPitch": [{ f: 0, v: 4 }],
+    rootY: [{ f: 0, v: -0.18 }], bodyRoll: [{ f: 0, v: 2 }, { f: 45, v: -2, ease: "sine" }, { f: 90, v: 2, ease: "sine" }],
+  },
+});
 // run: arms pumping with bent elbows, high knee fold, a strong bob and lean
 const R7 = (a: number, b: number, c: number, d: number) => [{ f: 0, v: a }, { f: 3.5, v: b, ease: "sine" as const }, { f: 7, v: c, ease: "sine" as const }, { f: 10.5, v: d, ease: "sine" as const }, { f: 14, v: a, ease: "sine" as const }];
 clips.add("runLeaning", {

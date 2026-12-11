@@ -1,0 +1,4 @@
+shell = sphere(0.8) | scale(1, 1, 0.95) | move(0, 0, 0.62) | cut(box(3, 3, 1, at=(0, 0, -0.42))) | mat("main", color=(0.094, 0.094, 0.110), metallic=0.0, roughness=0.35)
+stripe = box(0.22, 1.7, 0.1) | move(0, 0.05, 1.38) | mat("accent", color=(0.831, 0.125, 0.165), metallic=0.0, roughness=0.4)
+visor = box(1.3, 0.3, 0.36) | bevel(all, 0.1, segs=2) | move(0, -0.66, 0.66) | mat("glow", color=(1.000, 0.165, 0.165), metallic=0.0, roughness=0.15, emissive=(1.000, 0.102, 0.102), emissive_strength=2.2)
+ears = cyl(0.3, 0.2, axis=x, at=(0.82, 0, 0.6)) | add(cyl(0.3, 0.2, axis=x, at=(-0.82, 0, 0.6))) | mat("accent", color=(0.831, 0.125, 0.165), metallic=0.0, roughness=0.4)

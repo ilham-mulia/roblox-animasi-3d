@@ -29,6 +29,10 @@ export const actorSpec = z.object({
   /** false = never blink (default: blinks every 2.5 to 4 seconds) */
   blink: z.boolean().optional(),
   contactShadow: z.number().min(0).max(1).optional(),
+  /** uniform size over time (1 = normal): [{ f, v }] local frames, eased smoothly between keys */
+  size: z.array(z.object({ f: z.number(), v: z.number().positive() }).strict()).optional(),
+  /** height of the feet above the ground over time (rising out of a hole, sinking into one) */
+  lift: z.array(z.object({ f: z.number(), v: z.number() }).strict()).optional(),
   /** item carried in the right hand */
   prop: z.enum(["spear"]).optional(),
   propColor: z.string().optional(),
@@ -48,7 +52,7 @@ export const shotSpec = z.object({
   vfx: z.array(z.object({ type: z.string() }).passthrough()).optional(),
   crowds: z.array(z.object({
     palette: z.enum(["fire", "water"]), count: z.number().int().min(1).max(2000), area: z.tuple([z.number(), z.number(), z.number(), z.number()]),
-    facing: z.number().optional(), cheer: z.number().min(0).max(1).optional(), spears: z.number().min(0).max(1).optional(), seed: z.number().optional(),
+    facing: z.number().optional(), cheer: z.number().min(0).max(1).optional(), spears: z.number().min(0).max(1).optional(), gap: z.number().min(0).optional(), seed: z.number().optional(),
     mood: z.string().optional(), walk: z.number().min(0).max(1).optional(), walkDir: z.number().optional(), bothWays: z.boolean().optional(), speed: z.number().optional(), run: z.boolean().optional(),
   }).strict()).optional(),
   /** per-shot overrides of the look preset (merged per top-level key: sky, fog, lights, post) */
@@ -57,10 +61,14 @@ export const shotSpec = z.object({
   motionBlur: z.union([z.literal("auto"), z.literal("off"), z.array(z.tuple([z.number(), z.number()]))]).optional(),
   /** local frame shown on the shot's first frame (default 0). Storyboards use it to show one chosen frame per shot */
   startAt: z.number().optional(),
+  /** the story wants this outdoor shot empty of people (otherwise the camera check warns about an empty open area) */
+  empty: z.boolean().optional(),
 }).strict();
 
 export const shotsFile = z.object({ fps: z.literal(30), width: z.number().int(), height: z.number().int(), shots: z.array(shotSpec).min(1),
   /** the characters of this video (same format as cast.json); optional */
-  cast: castFile.optional() }).strict();
+  cast: castFile.optional(),
+  /** log a camera check (framing, occlusion, clutter, static camera, empty area) for every drawn frame: scripts/camera_check.ts */
+  camCheck: z.boolean().optional() }).strict();
 export type ShotSpec = z.infer<typeof shotSpec>;
 export type ShotsFile = z.infer<typeof shotsFile>;

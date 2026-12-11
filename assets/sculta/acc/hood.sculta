@@ -1,0 +1,2 @@
+_s = sphere(0.82) | scale(1, 1.05, 1.0) | move(0, 0.06, 0.66) | shell(0.06, open_top=false)
+hood = _s | cut(cyl(0.6, 2, axis=y, at=(0, -1.0, 0.6))) | cut(box(3, 3, 1, at=(0, 0, -0.45))) | mat("main", color=(0.094, 0.094, 0.118), metallic=0.0, roughness=0.9)

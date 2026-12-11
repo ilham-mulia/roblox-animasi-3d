@@ -1,0 +1,4 @@
+mask = box(0.84, 0.34, 0.5) | bevel(all, 0.12, segs=2) | move(0, -0.62, 0.3) | mat("main", color=(0.365, 0.392, 0.282), metallic=0.0, roughness=0.8)
+filt = cyl(0.17, 0.26, axis=y, at=(0.28, -0.88, 0.22)) | add(cyl(0.17, 0.26, axis=y, at=(-0.28, -0.88, 0.22))) | mat("metal", color=(0.659, 0.510, 0.227), metallic=0.8, roughness=0.35)
+grill = cyl(0.12, 0.05, axis=y, at=(0.28, -1.02, 0.22)) | add(cyl(0.12, 0.05, axis=y, at=(-0.28, -1.02, 0.22))) | mat("dark", color=(0.133, 0.133, 0.133), metallic=0.0, roughness=0.6)
+band = torus(0.62, 0.035) | move(0, 0, 0.32) | mat("accent", color=(0.231, 0.200, 0.157), metallic=0.0, roughness=0.8)

@@ -1,0 +1,2 @@
+box1 = box(0.9, 0.7, 0.6) | bevel(all, 0.03) | move(0, -0.45, -0.15) | mat("main", color=(0.769, 0.604, 0.392), metallic=0.0, roughness=0.95)
+tape = box(0.92, 0.72, 0.1, at=(0, -0.45, -0.15)) | mat("accent", color=(0.910, 0.847, 0.627), metallic=0.0, roughness=0.6)

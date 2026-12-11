@@ -1,0 +1,2 @@
+handle = cyl(0.06, 1.8, axis=y, at=(0, -0.4, 0)) | mat("accent", color=(0.541, 0.384, 0.220), metallic=0.0, roughness=0.9)
+blade = box(0.6, 0.06, 0.55) | bevel(vertical, 0.05) | move(0, -1.28, -0.24) | mat("metal", color=(0.416, 0.416, 0.439), metallic=0.8, roughness=0.4)

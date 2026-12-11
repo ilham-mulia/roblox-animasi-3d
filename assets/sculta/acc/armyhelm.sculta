@@ -1,0 +1,4 @@
+_d = sphere(0.76) | scale(1, 1.05, 0.72) | cut(box(3, 3, 2, at=(0, 0, -1)))
+helm = _d | move(0, 0, 0.84) | add(cone(0.84, 0.76, 0.14) | align_z0(0.78)) | mat("main", color=(0.302, 0.353, 0.204), metallic=0.0, roughness=0.85)
+strap = torus(0.66, 0.05) | scale(1, 1, 1.0) | move(0, 0, 1.06) | mat("dark", color=(0.165, 0.165, 0.133), metallic=0.0, roughness=0.8)
+lens = cyl(0.17, 0.12, axis=y, at=(0.24, -0.72, 1.12)) | add(cyl(0.17, 0.12, axis=y, at=(-0.24, -0.72, 1.12))) | mat("glass", color=(0.165, 0.184, 0.220), metallic=0.3, roughness=0.1)

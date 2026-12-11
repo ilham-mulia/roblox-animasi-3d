@@ -1,0 +1,732 @@
+[
+ {
+  "n": 1,
+  "id": "01_kota",
+  "t": 0,
+  "dur": 1.13,
+  "line": "Di kota ini, ada",
+  "look": "NIGHT_EMBER",
+  "set": "nightField",
+  "camera": "very wide, push-in 29 %"
+ },
+ {
+  "n": 2,
+  "id": "02_sumur",
+  "t": 1.13,
+  "dur": 1.27,
+  "line": "bisikan yang menular.",
+  "look": "NIGHT_EMBER",
+  "set": "nightField",
+  "camera": "close-up, push-in 35 %"
+ },
+ {
+  "n": 3,
+  "id": "03_hus1",
+  "t": 2.4,
+  "dur": 2.23,
+  "line": "",
+  "look": "NIGHT_EMBER",
+  "set": "nightField",
+  "camera": "close-up, push-in 30 %, shake"
+ },
+ {
+  "n": 4,
+  "id": "04_aturan",
+  "t": 4.63,
+  "dur": 3.63,
+  "line": "Kalau kamu dengar, kamu wajib ngulang ke orang lain dalam tiga detik.",
+  "look": "DAY_SUN",
+  "set": "nightField",
+  "camera": "medium, push-in 6 %"
+ },
+ {
+  "n": 5,
+  "id": "05_sayur",
+  "t": 8.27,
+  "dur": 1.73,
+  "line": "Tukang sayur bisikin pembelinya.",
+  "look": "DAY_SUN",
+  "set": "nightField",
+  "camera": "close-up, push-in 18 %"
+ },
+ {
+  "n": 6,
+  "id": "06_hus2",
+  "t": 10,
+  "dur": 1.1,
+  "line": "",
+  "look": "DAY_SUN",
+  "set": "nightField",
+  "camera": "close-up, push-in 6 %"
+ },
+ {
+  "n": 7,
+  "id": "07_guru",
+  "t": 11.1,
+  "dur": 1.47,
+  "line": "Guru bisikin muridnya.",
+  "look": "DAY_SUN",
+  "set": "nightField",
+  "camera": "close-up, push-in 12 %"
+ },
+ {
+  "n": 8,
+  "id": "08_hus3",
+  "t": 12.57,
+  "dur": 1.03,
+  "line": "",
+  "look": "DAY_SUN",
+  "set": "nightField",
+  "camera": "close-up, push-in 5 %"
+ },
+ {
+  "n": 9,
+  "id": "09_bayi",
+  "t": 13.6,
+  "dur": 2.17,
+  "line": "Ibu-ibu bisikin bayinya sebelum tidur.",
+  "look": "DUSK_MAGENTA",
+  "set": "nightField",
+  "camera": "close-up, push-in 12 %"
+ },
+ {
+  "n": 10,
+  "id": "10_hus4",
+  "t": 15.77,
+  "dur": 1.1,
+  "line": "",
+  "look": "DUSK_MAGENTA",
+  "set": "nightField",
+  "camera": "close-up, push-in 5 %"
+ },
+ {
+  "n": 11,
+  "id": "11_rantai",
+  "t": 16.87,
+  "dur": 3.1,
+  "line": "Aturannya cuma satu. Bisikan itu nggak boleh berhenti di kamu.",
+  "look": "DUSK_MAGENTA",
+  "set": "nightField",
+  "camera": "medium, push-in 21 %"
+ },
+ {
+  "n": 12,
+  "id": "12_gilang",
+  "t": 19.97,
+  "dur": 1.13,
+  "line": "Gilang nggak percaya.",
+  "look": "NIGHT_EMBER",
+  "set": "nightField",
+  "camera": "close-up, push-in 6 %"
+ },
+ {
+  "n": 13,
+  "id": "13_siaran",
+  "t": 21.1,
+  "dur": 2.53,
+  "line": "Dia tutup kuping, terus siaran langsung sambil ketawa.",
+  "look": "NIGHT_EMBER",
+  "set": "nightField",
+  "camera": "medium, push-in 35 %"
+ },
+ {
+  "n": 14,
+  "id": "14_liatnih",
+  "t": 23.63,
+  "dur": 2,
+  "line": "\"Tiga detik doang. Liat nih.\"",
+  "look": "NIGHT_EMBER",
+  "set": "nightField",
+  "camera": "close-up, push-in 5 %"
+ },
+ {
+  "n": 15,
+  "id": "15_satu",
+  "t": 25.63,
+  "dur": 0.9,
+  "line": "Satu.",
+  "look": "NIGHT_EMBER",
+  "set": "nightField",
+  "camera": "medium, push-in 10 %"
+ },
+ {
+  "n": 16,
+  "id": "16_dua",
+  "t": 26.53,
+  "dur": 0.53,
+  "line": "Dua.",
+  "look": "NIGHT_EMBER",
+  "set": "nightField",
+  "camera": "close-up, push-in 12 %"
+ },
+ {
+  "n": 17,
+  "id": "17_tiga",
+  "t": 27.07,
+  "dur": 0.9,
+  "line": "Tiga.",
+  "look": "NIGHT_EMBER",
+  "set": "nightField",
+  "camera": "close-up, push-in 8 %"
+ },
+ {
+  "n": 18,
+  "id": "18_glek",
+  "t": 27.97,
+  "dur": 0.4,
+  "line": "Glek.",
+  "look": "NIGHT_EMBER",
+  "set": "nightField",
+  "camera": "close-up, push-in 6 %, shake"
+ },
+ {
+  "n": 19,
+  "id": "19_hp",
+  "t": 28.37,
+  "dur": 2.5,
+  "line": "Yang tersisa cuma HP-nya, masih siaran.",
+  "look": "NIGHT_EMBER",
+  "set": "nightField",
+  "camera": "close-up, push-in 25 %"
+ },
+ {
+  "n": 20,
+  "id": "20_darihp",
+  "t": 30.87,
+  "dur": 1.57,
+  "line": "Dan dari HP itu...",
+  "look": "NIGHT_EMBER",
+  "set": "nightField",
+  "camera": "close-up, push-in 35 %"
+ },
+ {
+  "n": 21,
+  "id": "21_hus5",
+  "t": 32.43,
+  "dur": 3.03,
+  "line": "",
+  "look": "NIGHT_EMBER",
+  "set": "nightField",
+  "camera": "close-up, push-in 30 %, shake"
+ },
+ {
+  "n": 22,
+  "id": "22_pasar",
+  "t": 35.47,
+  "dur": 3.17,
+  "line": "Anehnya, bisikan itu selalu mulai dari sumur tua di belakang pasar.",
+  "look": "NIGHT_EMBER",
+  "set": "nightField",
+  "camera": "wide, push-in 26 %"
+ },
+ {
+  "n": 23,
+  "id": "23_tengahmalam",
+  "t": 38.63,
+  "dur": 1.27,
+  "line": "Tiap tengah malam.",
+  "look": "NIGHT_EMBER",
+  "set": "nightField",
+  "camera": "close-up, push-in 30 %"
+ },
+ {
+  "n": 24,
+  "id": "24_berat",
+  "t": 39.9,
+  "dur": 2.13,
+  "line": "Dan tiap malam, suaranya makin berat.",
+  "look": "NIGHT_EMBER",
+  "set": "nightField",
+  "camera": "close-up, push-in 30 %, shake"
+ },
+ {
+  "n": 25,
+  "id": "25_aku",
+  "t": 42.03,
+  "dur": 1.6,
+  "line": "Aku? Aku nggak pernah ikut.",
+  "look": "DAY_SUN",
+  "set": "nightField",
+  "camera": "close-up, push-in 6 %"
+ },
+ {
+  "n": 26,
+  "id": "26_kelas",
+  "t": 43.63,
+  "dur": 3.83,
+  "line": "Dari kecil aku jarang ngomong, dan di kelas aku duduk paling belakang tanpa gerak.",
+  "look": "DAY_SUN",
+  "set": "nightField",
+  "camera": "medium, push-in 18 %"
+ },
+ {
+  "n": 27,
+  "id": "27_patung",
+  "t": 47.47,
+  "dur": 1.5,
+  "line": "Anak-anak manggil aku Patung.",
+  "look": "DAY_SUN",
+  "set": "nightField",
+  "camera": "close-up, push-in 18 %"
+ },
+ {
+  "n": 28,
+  "id": "28_sendiri",
+  "t": 48.97,
+  "dur": 1.7,
+  "line": "Nggak ada yang pernah ngajak aku ngobrol.",
+  "look": "DAY_SUN",
+  "set": "nightField",
+  "camera": "medium, push-in 11 %"
+ },
+ {
+  "n": 29,
+  "id": "29_termasuk",
+  "t": 50.67,
+  "dur": 1.37,
+  "line": "Termasuk bisikan itu.",
+  "look": "NIGHT_EMBER",
+  "set": "nightField",
+  "camera": "close-up, push-in 5 %"
+ },
+ {
+  "n": 30,
+  "id": "30_cici",
+  "t": 52.03,
+  "dur": 2.57,
+  "line": "Cuma adikku, Cici, yang mau duduk di sebelahku.",
+  "look": "DAY_SUN",
+  "set": "nightField",
+  "camera": "close-up, push-in 19 %"
+ },
+ {
+  "n": 31,
+  "id": "31_nenek",
+  "t": 54.6,
+  "dur": 1.5,
+  "line": "Nenek selalu bilang satu hal.",
+  "look": "DUSK_MAGENTA",
+  "set": "nightField",
+  "camera": "medium, push-in 11 %"
+ },
+ {
+  "n": 32,
+  "id": "32_nasihat",
+  "t": 56.1,
+  "dur": 1.97,
+  "line": "\"Nggak semua bisikan harus dijawab.\"",
+  "look": "DUSK_MAGENTA",
+  "set": "nightField",
+  "camera": "close-up, push-in 5 %"
+ },
+ {
+  "n": 33,
+  "id": "33_suatumalam",
+  "t": 58.07,
+  "dur": 2.3,
+  "line": "Lalu suatu malam, bisikan itu nggak berhenti.",
+  "look": "NIGHT_EMBER",
+  "set": "nightField",
+  "camera": "very wide, push-in 25 %"
+ },
+ {
+  "n": 34,
+  "id": "34_jendela",
+  "t": 60.37,
+  "dur": 1.57,
+  "line": "Dari jendela ke jendela.",
+  "look": "NIGHT_EMBER",
+  "set": "nightField",
+  "camera": "medium, pan/whip"
+ },
+ {
+  "n": 35,
+  "id": "35_rumah",
+  "t": 61.93,
+  "dur": 1.47,
+  "line": "Dari rumah ke rumah.",
+  "look": "NIGHT_EMBER",
+  "set": "nightField",
+  "camera": "very wide, push-in 23 %"
+ },
+ {
+  "n": 36,
+  "id": "36_hus6",
+  "t": 63.4,
+  "dur": 3.13,
+  "line": "",
+  "look": "NIGHT_EMBER",
+  "set": "nightField",
+  "camera": "very wide, push-in 24 %, shake"
+ },
+ {
+  "n": 37,
+  "id": "37_pakrt",
+  "t": 66.53,
+  "dur": 1.93,
+  "line": "Pak RT bikin pengumuman pakai toa,",
+  "look": "NIGHT_EMBER",
+  "set": "nightField",
+  "camera": "close-up, push-in 6 %"
+ },
+ {
+  "n": 38,
+  "id": "38_toa",
+  "t": 68.47,
+  "dur": 2.1,
+  "line": "tapi bisikannya malah masuk lewat toa.",
+  "look": "NIGHT_EMBER",
+  "set": "nightField",
+  "camera": "close-up, push-in 20 %"
+ },
+ {
+  "n": 39,
+  "id": "39_hus7",
+  "t": 70.57,
+  "dur": 2.33,
+  "line": "",
+  "look": "NIGHT_EMBER",
+  "set": "nightField",
+  "camera": "close-up, push-in 5 %, shake"
+ },
+ {
+  "n": 40,
+  "id": "40_bantal",
+  "t": 72.9,
+  "dur": 2.67,
+  "line": "Orang-orang tidur pakai bantal di kuping. Tetap kedengeran.",
+  "look": "NIGHT_EMBER",
+  "set": "nightField",
+  "camera": "close-up, push-in 15 %"
+ },
+ {
+  "n": 41,
+  "id": "41_keluar",
+  "t": 75.57,
+  "dur": 2.37,
+  "line": "Dan dari sumur tua itu, sesuatu keluar.",
+  "look": "NIGHT_EMBER",
+  "set": "nightField",
+  "camera": "medium, push-in 10 %"
+ },
+ {
+  "n": 42,
+  "id": "42_tinggi",
+  "t": 77.93,
+  "dur": 1.53,
+  "line": "Tinggi, kurus,",
+  "look": "NIGHT_EMBER",
+  "set": "nightField",
+  "camera": "medium, push-in 10 %"
+ },
+ {
+  "n": 43,
+  "id": "43_tanpawajah",
+  "t": 79.47,
+  "dur": 0.9,
+  "line": "tanpa wajah.",
+  "look": "NIGHT_EMBER",
+  "set": "nightField",
+  "camera": "close-up, push-in 20 %"
+ },
+ {
+  "n": 44,
+  "id": "44_cicidengar",
+  "t": 80.37,
+  "dur": 2.2,
+  "line": "Malam itu, Cici dengar bisikan itu.",
+  "look": "NIGHT_EMBER",
+  "set": "nightField",
+  "camera": "close-up, push-in 5 %"
+ },
+ {
+  "n": 45,
+  "id": "45_cumaaku",
+  "t": 82.57,
+  "dur": 1.9,
+  "line": "Dan di kamar itu, cuma ada aku.",
+  "look": "NIGHT_EMBER",
+  "set": "nightField",
+  "camera": "close-up, push-in 15 %"
+ },
+ {
+  "n": 46,
+  "id": "46_bukamulut",
+  "t": 84.47,
+  "dur": 3.6,
+  "line": "Cici muter ke arahku, matanya basah, dan dia buka mulut...",
+  "look": "NIGHT_EMBER",
+  "set": "nightField",
+  "camera": "close-up, push-in 9 %"
+ },
+ {
+  "n": 47,
+  "id": "47_sadar",
+  "t": 88.07,
+  "dur": 3.1,
+  "line": "Lalu aku sadar, semua yang ditelan itu diam sendirian.",
+  "look": "DUSK_MAGENTA",
+  "set": "nightField",
+  "camera": "medium, push-in 14 %"
+ },
+ {
+  "n": 48,
+  "id": "48_makanan",
+  "t": 91.17,
+  "dur": 4.53,
+  "line": "Bisikan itu bukan aturan, tapi makanannya, dan tiap kita ngulang, dia makin gede.",
+  "look": "NIGHT_EMBER",
+  "set": "nightField",
+  "camera": "wide, push-in 12 %"
+ },
+ {
+  "n": 49,
+  "id": "49_satukota",
+  "t": 95.7,
+  "dur": 3.57,
+  "line": "Satu orang diam, dia makan. Tapi kalau satu kota diam?",
+  "look": "NIGHT_EMBER",
+  "set": "nightField",
+  "camera": "close-up, push-in 5 %"
+ },
+ {
+  "n": 50,
+  "id": "50_nenek2",
+  "t": 99.27,
+  "dur": 1.97,
+  "line": "Nggak semua bisikan harus dijawab.",
+  "look": "DUSK_MAGENTA",
+  "set": "nightField",
+  "camera": "close-up, push-in 5 %"
+ },
+ {
+  "n": 51,
+  "id": "51_tutupmulut",
+  "t": 101.23,
+  "dur": 2.5,
+  "line": "Aku nggak bisa teriak. Jadi aku tutup mulut Cici,",
+  "look": "NIGHT_EMBER",
+  "set": "nightField",
+  "camera": "close-up, push-in 15 %"
+ },
+ {
+  "n": 52,
+  "id": "52_keluar",
+  "t": 103.73,
+  "dur": 1.9,
+  "line": "pegang tangannya, dan bawa dia keluar.",
+  "look": "NIGHT_EMBER",
+  "set": "nightField",
+  "camera": "medium, push-in 23 %, pan/whip"
+ },
+ {
+  "n": 53,
+  "id": "53_pegangan",
+  "t": 105.63,
+  "dur": 2.87,
+  "line": "Cici pegang tangan tetangga, tetangga pegang tangan Pak RT,",
+  "look": "NIGHT_EMBER",
+  "set": "nightField",
+  "camera": "wide, push-in 28 %"
+ },
+ {
+  "n": 54,
+  "id": "54_satujalan",
+  "t": 108.5,
+  "dur": 3.07,
+  "line": "sampai satu kota berdiri di jalan tanpa ada yang ngomong.",
+  "look": "NIGHT_EMBER",
+  "set": "nightField",
+  "camera": "very wide, push-in 21 %"
+ },
+ {
+  "n": 55,
+  "id": "55_membungkuk",
+  "t": 111.57,
+  "dur": 2.43,
+  "line": "Makhluk itu membungkuk ke tiap wajah.",
+  "look": "NIGHT_EMBER",
+  "set": "nightField",
+  "camera": "wide, pan/whip"
+ },
+ {
+  "n": 56,
+  "id": "56_hus8",
+  "t": 114,
+  "dur": 2.37,
+  "line": "",
+  "look": "NIGHT_EMBER",
+  "set": "nightField",
+  "camera": "close-up, push-in 10 %"
+ },
+ {
+  "n": 57,
+  "id": "57_tigadetik",
+  "t": 116.37,
+  "dur": 1.7,
+  "line": "Tiga detik. Nggak ada yang jawab.",
+  "look": "NIGHT_EMBER",
+  "set": "nightField",
+  "camera": "medium, push-in 7 %"
+ },
+ {
+  "n": 58,
+  "id": "58_ngulang",
+  "t": 118.07,
+  "dur": 2.03,
+  "line": "Dia ngulang lagi, lebih pelan.",
+  "look": "NIGHT_EMBER",
+  "set": "nightField",
+  "camera": "wide, push-in 12 %"
+ },
+ {
+  "n": 59,
+  "id": "59_hus9",
+  "t": 120.1,
+  "dur": 2.4,
+  "line": "",
+  "look": "NIGHT_EMBER",
+  "set": "nightField",
+  "camera": "close-up, push-in 10 %"
+ },
+ {
+  "n": 60,
+  "id": "60_mengkerut",
+  "t": 122.5,
+  "dur": 1.07,
+  "line": "Badannya mengkerut.",
+  "look": "NIGHT_EMBER",
+  "set": "nightField",
+  "camera": "wide, push-in 8 %"
+ },
+ {
+  "n": 61,
+  "id": "61_pohon",
+  "t": 123.57,
+  "dur": 1.07,
+  "line": "Sebesar pohon.",
+  "look": "NIGHT_EMBER",
+  "set": "nightField",
+  "camera": "wide, push-in 6 %"
+ },
+ {
+  "n": 62,
+  "id": "62_orang",
+  "t": 124.63,
+  "dur": 1,
+  "line": "Sebesar orang.",
+  "look": "NIGHT_EMBER",
+  "set": "nightField",
+  "camera": "medium, push-in 8 %"
+ },
+ {
+  "n": 63,
+  "id": "63_ember",
+  "t": 125.63,
+  "dur": 1.13,
+  "line": "Sebesar ember.",
+  "look": "NIGHT_EMBER",
+  "set": "nightField",
+  "camera": "close-up, push-in 12 %"
+ },
+ {
+  "n": 64,
+  "id": "64_merangkak",
+  "t": 126.77,
+  "dur": 1.93,
+  "line": "Lalu dia merangkak balik ke sumur.",
+  "look": "NIGHT_EMBER",
+  "set": "nightField",
+  "camera": "close-up"
+ },
+ {
+  "n": 65,
+  "id": "65_plung",
+  "t": 128.7,
+  "dur": 0.63,
+  "line": "Plung.",
+  "look": "NIGHT_EMBER",
+  "set": "nightField",
+  "camera": "close-up, push-in 30 %"
+ },
+ {
+  "n": 66,
+  "id": "66_semen",
+  "t": 129.33,
+  "dur": 1.77,
+  "line": "Sekarang sumur itu ditutup semen.",
+  "look": "DAY_SUN",
+  "set": "nightField",
+  "camera": "close-up, push-in 24 %"
+ },
+ {
+  "n": 67,
+  "id": "67_tiapmalam",
+  "t": 131.1,
+  "dur": 3.33,
+  "line": "Tiap tengah malam, satu kota diam bareng selama tiga detik.",
+  "look": "NIGHT_EMBER",
+  "set": "nightField",
+  "camera": "wide, push-in 22 %"
+ },
+ {
+  "n": 68,
+  "id": "68_abaaba",
+  "t": 134.43,
+  "dur": 1.4,
+  "line": "Yang ngasih aba-aba, aku.",
+  "look": "NIGHT_EMBER",
+  "set": "nightField",
+  "camera": "close-up, push-in 6 %"
+ },
+ {
+  "n": 69,
+  "id": "69_patung",
+  "t": 135.83,
+  "dur": 1.63,
+  "line": "Mereka masih manggil aku Patung.",
+  "look": "DAY_SUN",
+  "set": "nightField",
+  "camera": "medium, push-in 13 %"
+ },
+ {
+  "n": 70,
+  "id": "70_barengaku",
+  "t": 137.47,
+  "dur": 2.87,
+  "line": "Tapi sekarang, mereka ikut jadi patung bareng aku.",
+  "look": "NIGHT_EMBER",
+  "set": "nightField",
+  "camera": "medium, push-in 23 %"
+ },
+ {
+  "n": 71,
+  "id": "71_tengahmalam",
+  "t": 140.33,
+  "dur": 2.43,
+  "line": "Kalau ada yang bisikin sesuatu ke kamu tengah malam...",
+  "look": "NIGHT_EMBER",
+  "set": "nightField",
+  "camera": "close-up, push-in 6 %"
+ },
+ {
+  "n": 72,
+  "id": "72_tigadetik",
+  "t": 142.77,
+  "dur": 2.5,
+  "line": "apa yang bakal kamu lakuin dalam tiga detik itu?",
+  "look": "NIGHT_EMBER",
+  "set": "nightField",
+  "camera": "close-up, push-in 30 %"
+ },
+ {
+  "n": 73,
+  "id": "73_hus10",
+  "t": 145.27,
+  "dur": 3.67,
+  "line": "",
+  "look": "NIGHT_EMBER",
+  "set": "nightField",
+  "camera": "close-up, push-in 30 %, shake"
+ }
+]

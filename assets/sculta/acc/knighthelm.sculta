@@ -1,0 +1,4 @@
+_h = cyl(0.74, 1.15, segs=40) | align_z0(-0.06) | add(sphere(0.74) | scale(1, 1, 0.55) | move(0, 0, 1.09))
+helm = _h | cut(box(1.0, 0.5, 0.1, at=(0, -0.72, 0.7))) | cut(box(0.1, 0.5, 0.5, at=(0, -0.72, 0.45))) | mat("main", color=(0.847, 0.651, 0.188), metallic=0.85, roughness=0.28)
+ridge = box(0.1, 1.6, 0.26) | move(0, 0, 1.38) | mat("main", color=(0.847, 0.651, 0.188), metallic=0.85, roughness=0.28)
+plume = sphere(0.2) | scale(1, 2.6, 1.3) | move(0, 0.35, 1.68) | mat("accent", color=(0.784, 0.125, 0.188), metallic=0.0, roughness=0.7)

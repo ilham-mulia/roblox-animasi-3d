@@ -14,6 +14,7 @@ const SHEETS: [string, string, number, number, number][] = [
   ["CastSheet", "sheet.cast", 30, 1280, 720],
   ["FaceSheet", "sheet.faces", 1, 1280, 960],
   ["ClipSheet", "sheet.clips", 40, 1280, 720],
+  ["CharCard", "sheet.one", 1, 600, 900],
 ];
 
 export const Root: React.FC = () => (
@@ -23,7 +24,9 @@ export const Root: React.FC = () => (
       id="Final" component={Final} fps={30} width={720} height={960} durationInFrames={30} defaultProps={SAMPLE}
       calculateMetadata={({ props }) => {
         const s = props.shots as unknown as { shots: { frames: number }[]; width?: number; height?: number };
-        return { durationInFrames: frames(s), width: s.width ?? 720, height: s.height ?? 960 };
+        // the story is timed at 30 fps; outFps (60 by default from lab/config.json) only changes the output rate
+        const fps = (props as { outFps?: number }).outFps ?? 30;
+        return { fps, durationInFrames: Math.round((frames(s) * fps) / 30), width: s.width ?? 720, height: s.height ?? 960 };
       }}
     />
     {/* Preview sheets. --props=projects/<name>/sheet.json (from scripts/sheet-props.ts) shows your own cast. */}

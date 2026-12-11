@@ -1,0 +1,2 @@
+stick = cyl(0.05, 2.2, axis=y, at=(0, -0.3, 0)) | mat("accent", color=(0.541, 0.384, 0.220), metallic=0.0, roughness=0.9)
+bristle = cone(0.06, 0.4, 0.9) | rot(90, 0, 0) | move(0, -1.4, 0) | scale(1, 1, 0.4) | mat("main", color=(0.784, 0.659, 0.376), metallic=0.0, roughness=0.95)

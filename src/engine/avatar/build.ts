@@ -12,6 +12,7 @@ import type { Pose } from "../anim/clips";
 import { faceKey, type FaceOpts } from "./faces";
 import { buildHair } from "./hair";
 import { armSide, headTexture, legSide, torsoFront, torsoSide } from "./outfits";
+import { modelClone } from "../core/models";
 
 const HEAD_PROFILE: [number, number][] = [[0, 0], [0.36, 0], [0.52, 0.06], [0.59, 0.18], [0.6, 0.3], [0.6, 0.92], [0.57, 1.06], [0.48, 1.16], [0.32, 1.2], [0, 1.2]];
 let HEAD: THREE.BufferGeometry | null = null;
@@ -57,9 +58,12 @@ export class Avatar {
   private knee: Record<"L" | "R", THREE.Group> = { L: new THREE.Group(), R: new THREE.Group() };
   private headMat: THREE.MeshStandardMaterial;
   private expression = "";
+  private legLift = 0;   // long legs raise everything above the hips
 
   constructor(readonly def: CharacterDef, expression = "neutralTalk") {
     const { skin, outfit } = def;
+    const A = def.build?.arms ?? 1, L = def.build?.legs ?? 1, T = def.build?.slim ?? 1;
+    this.legLift = 2 * (L - 1);
     this.root.add(this.lean);
     const shadow = (m: THREE.Mesh) => { m.castShadow = true; m.receiveShadow = true; return m; };
     const WAIST = 2 + HIPS;
@@ -72,9 +76,11 @@ export class Avatar {
     const chestSide = mat({ map: band(sideT, cut, 1) }), hipSide = mat({ map: band(sideT, 0, cut) });
     const chest = shadow(new THREE.Mesh(G.chest, [chestSide, chestSide, top, top, mat({ map: band(front, cut, 1) }), chestSide]));
     chest.position.y = CHEST / 2;
+    chest.scale.x = T;
     this.chest.add(chest);
     const hips = shadow(new THREE.Mesh(G.hips, [hipSide, hipSide, top, top, mat({ map: band(front, 0, cut) }), hipSide]));
     hips.position.y = 2 + HIPS / 2;
+    hips.scale.x = T;
     this.lean.add(hips);
 
     const armT = armSide(outfit, skin), legT = legSide(outfit, skin);
@@ -88,28 +94,33 @@ export class Avatar {
     for (const s of ["L", "R"] as const) {
       const sx = s === "L" ? 1 : -1;
       // shoulder pivot at the top corner of the torso (in the chest frame); the arm hangs outside it
-      this.shoulder[s].position.set(sx * 1, CHEST, 0);
+      this.shoulder[s].position.set(sx * T, CHEST, 0);
       this.shoulder[s].rotation.order = "ZXY";
       const up = shadow(new THREE.Mesh(G.upperArm, [upperM, upperM, armTop, armTop, upperM, upperM]));
-      up.position.set(sx * 0.5, -UPPER_ARM / 2, 0);
+      up.position.set(sx * 0.5 * T, -UPPER_ARM * A / 2, 0);
+      up.scale.set(T, A, T);
       this.shoulder[s].add(up);
-      this.elbow[s].position.set(sx * 0.5, -UPPER_ARM, 0);
+      this.elbow[s].position.set(sx * 0.5 * T, -UPPER_ARM * A, 0);
       const fore = shadow(new THREE.Mesh(G.forearm, [foreM, foreM, armTop, hand, foreM, foreM]));
-      fore.position.y = -FOREARM / 2;
+      fore.position.y = -FOREARM * A / 2;
+      fore.scale.set(T, A, T);
       this.elbow[s].add(fore);
       this.shoulder[s].add(this.elbow[s]);
       this.chest.add(this.shoulder[s]);
 
-      this.hip[s].position.set(sx * 0.5, 2, 0);
+      this.hip[s].position.set(sx * 0.5 * T, 2, 0);
       const th = shadow(new THREE.Mesh(G.thigh, [thighM, thighM, legTop, legTop, thighM, thighM]));
-      th.position.y = -THIGH / 2;
+      th.position.y = -THIGH * L / 2;
+      th.scale.set(T, L, 1);
       this.hip[s].add(th);
-      this.knee[s].position.y = -THIGH;
+      this.knee[s].position.y = -THIGH * L;
       const sh = shadow(new THREE.Mesh(G.shin, [shinM, shinM, shinTop, shoeM, shinM, shinM]));
-      sh.position.y = -SHIN / 2;
+      sh.position.y = -SHIN * L / 2;
+      sh.scale.set(T, L, 1);
       this.knee[s].add(sh);
       const shoe = shadow(new THREE.Mesh(G.shoe, shoeM));
-      shoe.position.set(0, -SHIN + 0.15, 0.08);
+      shoe.position.set(0, -SHIN * L + 0.15, 0.08);
+      shoe.scale.x = T;
       this.knee[s].add(shoe);
       this.hip[s].add(this.knee[s]);
       this.lean.add(this.hip[s]);
@@ -120,6 +131,19 @@ export class Avatar {
     this.head.add(shadow(new THREE.Mesh(headGeometry(), this.headMat)));
     this.head.add(buildHair(def.hair.style, def.hair.color));
     this.chest.add(this.head);
+    // rigid accessories (sculta GLB models): hats, goggles, belts, held props
+    for (const ac of def.accessories ?? []) {
+      const m = modelClone(ac.model, ac.tint);
+      m.position.set(...((ac.pos ?? [0, 0, 0]) as [number, number, number]));
+      const r = ac.rot ?? [0, 0, 0];
+      m.rotation.set(r[0] * d2r, r[1] * d2r, r[2] * d2r);
+      const sc = ac.scale ?? 1;
+      if (Array.isArray(sc)) m.scale.set(sc[0], sc[1], sc[2]); else m.scale.setScalar(sc);
+      const at = ac.at ?? "head";
+      const parent = at === "head" ? this.head : at === "chest" ? this.chest : at === "body" ? this.lean : this.handAnchor(at === "handL" ? "L" : "R");
+      if (at === "body") m.position.y -= this.legLift;
+      parent.add(m);
+    }
     this.setExpression(expression);
   }
 
@@ -134,7 +158,8 @@ export class Avatar {
     const key = faceKey(name, opts);
     if (key === this.expression) return;
     this.expression = key;
-    this.headMat.map = headTexture(this.def.skin, name, opts);
+    if (this.def.faceless) { this.headMat.map = null; this.headMat.color.set(this.def.skin); this.headMat.needsUpdate = true; return; }
+    this.headMat.map = headTexture(this.def.skin, name, opts, this.def.face);
     this.headMat.needsUpdate = true;
   }
 
@@ -157,13 +182,13 @@ export class Avatar {
     this.head.rotation.set(v("headPitch") * d2r, v("headYaw") * d2r, v("headRoll") * d2r, "YXZ");
     this.chest.rotation.set(v("chestPitch") * d2r, v("torsoYaw") * d2r, 0, "YXZ");
     this.lean.rotation.set(v("torsoPitch") * d2r, 0, v("bodyRoll") * d2r);
-    this.lean.position.y = v("rootY");
+    this.lean.position.y = v("rootY") + this.legLift;
   }
 
   /** attachment point at the hand (follows the elbow) for held props and hand VFX */
   handAnchor(s: "L" | "R") {
     const a = new THREE.Object3D();
-    a.position.set(0, -FOREARM, 0);
+    a.position.set(0, -FOREARM * (this.def.build?.arms ?? 1), 0);
     this.elbow[s].add(a);
     return a;
   }

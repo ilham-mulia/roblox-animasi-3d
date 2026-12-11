@@ -1,0 +1,3 @@
+hat = cone(0.64, 0.1, 1.1) | rot(-35, 0, 0) | move(0, 0.3, 1.4) | mat("main", color=(0.831, 0.165, 0.165), metallic=0.0, roughness=0.8)
+fur = torus(0.64, 0.13) | move(0, 0, 0.98) | mat("accent", color=(0.965, 0.949, 0.918), metallic=0.0, roughness=0.95)
+pom = sphere(0.17) | move(0, 0.75, 1.75) | mat("accent", color=(0.965, 0.949, 0.918), metallic=0.0, roughness=0.95)

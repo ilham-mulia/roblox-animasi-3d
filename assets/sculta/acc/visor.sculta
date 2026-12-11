@@ -1,0 +1,2 @@
+lens = box(1.24, 0.16, 0.3) | bevel(all, 0.06, segs=2) | move(0, -0.6, 0.7) | mat("glow", color=(1.000, 0.239, 0.941), metallic=0.0, roughness=0.15, emissive=(0.690, 0.165, 0.878), emissive_strength=1.6)
+arms = box(0.06, 1.1, 0.1, at=(0.63, -0.05, 0.72)) | add(box(0.06, 1.1, 0.1, at=(-0.63, -0.05, 0.72))) | mat("main", color=(1.000, 1.000, 1.000), metallic=0.0, roughness=0.3)

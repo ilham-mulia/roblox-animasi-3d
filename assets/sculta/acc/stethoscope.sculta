@@ -1,0 +1,2 @@
+tubes = tube([(0.42 * sin(pi * (i / 16 - 0.5)), -0.53, 1.24 - 0.45 * cos(pi * (i / 16 - 0.5))) for i in range(17)], r=0.04) | mat("main", color=(0.165, 0.165, 0.180), metallic=0.0, roughness=0.4)
+bell = cyl(0.1, 0.06, axis=y, at=(0.15, -0.56, 0.62)) | mat("metal", color=(0.784, 0.800, 0.831), metallic=0.9, roughness=0.2)

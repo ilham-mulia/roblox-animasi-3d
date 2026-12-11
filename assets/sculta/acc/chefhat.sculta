@@ -1,0 +1,2 @@
+band = cyl(0.63, 0.42, segs=40) | align_z0(0.92) | mat("main", color=(0.969, 0.969, 0.949), metallic=0.0, roughness=0.9)
+puff = sphere(0.66) | scale(1.08, 1.08, 0.62) | move(0, 0, 1.45) | add(sphere(0.32, at=(0.42, 0, 1.55))) | add(sphere(0.32, at=(-0.42, 0, 1.55))) | add(sphere(0.32, at=(0, 0.42, 1.58))) | add(sphere(0.32, at=(0, -0.42, 1.55))) | mat("main", color=(0.969, 0.969, 0.949), metallic=0.0, roughness=0.9)

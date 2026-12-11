@@ -148,3 +148,40 @@ Earlier:
 - **Render long videos in parts:** use `bash scripts/render_parts.sh <name> [4]`. It renders muted parts, skips finished ones on a re-run, and joins them with the mixed audio. Never suspend a render to free the laptop: on resume the browser times out (`TimeoutError ... 183000ms`) and the whole render is lost. To pause, stop the current part and run the script again later. A 2:31 video at 85 shots took about 32 min per quarter on this laptop (about 2 h 10 min in total), not the 15–30 min estimated.
 - **`verify_final.py`** now reads frames at 1/4 size; at full size a 2.5 min video needed about 27 GB of RAM and crashed.
 - **Score kucing-monster 68.2** (camera 42, arc 63, colour 65). Next time: every shot gets a push or drift; brighter, warmer night; life on night streets; about 40 cuts/min (see `lab/reports/kucing-monster.md`).
+
+## Default background music (the user, 2026-12-11)
+- **Every video uses `music/bg_default.wav`** (the user's own track, 60 s, looped) as a quiet background, mixed
+  well under the voice: `mix_audio.py ... --music music/bg_default.wav --bed-db 16` (16 dB under the voice instead of
+  the usual 7; the user wants it "kecil kecil aja"). Listen for the loop seam at 60 s and 120 s.
+- **The user's signature sound `sfx/hus_hus.wav`** (two whispered "hus hus hus" bursts, 0.17-0.89 s and 1.27-2.13 s)
+  goes in HUS HUS videos as the characters' speech. Never write "hus hus" into the ElevenLabs script: leave a gap and
+  place the sound. ElevenLabs `[long pause]` gives only 0-0.5 s here, so insert the gaps after recording.
+- **Markers in the shown script get read aloud.** The user pasted the script with 🔊1..🔊10 markers and the voice read
+  "satu..sepuluh". Show sound positions in a separate list, never inside the script block.
+
+## hus-menular (2026-12-11)
+- `eyesClosedTalk` with talk off still shows an open grin: for a silent, eyes-shut crowd use `deadpan`.
+- A camera east of x 16 on the main road sits inside the houses at x 22: keep street cameras at x <= 13.
+- The well's rim disk hid the dark hole: the dark inner cylinder must be the top surface.
+- Storyboard of 73 frames with concurrency 2: 4 min. Final 4468 frames in 4 parts: 29 min.
+- REVISION after the user's review (overlaps, flicker, bad cameras, "white weird" monster that moved like a statue):
+  - Flicker: `W.town()`'s 420-stud grass slab had its top at y 0, exactly on the set's ground plane: z-fighting. Drop it and let the set ground (green colours) be the grass. Never put two surfaces at the same height.
+  - A body is 4 studs wide with its arms. Side by side: 4.1 apart (exactly 4 makes touching faces flicker). Facing each other: 2.6. Crowds now keep `gap` (default 4.3 in make_story) between people: built into crowd.ts.
+  - Close-ups with `CU(x, z, yaw, dist, side)`: the camera always in front of the face. Portrait frames are only about 27 degrees wide: two subjects 6 studs apart need the camera 14+ studs away.
+  - Characters must not stand in props: check the town's own cars, lamps (x ±8.6) and benches before staging; desks without front panels (seated knees); bed top at seat height 1.1.
+  - Mouths: speakers get a closed-mouth base face (smug, dotSmile, angryFrown, happyArcs) plus `talk`; nobody silent wears neutralTalk / angryTalk / eyesClosedTalk / mouthSmall (make_story prints MOUTH warnings).
+  - Monsters that must walk or bend are now ACTORS: cast `build` {arms, legs, slim} + `faceless`, actor `size` / `lift` keys, clips `creepWalk`, `creepIdle`, `leanOver`. Clip order matters: a clip with a later `at` overrides; the lean must start after the idle.
+  - Check moving shots at 15 % and 85 % (stills from final.json with captions removed) and, when something looks wrong, render a top-down view of the same frame: it shows where things really are.
+- 3D OBJECTS (user's rule, 2026-12-11): new objects are modelled with sculta (old name "Forma"), installed in tools/sculta (pinned 0.4.6, installed with --ignore-scripts). Script in assets/sculta/<name>.sculta, export to public/models/<name>.glb, place with the `model` effect. Full guide: skill references/models-sculta.md. Tested with assets/sculta/ember.sculta.
+- CHARACTERS v2 (2026-12-11): avatars can wear sculta accessories (cast `accessories`, models in public/models, sources in assets/sculta/make_accessories.py), new prints (track, jacket, vest, suit, robe, apron, camo, armor, overalls, sweater), leg/sleeve stripe, camo, cargo, pads, face details (eyeColor, brows, beard, mustache, freckles, lashes, scar) and hair quiff/swept/short. 20 examples in projects/karakter-keren. Held swords: rot [-35,0,-20]; upright (-80) hides them behind the arm. Wear `short`/`bald` hair under hats. The engine is created only after all GLB models load (CanvasHost), because sheets build avatars at once.
+- ANIMALS + TOWNSFOLK (2026-12-11, user's rule): every story has living animals in several shots (`animal` effect: anjing, kucing, ayam, kuda, kelinci, bebek, kambing, sapi, merpati; acts idle/peck/graze/walk/hop/sit). Sculta part names (head*, tail*, leg*FL/FR/BL/BR, wing*) become pivots in the engine. Background people: projects/warga (20 jobs). Test animals on open ground: the market stall hid them.
+- FULL WORLDS (2026-12-11, user's rule "jangan kosong"): build places with projects/dunia-hidup/worlds.py (kota, desa, pantai, gunung cerah/malam/hujan/salju/api, rumah tamu/kamar/dapur). A horizon ring of mountains and hills plus a forest or skyline belt fills the end of every view; roads run on to the horizon. Sculta models with 6+ copies are instanced (thousands of rice plants are fine). Rain: opacity 0.28, length 3.2, box ahead of the camera, never around it. Snow: size 0.4. Room walls 10.5 high so trees outside do not show over them. Sculta `rot(a, b, c)` with two angles does not tilt then turn: chain rot(0, tilt, 0) | rot(0, 0, yaw); check leaf droop in the bbox (z max).
+- MONSTERS (2026-12-11): 16 sculta monsters (make_monsters.py) driven by the animal effect: swim / float / roar / hop / walk, rise out of the ground, and `carry` for villages on giant backs (turtle, whale, ancient fish, stone giant). In portrait frames keep people to the side of a monster, never between it and the camera; a line-up needs two rows to fit the 9:16 width. Giant worm at scale 2.4 is 43 tall: camera 80+ studs back.
+- MONSTERS v2 (2026-12-11, user: "kurang menakutkan, ukuran masih kecil"): scary = a wide-open mouth with a red or black inside, many big teeth, staring or glowing eyes, glossy smooth skin (sculta `smooth()`, `subsurf`). Carriers must read as islands: turtle scale 7 with ~90 town models on its back, giant and ancient fish at 6, worm at 5. Carried models must be preloaded (models.ts now walks `carry`). Thin the fog for giants or they turn to grey hills; keep the face toward the camera; a small island in the sea can hide a giant's head.
+
+## Monsters v3 (2026-12-11)
+- The user wants monsters that move like a horror animation: still models read as "kaku". Show motion previews (MP4), not just stills.
+- Sculta GLBs have no UVs: use the procedural skin (object-space noise in the shader, `core/skin.ts`). Flesh with a high bump looks like cauliflower; keep it at about 1.
+- Teeth must sit inside the lips, lean in and vary in length. A ring of equal cones on the rim looks like a crown.
+- Horror worm: ringed wet flesh, an S-shaped rear, a round maw with rings of teeth. No googly eyes.
+- Every emergence gets a `burst` (cracks, chunks and dust, or a foam ring and droplets), `rise` and a camera shake.

@@ -1,5 +1,15 @@
 {
  "target_video": "",
  "self_improve": true,
- "language": "id"
+ "language": "id",
+ "render": {
+  "width": 720,
+  "fps": 60,
+  "supersample": 1.5
+ },
+ "music": {
+  "default": "music/bg_default.wav",
+  "bed_db": 16,
+  "source": "the user's own track (ssstik.io_1796985592033.mp3); stays local"
+ }
 }

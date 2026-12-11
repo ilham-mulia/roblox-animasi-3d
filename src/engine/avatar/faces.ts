@@ -1,3 +1,4 @@
+import type { FaceLook } from "../../schema/cast";
 // Flat hand-drawn face decals. Coordinates are (u, v) in the head's front bounding square (0..1, origin top-left),
 // measured on the reference: eye centres (0.33, 0.44) / (0.67, 0.44), eye radius 0.115, mouth centre (0.5, 0.85),
 // line width 0.022. A face is a combination of eyes + brows + mouth; expressions are named combinations.
@@ -35,7 +36,7 @@ export const EXPRESSIONS: Record<string, FaceSpec> = {
 const INK = "#0b0b0b";
 
 /** draw a face on a square canvas of side S (transparent background) */
-export const drawFace = (g: CanvasRenderingContext2D, S: number, base: FaceSpec, opts: FaceOpts = {}) => {
+export const drawFace = (g: CanvasRenderingContext2D, S: number, base: FaceSpec, opts: FaceOpts = {}, look: FaceLook = {}) => {
   const spec: FaceSpec = { ...base };
   if (opts.mouth && !LOCKED_MOUTHS.includes(spec.mouth)) spec.mouth = opts.mouth;
   if (opts.blink && BLINKABLE.includes(spec.eyes)) spec.eyes = "lines";
@@ -44,6 +45,19 @@ export const drawFace = (g: CanvasRenderingContext2D, S: number, base: FaceSpec,
   // soft depth under the drawing: blush on the cheeks and a small nose shadow (round 3: faces read flat without them)
   for (const cx of [0.2, 0.8]) { const bl = g.createRadialGradient(P(cx), P(0.68), 0, P(cx), P(0.68), P(0.12)); bl.addColorStop(0, "rgba(232,96,96,0.30)"); bl.addColorStop(1, "rgba(232,96,96,0)"); g.fillStyle = bl; g.fillRect(P(cx - 0.13), P(0.55), P(0.26), P(0.26)); }
   g.strokeStyle = "rgba(90,45,30,0.45)"; g.lineWidth = 0.02 * S; g.lineCap = "round"; g.beginPath(); g.moveTo(P(0.47), P(0.645)); g.quadraticCurveTo(P(0.5), P(0.67), P(0.53), P(0.645)); g.stroke();
+  const Q = (u: number) => u * S;
+  if (look.freckles) { g.fillStyle = "rgba(120,60,35,0.55)"; for (const [x, y] of [[0.17, 0.6], [0.22, 0.64], [0.26, 0.59], [0.74, 0.59], [0.78, 0.64], [0.83, 0.6]]) { g.beginPath(); g.arc(Q(x), Q(y), Q(0.011), 0, Math.PI * 2); g.fill(); } }
+  if (look.beard) {   // a full chin beard with a clear patch round the mouth, and sideburns
+    g.fillStyle = look.beard; g.beginPath(); g.moveTo(Q(0.04), Q(0.5)); g.lineTo(Q(0.1), Q(0.5)); g.quadraticCurveTo(Q(0.16), Q(0.78), Q(0.5), Q(0.78));
+    g.quadraticCurveTo(Q(0.84), Q(0.78), Q(0.9), Q(0.5)); g.lineTo(Q(0.96), Q(0.5)); g.lineTo(Q(0.98), Q(1)); g.lineTo(Q(0.02), Q(1)); g.closePath(); g.fill();
+    g.fillStyle = "rgba(0,0,0,0.15)"; for (let i = 0; i < 40; i++) { const x = 0.1 + ((i * 37) % 80) / 100, y = 0.8 + ((i * 53) % 18) / 100; g.fillRect(Q(x), Q(y), Q(0.006), Q(0.02)); }
+  }
+  if (look.mustache) {
+    g.fillStyle = look.mustache; g.beginPath(); g.moveTo(Q(0.5), Q(0.72));
+    g.quadraticCurveTo(Q(0.66), Q(0.66), Q(0.74), Q(0.77)); g.quadraticCurveTo(Q(0.62), Q(0.75), Q(0.5), Q(0.79));
+    g.quadraticCurveTo(Q(0.38), Q(0.75), Q(0.26), Q(0.77)); g.quadraticCurveTo(Q(0.34), Q(0.66), Q(0.5), Q(0.72)); g.fill();
+  }
+  if (look.scar) { g.strokeStyle = "rgba(150,60,55,0.75)"; g.lineWidth = Q(0.014); g.beginPath(); g.moveTo(Q(0.74), Q(0.26)); g.lineTo(Q(0.6), Q(0.6)); g.stroke(); for (const t of [0.3, 0.5, 0.7]) { const x = 0.74 - 0.14 * t, y = 0.26 + 0.34 * t; g.beginPath(); g.moveTo(Q(x - 0.03), Q(y - 0.012)); g.lineTo(Q(x + 0.03), Q(y + 0.012)); g.stroke(); } }
   const lw = 0.03 * S; // bolder than the 0.022 first measured: thin lines vanished in medium and wide shots
   g.lineCap = "round"; g.lineJoin = "round"; g.lineWidth = lw; g.strokeStyle = INK; g.fillStyle = INK;
   const ex = [0.33, 0.67], ey = 0.44, er = 0.128;
@@ -55,8 +69,10 @@ export const drawFace = (g: CanvasRenderingContext2D, S: number, base: FaceSpec,
     switch (spec.eyes) {
       case "open":
         g.fillStyle = "#fff"; g.beginPath(); g.arc(P(cx), P(ey), P(er), 0, Math.PI * 2); g.fill(); g.stroke();
-        g.fillStyle = INK; g.beginPath(); g.arc(P(cx + lx), P(ey + ly), P(0.046), 0, Math.PI * 2); g.fill();
+        if (look.eyeColor) { g.fillStyle = look.eyeColor; g.beginPath(); g.arc(P(cx + lx), P(ey + ly), P(0.07), 0, Math.PI * 2); g.fill(); }
+        g.fillStyle = INK; g.beginPath(); g.arc(P(cx + lx), P(ey + ly), P(look.eyeColor ? 0.036 : 0.046), 0, Math.PI * 2); g.fill();
         g.fillStyle = "#fff"; g.beginPath(); g.arc(P(cx + lx - 0.016), P(ey + ly - 0.018), P(0.015), 0, Math.PI * 2); g.fill(); g.fillStyle = INK; // highlight
+        if (look.lashes) { g.lineWidth = lw * 0.9; for (const k of [0, 1]) line([[cx + side * (0.1 + k * 0.03), ey - 0.09 + k * 0.03], [cx + side * (0.15 + k * 0.035), ey - 0.12 + k * 0.03]]); g.lineWidth = lw; }
         break;
       case "hollow":
         g.fillStyle = INK; g.beginPath(); g.arc(P(cx), P(ey), P(0.16), 0, Math.PI * 2); g.fill();
@@ -87,6 +103,11 @@ export const drawFace = (g: CanvasRenderingContext2D, S: number, base: FaceSpec,
         break;
     }
     g.lineWidth = lw * 1.35;
+    if ((!spec.brows || spec.brows === "none") && look.brows) {   // calm natural brows when the expression has none
+      g.strokeStyle = look.brows; g.lineWidth = lw * 1.6;
+      g.beginPath(); g.moveTo(P(cx - 0.09), P(ey - er - 0.05)); g.quadraticCurveTo(P(cx), P(ey - er - 0.09), P(cx + 0.09), P(ey - er - 0.055)); g.stroke();
+      g.strokeStyle = INK; g.lineWidth = lw * 1.35;
+    }
     switch (spec.brows) {
       case "angry": line([[cx + side * 0.12, ey - er - 0.07], [cx - side * 0.09, ey - er + 0.035]]); break;
       case "worried": line([[cx + side * 0.11, ey - er - 0.005], [cx - side * 0.07, ey - er - 0.07]]); break;

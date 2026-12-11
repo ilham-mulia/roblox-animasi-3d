@@ -1,0 +1,2 @@
+cane = cyl(0.05, 1.9, at=(0, -0.2, -0.85)) | mat("main", color=(0.416, 0.267, 0.157), metallic=0.0, roughness=0.7)
+top = tube([(0, -0.2 + 0.18 * sin(pi * i / 8), 0.1 + 0.15 * cos(pi * i / 8) - 0.15) for i in range(9)], r=0.055) | mat("main", color=(0.416, 0.267, 0.157), metallic=0.0, roughness=0.7)

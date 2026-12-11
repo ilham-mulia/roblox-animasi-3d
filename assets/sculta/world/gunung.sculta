@@ -1,0 +1,1 @@
+peak = cone(60, 3, 70, segs=7) | align_z0(0) | add(cone(40, 2, 48, segs=6) | align_z0(0) | move(45, 10, 0)) | add(cone(36, 2, 40, segs=6) | align_z0(0) | move(-40, 8, 0)) | mat("main", color=(0.353, 0.478, 0.353), metallic=0.0, roughness=0.95)

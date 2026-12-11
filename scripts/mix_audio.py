@@ -9,7 +9,7 @@ usage: python mix_audio.py <narration.wav> <words.json> <out.wav> [--music music
   A sound with "dur" is a background layer (rain, fire): the file is looped for that long, in step with the
   video's clock so it runs on unbroken across cuts. "gain" is in dB (0 = default level for its kind).
 Measured on the reference: bed about 6-8 dB under the voice, no detectable tempo, effectively mono, hard stop."""
-import argparse, json, subprocess, wave
+import argparse, json, subprocess, sys, wave
 import numpy as np, imageio_ffmpeg
 
 SR = 48000
@@ -19,6 +19,18 @@ ap.add_argument("--music"); ap.add_argument("--sounds"); ap.add_argument("--bed-
 ap.add_argument("--no-bed", action="store_true", help="no music bed at all (the user finds the synthesised pad annoying)")
 ap.add_argument("--fx-gain", type=float, default=0.0, help="dB on all effects (an effects-only video can take +3 to +5)")
 a = ap.parse_args()
+# the user's standing default: their own track quietly under every video (lab/config.json "music"), never the synthesised pad
+import os as _os
+_cfg = _os.path.join(_os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))), "lab", "config.json")
+_mus = json.load(open(_cfg, encoding="utf-8")).get("music", {}) if _os.path.exists(_cfg) else {}
+if not a.music and not a.no_bed and _mus.get("default"):
+    _path = _os.path.join(_os.path.dirname(_cfg), "..", _mus["default"])
+    if _os.path.exists(_path):
+        a.music = _path
+        if "--bed-db" not in " ".join(sys.argv): a.bed_db = float(_mus.get("bed_db", 16))
+        print(f"music: default track {_mus['default']} at {a.bed_db:g} dB under the voice")
+    else:
+        print(f"music: default track {_mus['default']} is missing; put the file there (it stays local, music/ is not in git)")
 
 def load(path):
     raw = subprocess.run([imageio_ffmpeg.get_ffmpeg_exe(), "-v", "error", "-i", path, "-ac", "1", "-ar", str(SR), "-f", "s16le", "-"], capture_output=True, check=True).stdout
